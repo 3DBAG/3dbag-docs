@@ -1,3 +1,24 @@
+
+## 2026.12.xx
+
+*Release date: xx December 2026*
+
+Thank innovatiebudget.
+Thank 3DBAG innovatie platform partners.
+
+#### Changed / Fixed
++ Tuned reconstruction parameters for improved dormer detection
++ Significantly improved geometric validity
++ Structure of GPKG
++ Improved performance 3DBAG API
+
+#### Added
++ Underpasses
+  + new attributes
++ Viewer improvements
+  + Terrain
+  + Vector tiles map
+
 ## 2025.09.03
 
 *Release date: 09 September 2025*
