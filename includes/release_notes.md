@@ -11,13 +11,17 @@ Thank 3DBAG innovatie platform partners.
 + Significantly improved geometric validity
 + Structure of GPKG
 + Improved performance 3DBAG API
++ Fix incorrect surface area for polygons with holes
++ Rename `b3_h_*` to `b3_z_*` to clarify these are elevations
 
 #### Added
++ Use AHN6 data where it is available
 + Underpasses
   + new attributes
 + Viewer improvements
   + Terrain
   + Vector tiles map
++ Add object level attribute `b3_h_gebouw` that is computed as `b3_z_max - b3_z_maaiveld`, where b3_z_max is the highest roof elevation across all the roof surfaces.
 
 ## 2025.09.03
 
