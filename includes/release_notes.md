@@ -23,6 +23,9 @@ Thank 3DBAG innovatie platform partners.
   + Vector tiles map
 + Add object level attribute `b3_h_gebouw` that is computed as `b3_z_max - b3_z_maaiveld`, where b3_z_max is the highest roof elevation across all the roof surfaces.
 
+#### Known issues
++ OBJ output does not have material colors
+
 ## 2025.09.03
 
 *Release date: 09 September 2025*
