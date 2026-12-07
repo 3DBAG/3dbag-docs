@@ -13,6 +13,7 @@ Thank 3DBAG innovatie platform partners.
 + Improved performance 3DBAG API
 + Fix incorrect surface area for polygons with holes
 + Rename `b3_h_*` to `b3_z_*` to clarify these are elevations
++ Rename `on_footprint_edge` to `b3_op_bag_lijnstuk` and add to docs
 
 #### Added
 + Use AHN6 data where it is available
