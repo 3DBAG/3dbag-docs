@@ -14,15 +14,18 @@ Thank 3DBAG innovatie platform partners.
 + Fix incorrect surface area for polygons with holes
 + Rename `b3_h_*` to `b3_z_*` to clarify these are elevations
 + Rename `on_footprint_edge` to `b3_op_bag_lijnstuk` and add to docs
++ Rename b3_pw_selectie_reden enum value _LATEST_BUT_OUTDATED to _LATEST
 
 #### Added
 + Use AHN6 data where it is available
+  + new attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6`, `b3_puntdichtheid_ahn6`,
 + Underpasses
-  + new attributes
+  + new attributes: `b3_bevat_overbouw`, `b3_overbouw_betrouwbaarheidsscore`, `b3_overbouw_hoogtebron`, `b3_overbouw_is_doorgang`
 + Viewer improvements
   + Terrain
   + Vector tiles map
 + Add object level attribute `b3_h_gebouw` that is computed as `b3_z_max - b3_z_maaiveld`, where b3_z_max is the highest roof elevation across all the roof surfaces.
++ New attribute `b3_woningtypering` giving the building type.
 
 #### Known issues
 + OBJ output does not have material colors
@@ -82,6 +85,7 @@ This release counts 10 796 210 BAG objects with a 3D building model and was fund
 + Removed atribute `b3_reconstructie_onvolledig`, replaced by `b3_extrusie` and `b3_pw_onvoldoende`.
 + The computation of the `b3_rmse_*` attributes are now calculated using all the AHN building points, instead of only roofplane points.
 + Buildings with a footprint area above 30 000 square meters and very complex buildings with more than 900 roofplanes are now only reconstruction in LoD1.1.
+
 
 #### Added
 + The attributes `b3_azimut`, `b3_hellingshoek` are now also available in the CityJSON output
