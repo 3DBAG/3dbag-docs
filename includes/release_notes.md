@@ -7,25 +7,40 @@ Thank innovatiebudget.
 Thank 3DBAG innovatie platform partners.
 
 #### Changed / Fixed
-+ Tuned reconstruction parameters for improved dormer detection
-+ Significantly improved geometric validity
++ Tuned reconstruction parameters for improved dormer detection and a bit more details in general
++ Improved geometric validity resulting in significantly less val3dity errors for non-manifold, self-intersecting, non-watertight objects.
++ Various bug fixes that prevent the assignment of a wrong plane to a roof part (this sometimes led to extreme heights in the past)
++ Updated model for estimation of the number of floors (`b3_bouwlagen`)
 + Structure of GPKG
 + Improved performance 3DBAG API
-+ Fix incorrect surface area for polygons with holes
-+ Rename `b3_h_*` to `b3_z_*` to clarify these are elevations
++ Fix incorrect area attributes for roof surfaces with holes
++ Rename `b3_h_*` to `b3_z_*` to clarify these are elevations and not heights
 + Rename `on_footprint_edge` to `b3_op_bag_lijnstuk` and add to docs
 + Rename b3_pw_selectie_reden enum value _LATEST_BUT_OUTDATED to _LATEST
 
 #### Added
-+ Use AHN6 data where it is available
++ More up-to-date buildings from using AHN6 data where it is available (Roughly north of the Waal river/City of Nijmegen)
   + new attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6`, `b3_puntdichtheid_ahn6`,
-+ Underpasses
++ Underpasses in LoD 2.2 buildings
   + new attributes: `b3_bevat_overbouw`, `b3_overbouw_betrouwbaarheidsscore`, `b3_overbouw_hoogtebron`, `b3_overbouw_is_doorgang`
-+ Viewer improvements
-  + Terrain
-  + Vector tiles map
++ Filtering of underground BAG objects in case there is no significant matching BGT geometry
++ Inclusion of objects in output that did not receive a 3D reconstruction due to insufficient pointcloud data. These objects only contain the LoD 0 footprint.
++ Many viewer improvements
+  + Revamped UI with a more modern and minimal look that gives more screen space to the 3D viewer
+  + Download tile picker is now integrated in the 3D viewer
+  + New geocoder (address search)
+    + based on the PDOK locatieserver
+    + shows result type (municipality, street, locality, postal code)
+    + support for search by postal code and BAG ID (`identificatie` attribute)
+    + if the query matches a 3DBAG object it is now automatically highlighted
+  + Building information panel shows building address and link to Kadaster's regular BAG viewer with more information
+  + We now use MapLibre with
+    + terrain elevation based on the mapterhorn pipeline and AHN data 
+    + vector tiles baselayer (OpenFreeMap)
+  + Buildings are now shown with their correct base elevation with respect to terrain
 + Add object level attribute `b3_h_gebouw` that is computed as `b3_z_max - b3_z_maaiveld`, where b3_z_max is the highest roof elevation across all the roof surfaces.
-+ New attribute `b3_woningtypering` giving the building type.
++ New attribute `b3_gebouwpositie` giving the type of position of a building relative to its neighbours.
++ New attribute `b3_aantal_vbo` giving the number of BAG dwellings (`vbo`) for the object.
 
 #### Known issues
 + OBJ output does not have material colors
