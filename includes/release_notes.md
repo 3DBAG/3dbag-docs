@@ -44,6 +44,8 @@ Thank 3DBAG innovatie platform partners.
 
 #### Known issues
 + OBJ output does not have material colors
++ `b3_aantal_vbo` only counts objects with woning type.
++ `b3_overbouw_is_doorgang` is not always accurate
 
 ## 2025.09.03
 
