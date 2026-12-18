@@ -4,7 +4,8 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://docs.3dbag.nl/',
+	site: process.env.ASTRO_SITE || 'https://docs.3dbag.nl/',
+	base: process.env.ASTRO_BASE || '/',
 	integrations: [
 		starlight({
 			title: '3DBAG',

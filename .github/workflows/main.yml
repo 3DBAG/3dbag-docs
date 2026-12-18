@@ -1,25 +1,38 @@
-name: Build
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ master ]
+    branches: [ try-starlight ]
   workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
-      - uses: astral-sh/setup-uv@v6
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
@@ -37,3 +50,16 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          # GitHub Pages project URL: https://3dbag.github.io/3dbag-docs/
+          ASTRO_BASE: /3dbag-docs/
+          ASTRO_SITE: https://3dbag.github.io/3dbag-docs/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
