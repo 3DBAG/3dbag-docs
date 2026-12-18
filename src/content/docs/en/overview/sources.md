@@ -25,7 +25,7 @@ Point density has increased substantially since the earliest editions: the most 
 
 ## BAG
 
-The [Register of Buildings and Addresses](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag) (BAG) is the most detailed, openly available data set on buildings and addresses in the Netherlands. It contains data on all addresses and buildings in the Netherlands, such as year of construction, surface area, usage and registration status. An overview of the attributes of the BAG can be found [in the BAG manual](https://imbag.github.io/praktijkhandleiding/attributen).
+The [Register of Buildings and Addresses](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag) (BAG) is the most detailed, openly available dataset on buildings and addresses in the Netherlands. It contains data on all addresses and buildings in the Netherlands, such as year of construction, surface area, usage and registration status. An overview of the attributes of the BAG can be found [in the BAG manual](https://imbag.github.io/praktijkhandleiding/attributen).
 
 Municipalities are source holders of the BAG - they are responsible for the acquisition, maintenance and quality assurance of the data within their boundaries. The dataset is regularly updated as new buildings are registered, built or demolished. The data from all municipalities together are centralised and published by Kadaster.
 
@@ -43,7 +43,7 @@ In the 3DBAG pipeline, BGT data provides context and validation for building foo
 
 ## TOP10NL
 
-The TOP10NL is one of the [TOPNL data sets](https://www.kadaster.nl/zakelijk/producten/geo-informatie/topnl), which belong to the [Topographic Register](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brt) of the Netherlands. The TOP10NL can be used at various scales, ranging from 1:5,000 to 1:25,000. It models several object types, including buildings and their function. The TOPNL data can be used as a data source as well as for base maps in visualisations.
+The TOP10NL is one of the [TOPNL datasets](https://www.kadaster.nl/zakelijk/producten/geo-informatie/topnl), which belong to the [Topographic Register](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brt) of the Netherlands. The TOP10NL can be used at various scales, ranging from 1:5,000 to 1:25,000. It models several object types, including buildings and their function. The TOPNL data can be used as a data source as well as for base maps in visualisations.
 
 From the TOP10NL, we only use the buildings to identify greenhouses and large warehouses among the BAG objects. Because of their glass roofs, greenhouses are problematic for our reconstruction algorithm. Therefore, we only model them with a simplified shape.
 
