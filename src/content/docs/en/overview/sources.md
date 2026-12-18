@@ -6,21 +6,24 @@ The quality and characteristics of the 3DBAG depend partly on the source data we
 
 ## AHN
 
-The [National Height Model of the Netherlands (AHN)](https://www.ahn.nl/) is the openly available elevation dataset of the Netherlands. It is acquired through airborne laser scanning (LiDAR). AHN is published in several editions. Each edition's release metadata lists its acquisition seasons, which can include flights from the preceding calendar year. Official flight-line downloads are available from the [AHN data room](https://www.ahn.nl/dataroom).
+The [National Height Model of the Netherlands (AHN)](https://www.ahn.nl/) is the openly available elevation dataset of the Netherlands. It is acquired through airborne laser scanning (lidar). AHN is published in several editions, but for the 3DBAG we only consider editions from AHN3 onwards. Each edition's metadata lists its acquisition seasons, which can include flights from the preceding calendar year. Official flight-line downloads are available from the [AHN data room](https://www.ahn.nl/dataroom).
 
-| Edition | Published acquisition seasons | Dates in the published flight lines |
+| Edition | Acquisition seasons | Dates in the published flight lines |
 | --- | --- | --- |
-| AHN3 | 2014–2019 | 2013-12-20 to 2019-03-28 ([AHN development timeline](https://www.ahn.nl/ontwikkeling-van-ahn)) |
-| AHN4 | 2020–2022 | 2019-11-22 to 2022-03-25 ([AHN4 acquisition](https://www.ahn.nl/ahn-4)) |
-| AHN5 | 2023–2024 | 2022-12-13 to 2024-03-26 ([AHN5 acquisition map](https://services.arcgis.com/nSZVuSZjHpEZZbRo/ArcGIS/rest/services/Inwinning_AHN/FeatureServer/3)) |
-| AHN6 | 2025–2026 | 2025-01-13 to 2026-04-07 ([AHN Dataroom](https://www.ahn.nl/dataroom)) |
+| AHN3 | 2014–2019 | 2013-12-20 to 2019-03-28 |
+| AHN4 | 2020–2022 | 2019-11-22 to 2022-03-25 |
+| AHN5 | 2023–2024 | 2022-12-13 to 2024-03-26 |
+| AHN6 | 2025–2026 | 2025-01-13 to 2026-04-07 |
+
+
 
 For the last few 3DBAG releases, we have used all available AHN editions in the reconstruction process. This guarantees the best possible 3D reconstruction for each building. If a building has been modified, the most recent edition is preferred. If a building has not changed since the earliest acquisition (AHN3), we pick the point cloud with the best point coverage. This reduces the odds that a building contains small errors due to large data gaps (occlusions) in the point cloud.
 
-The AHN programme schedules further AHN6 acquisition for 2027. The published flight lines and seasons above were checked on 9 December 2026. A building constructed or altered after the local AHN flight may be missing from the point cloud and from the reconstructed models. [Het Waterschapshuis acquisition programme](https://rapportage.hetwaterschapshuis.nl/wp-content/uploads/2026/03/hWh-begroting-2027-V1.0.pdf#page=29)
-
+The [AHN acquisition programme](https://rapportage.hetwaterschapshuis.nl/wp-content/uploads/2026/03/hWh-begroting-2027-V1.0.pdf#page=29) schedules further AHN6 acquisition for 2027. The published flight lines and seasons above were checked on 9 December 2026 and were the ones used for the latest 3dbag release. Note that building modifications, demolitions or new construction after the latest local AHN flight may be missing from the point cloud and from the reconstructed models.
 
  Point density has increased substantially since the earliest editions: the most recent edition, AHN6, is specified at a minimum of 10 points per square meter.  Point density can vary between buildings and even within a single building. Data gaps can also occur in the point cloud, caused by occlusion from objects, water ponds on roofs or the scan angle. The number of available points, their distribution and the accuracy of their classification have a very significant impact on the quality of the reconstructed models. The quality attributes that we calculate for and assign to each model provide an indication of this quality.
+
+
 
 ## BAG
 
