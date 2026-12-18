@@ -35,7 +35,7 @@ The [3DBAG Innovation Platform](https://innovation.3dbag.nl) funded this release
 + Renamed the `b3_pw_selectie_reden` enum value `_LATEST_BUT_OUTDATED` to `_LATEST`.
 
 #### Added
-+ More up-to-date buildings by using AHN6 data where it is available (roughly north of the Waal river, near Nijmegen).
++ More up-to-date buildings by using AHN6 data where it is available (roughly north of the Waal river).
   + New attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6` and `b3_puntdichtheid_ahn6`.
 + Underpasses in LoD 2.2 buildings.
   + New attributes: `b3_bevat_overbouw`, `b3_overbouw_betrouwbaarheidsscore`, `b3_overbouw_hoogtebron` and `b3_overbouw_is_doorgang`.
