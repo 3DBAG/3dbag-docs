@@ -2,7 +2,7 @@
 title: Datalagen
 ---
 
-<img src="../images/3d_bag_layers_nl.png" alt="3dbag_layers" width="100%" />
+![3dbag_layers](../images/3d_bag_layers_nl.png)
 
 De bovenstaande figuur laat het verband zien tussen een gebouw in het echt en hoe het is gemodelleerd en beschikbaar in de 3DBAG. De BAG modelleert gebouwen in 2D als de grootste omtrek, gezien vanaf boven. Dat komt neer op een enkele 2D polygon per gebouw, zoals de zwarte polygoon in de figuur. Om deze reden bevat het **BAG-polygoon** ook de delen van het gebouw die zich ondergronds bevinden.
 

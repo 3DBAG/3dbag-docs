@@ -2,7 +2,7 @@
 title: Data Layers
 ---
 
-<img src="../images/3d_bag_layers_en.png" alt="3dbag_layers" width="100%" />
+![3dbag_layers](../images/3d_bag_layers_en.png)
 
 The diagram above shows the relation between a building in the real world and how is it modeled in the 3DBAG.
 The BAG models buildings with their largest extent as viewed from above. In practice this means a single 2D polygon per building, as it is displayed by the black polygon in the figure. Therefore, the **BAG polygon** may also include parts of the building that are below terrain level.
