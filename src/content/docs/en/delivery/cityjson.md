@@ -10,7 +10,7 @@ The three guiding principles for the format are compactness, simplicity and ease
 
 ## In 3DBAG
 
-The CityJSON files of the 3DBAG are delivered per tile and contain all the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2). The coordinates are in the [Amersfoort / RD New + NAP height](http://epsg.io/7415) coordinate reference system (EPSG:7415).
+The CityJSON files of the 3DBAG are delivered per tile and contain all the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2). The coordinates are in the [Amersfoort / RD New + NAP height](https://epsg.io/7415) coordinate reference system (EPSG:7415).
 
 Each file contains `Building` objects, one per BAG pand, and `BuildingPart` objects. A `Building` holds the LoD0 footprint as a `MultiSurface` and all the [attributes](../../schema/attributes/) that apply to the whole building. The 3D geometries of the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2) are stored in its `BuildingPart` children as `Solid` objects with semantics (e.g. `RoofSurface`, `WallSurface`, `GroundSurface`). When no 3D model could be generated (`b3_extrusie` is `skip`), the `Building` contains only the LoD0 footprint.
 
@@ -20,7 +20,7 @@ Note: To automatically download multiple 3DBAG tiles in CityJSON format, please 
 
 [CJLoupe](https://3dgi.github.io/CJLoupe/) is a web-based viewer for inspecting CityJSONL files, with support for val3dity annotations.
 
-[Ninja](http://ninja.cityjson.org/) is a drag-and-drop web application for visualising and editing CityJSON files.
+[Ninja](https://ninja.cityjson.org/) is a drag-and-drop web application for visualising and editing CityJSON files.
 
 On macOS [azul](https://github.com/tudelft3d/azul) can visualise several data formats, including CityJSON.
 
@@ -37,8 +37,6 @@ On macOS [azul](https://github.com/tudelft3d/azul) can visualise several data fo
   </a>
   <figcaption>A portion of the 3DBAG visualised in azul.</figcaption>
 </figure>
-
-
 
 ## QGIS CityJSON Loader plugin
 
@@ -64,5 +62,5 @@ cjio <tile ID>.city.json info --long
 Extract only the LoD2.2 from a 3DBAG file:
 
 ```shell
-cjio <tile ID>.city.json extract_lod 2 save out.json
+cjio <tile ID>.city.json lod_filter 2.2 save out.json
 ```
