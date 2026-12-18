@@ -3,8 +3,23 @@
 
 *Publicatiedatum: xx december 2026*
 
-Dank aan het innovatiebudget.
-Dank aan de partners van het 3DBAG-innovatieplatform.
+Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dankzij het gebruik van de nieuwe AHN6-puntenwolk zijn de gebouwmodellen actueler. Daarnaast wordt overbouw nu gemodelleerd in de LoD2.2-geometrieën en is de website 3dbag.nl volledig vernieuwd. Ook is de geometrische validiteit sterk verbeterd en is het detailniveau verhoogd, waardoor onder andere dakkapellen beter worden weergegeven. Verder zijn er nieuwe attributen toegevoegd, zoals `b3_gebouwpositie`, waarmee onder meer onderscheid kan worden gemaakt tussen hoek- en tussenwoningen.
+
+### Overbouw
+
+Van overbouw is sprake wanneer een deel van een gebouw boven de open ruimte op maaiveldniveau uitsteekt, bijvoorbeeld bij een onderdoorgang.
+
+De 2D-geometrie van overbouw bepalen we aan de hand van het verschil tussen de dakomtrek uit de BAG en de voetafdruk op maaiveldniveau uit de BGT. Voor het bepalen van de overbouwhoogte in de gemeente Amsterdam gebruiken we straatlidardata (mobile mapping vanuit een auto). Deze gegevens zijn beschikbaar gesteld door de gemeente Amsterdam, een van de partners van het 3DBAG-innovatieplatform. Voor de rest van Nederland hanteren we een conservatieve schatting van 2,4 meter, waarbij we aannemen dat de overbouw ten minste deze hoogte heeft. De bron van de overbouwhoogte (straatlidar of aanname) is als attribuut beschikbaar.
+
+We nodigen bronhouders van straatlidardata uit om hun gegevens beschikbaar te stellen voor toekomstige versies van de 3DBAG. Zo kunnen we ook in andere delen van Nederland de overbouwhoogtes realistischer modelleren. Ben je bronhouder en heb je hier interesse in? Laat het ons weten via info@3dbag.nl.
+
+### Tot slot
+
+Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96%.
+
+We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor deze versie gebruikten we versie 1.1.0-beta-2 van onze software voor gebouwreconstructie [*roofer*](https://innovation.3dbag.nl/roofer/). Wil je de software van 3DBAG gebruiken of bijdragen aan 3DBAG? Je bent welkom in onze [Zulip-chat](https://3dbag.zulipchat.com).
+
+Deze versie van de 3DBAG is gefinancierd door het [3DBAG-innovatieplatform](https://innovation.3dbag.nl). De modellering van overbouw en de verbeteringen in de geometrische validiteit zijn mogelijk gemaakt door het Innovatiebudget Digitale Overheid 2025 en gerealiseerd in samenwerking met de partners van het 3DBAG-innovatieplatform.
 
 #### Gewijzigd / Opgelost
 + De reconstructieparameters zijn aangepast om dakkapellen beter te herkennen en meer details weer te geven.

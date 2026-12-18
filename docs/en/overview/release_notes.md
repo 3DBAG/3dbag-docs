@@ -3,8 +3,23 @@
 
 *Release date: xx December 2026*
 
-Thank innovatiebudget.
-Thank 3DBAG innovatie platform partners.
+This release brings several major improvements to 3DBAG. The new AHN6 point cloud gives us more up-to-date building models. We now model building overhangs in LoD2.2, and we’ve completely redesigned the 3dbag.nl website. We’ve also substantially improved the geometric validity of the models and increased the level of detail, so features such as dormers are more clearly defined. New attributes include `b3_gebouwpositie`, which lets you distinguish, for example, between end-of-terrace and mid-terrace houses.
+
+### Building overhangs
+
+An overhang (*overbouw* in Dutch) is a part of a building that extends over an open space at ground level, such as a passageway.
+
+We derive the 2D geometry of overhangs from the difference between the roof outline in the BAG and the building footprint at ground level in the BGT. In Amsterdam, we determine the clearance beneath overhangs using street-level lidar data collected by a vehicle-mounted mobile mapping system. The City of Amsterdam, one of the partners in the 3DBAG Innovation Platform, provided these data. For the rest of the Netherlands, we use a conservative estimate of 2.4 metres, assuming that the clearance is at least this high. An attribute indicates whether the clearance is based on street-level lidar or on this assumption.
+
+We invite organisations that manage street-level lidar data to share their data for future releases of 3DBAG. This will help us model clearances more accurately elsewhere in the Netherlands. If you manage such data and would like to contribute, please contact us at info@3dbag.nl.
+
+### Closing notes
+
+This release contains 11 284 925 BAG objects, of which 11 044 912 have a 3D model. Of the LoD2.2 geometries, 99.96% are geometrically valid.
+
+We generate 3DBAG entirely with [open source software](https://github.com/3DBAG). For this release, we used version 1.1.0-beta-2 of our building reconstruction software [*roofer*](https://innovation.3dbag.nl/roofer/). If you’d like to use the 3DBAG software or contribute to 3DBAG, join us on [Zulip](https://3dbag.zulipchat.com).
+
+The [3DBAG Innovation Platform](https://innovation.3dbag.nl) funded this release. The Innovatiebudget Digitale Overheid 2025 made it possible to model building overhangs and improve geometric validity. We carried out this work together with the partners in the 3DBAG Innovation Platform.
 
 #### Changed / Fixed
 + Tuned reconstruction parameters for improved dormer detection and a bit more details in general
