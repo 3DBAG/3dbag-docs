@@ -9,9 +9,10 @@ This release brings several major improvements to 3DBAG. The new AHN6 point clou
 
 An overhang (*overbouw* in Dutch) is a part of a building that extends over an open space at ground level, such as a passageway.
 
-We derive the 2D geometry of overhangs from the difference between the roof outline in the BAG and the building footprint at ground level in the BGT. In Amsterdam, we determine the clearance beneath overhangs using street-level lidar data collected by a vehicle-mounted mobile mapping system. The City of Amsterdam, one of the partners in the 3DBAG Innovation Platform, provided these data. For the rest of the Netherlands, we use a conservative estimate of 2.4 metres, assuming that the clearance is at least this high. An attribute indicates whether the clearance is based on street-level lidar or on this assumption.
+We derive the 2D geometry of overhangs from the difference between the roof outline in the BAG and the building footprint at ground level in the BGT. The results are only available in LoD 2.2.
+The height of the overhangs is determined either as a conservative default estimate of 2.4 metres or, more accurately, using street-level lidar data collected by a vehicle-mounted mobile mapping system. An attribute indicates whether the clearance is based on street-level lidar or on this assumption.
 
-We invite organisations that manage street-level lidar data to share their data with us, so that it can be used to enrich future releases of 3DBAG. This will help us model clearances more accurately elsewhere in the Netherlands. If you manage such data and would like to contribute, please contact us at info@3dbag.nl.
+In this release, these lidar-based heights are only available for the Amsterdam region. The City of Amsterdam, one of the partners in the 3DBAG Innovation Platform, kindly provided these data. We invite organisations that manage street-level lidar data to share their data with us, so that it can be used to enrich future releases of 3DBAG. This will help us model clearances more accurately elsewhere in the Netherlands. If you manage such data and would like to contribute, please contact us at info@3dbag.nl.
 
 ### Closing notes
 
@@ -55,11 +56,11 @@ The [3DBAG Innovation Platform](https://innovation.3dbag.nl) funded this release
   + Buildings are now shown with their correct base elevation with respect to the terrain.
 + New object-level attribute `b3_h_gebouw`, computed as `b3_z_max - b3_z_maaiveld`, where `b3_z_max` is the highest roof elevation across all roof surfaces.
 + New attribute `b3_gebouwpositie` indicating the position of a building relative to its neighbours.
-+ New attribute `b3_aantal_vbo` giving the number of BAG accommodation units (`vbo`) with a residential function for the object.
++ New attribute `b3_aantal_vbo` giving the number of BAG dwellings (`vbo`) for the object.
 
 #### Known issues
 + The OBJ output does not have material colors.
-+ `b3_aantal_vbo` only counts accommodation units with a residential function.
++ `b3_aantal_vbo` only counts dwellings with a residential function.
 + `b3_overbouw_is_doorgang` is still experimental and not always accurate.
 
 ## 2025.09.03
