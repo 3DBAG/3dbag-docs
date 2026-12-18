@@ -9,7 +9,7 @@ Thank 3DBAG innovatie platform partners.
 #### Changed / Fixed
 + Tuned reconstruction parameters for improved dormer detection and a bit more details in general
 + Improved geometric validity resulting in significantly less val3dity errors for non-manifold, self-intersecting, non-watertight objects.
-+ Various bug fixes that prevent the assignment of a wrong plane to a roof part (this sometimes led to extreme heights in the past)
++ Bug fixes that prevent the assignment of a wrong elevation to a roof part (this sometimes led to extreme heights in the past)
 + Updated model for estimation of the number of floors (`b3_bouwlagen`)
 + Structure of GPKG
 + Improved performance 3DBAG API
@@ -23,7 +23,7 @@ Thank 3DBAG innovatie platform partners.
   + new attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6`, `b3_puntdichtheid_ahn6`,
 + Underpasses in LoD 2.2 buildings
   + new attributes: `b3_bevat_overbouw`, `b3_overbouw_betrouwbaarheidsscore`, `b3_overbouw_hoogtebron`, `b3_overbouw_is_doorgang`
-+ Filtering of underground BAG objects in case there is no significant matching BGT geometry
++ Filtering of underground BAG objects by checking if there is no significant overlap with the corresponding BGT geometry
 + Inclusion of objects in output that did not receive a 3D reconstruction due to insufficient pointcloud data. These objects only contain the LoD 0 footprint.
 + Many viewer improvements
   + Revamped UI with a more modern and minimal look that gives more screen space to the 3D viewer
