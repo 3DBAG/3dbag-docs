@@ -136,7 +136,9 @@ def write_header(lang: DocumentationLanguage) -> str:
         title = "Data Attributen"
         schema_text = "Dit is een lijst van alle 3DBAG attributen"
     return (
-            f"# {title}" + DOUBLE_NEWLINE +
+            f"---" + DOUBLE_NEWLINE +
+            f"title: {title}" + DOUBLE_NEWLINE +
+            f"---" + DOUBLE_NEWLINE +
             f"{schema_text}."
     )
 
@@ -159,7 +161,7 @@ def main():
 
     # Setup paths
     project_dir = Path(args.root).resolve()
-    attributes_md = project_dir / "docs" / str(args.lang) / "schema" / "attributes.md"
+    attributes_md = project_dir / "src" / "content" / "docs" / str(args.lang) / "schema" / "attributes.md"
 
     # Load specifications
     specs = load_attributes_spec()

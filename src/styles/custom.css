@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono&display=swap');
+
+:root {
+	--sl-font: 'Inter', system-ui, sans-serif;
+	--sl-font-mono: 'Roboto Mono', ui-monospace, monospace;
+}

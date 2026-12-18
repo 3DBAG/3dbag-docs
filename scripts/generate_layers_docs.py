@@ -7,9 +7,9 @@ lang = sys.argv[2]
 # project_dir = Path("/home/balazs/Development/3dbag-docs").resolve()
 # lang = "en"
 assert lang in ("en", "nl")
-layer_catalogue = project_dir / "docs" / "layers.json"
+layer_catalogue = project_dir / "layers.json"
 assert layer_catalogue.exists()
-layers_md = project_dir / "docs" / lang / "schema" / "layers.md"
+layers_md = project_dir / "src" / "content" / "docs" / lang / "schema" / "layers.md"
 
 with Path(layer_catalogue).resolve().open("r") as fo:
     layers = json.load(fo)
