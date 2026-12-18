@@ -8,7 +8,9 @@ The CityJSON specification prescribes how to store the 3D geometry as well as th
 
 The three guiding principles for the format are compactness, simplicity and ease of use for software development. CityJSON files are approximately six times smaller than CityGML files thanks to the JSON encoding. Furthermore, there are already [several open-source tools that work with CityJSON](https://www.cityjson.org/software/). We present a few of them below. Try them out!
 
-The CityJSON files of the 3DBAG contain all the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2), but only the attributes that apply to the whole building.
+The CityJSON files of the 3DBAG are delivered per tile and contain all the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2). The coordinates are in the [Amersfoort / RD New + NAP height](http://epsg.io/7415) coordinate reference system (EPSG:7415).
+
+Each file contains `Building` objects, one per BAG pand, and `BuildingPart` objects. A `Building` holds the LoD0 footprint as a `MultiSurface` and all the [attributes](../../schema/attributes/) that apply to the whole building. The 3D geometries of the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2) are stored in its `BuildingPart` children as `Solid` objects with semantics (e.g. `RoofSurface`, `WallSurface`, `GroundSurface`). When no 3D model could be generated (`b3_extrusie` is `skip`), the `Building` contains only the LoD0 footprint.
 
 Note: To automatically download multiple 3DBAG tiles in CityJSON format, please refer to [this script](https://github.com/3DBAG/3dbag-scripts/blob/main/tile_download.py).
 
@@ -52,11 +54,11 @@ With the [CityJSON loader plugin](https://github.com/cityjson/cityjson-qgis-plug
 List all the attributes (and more) in a 3DBAG file:
 
 ```shell
-cjio 3dbag_<version>_<tile ID>.json info --long
+cjio <tile ID>.city.json info --long
 ```
 
 Extract only the LoD2.2 from a 3DBAG file:
 
 ```shell
-cjio 3dbag_<version>_<tile ID>.json extract_lod 2 save out.json
+cjio <tile ID>.city.json extract_lod 2 save out.json
 ```
