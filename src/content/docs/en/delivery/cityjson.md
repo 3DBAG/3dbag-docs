@@ -8,15 +8,19 @@ The CityJSON specification prescribes how to store the 3D geometry as well as th
 
 The three guiding principles for the format are compactness, simplicity and ease of use for software development. CityJSON files are approximately six times smaller than CityGML files thanks to the JSON encoding. Furthermore, there are already [several open-source tools that work with CityJSON](https://www.cityjson.org/software/). We present a few of them below. Try them out!
 
+## In 3DBAG
+
 The CityJSON files of the 3DBAG are delivered per tile and contain all the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2). The coordinates are in the [Amersfoort / RD New + NAP height](http://epsg.io/7415) coordinate reference system (EPSG:7415).
 
 Each file contains `Building` objects, one per BAG pand, and `BuildingPart` objects. A `Building` holds the LoD0 footprint as a `MultiSurface` and all the [attributes](../../schema/attributes/) that apply to the whole building. The 3D geometries of the [3D layers](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2) are stored in its `BuildingPart` children as `Solid` objects with semantics (e.g. `RoofSurface`, `WallSurface`, `GroundSurface`). When no 3D model could be generated (`b3_extrusie` is `skip`), the `Building` contains only the LoD0 footprint.
 
 Note: To automatically download multiple 3DBAG tiles in CityJSON format, please refer to [this script](https://github.com/3DBAG/3dbag-scripts/blob/main/tile_download.py).
 
-## ninja and azul
+## Viewers
 
-[ninja](http://ninja.cityjson.org/) is a drag-and-drop web application for visualising and editing CityJSON files.
+[CJLoupe](https://3dgi.github.io/CJLoupe/) is a web-based viewer for inspecting CityJSONL files, with support for val3dity annotations.
+
+[Ninja](http://ninja.cityjson.org/) is a drag-and-drop web application for visualising and editing CityJSON files.
 
 On macOS [azul](https://github.com/tudelft3d/azul) can visualise several data formats, including CityJSON.
 
@@ -38,7 +42,7 @@ On macOS [azul](https://github.com/tudelft3d/azul) can visualise several data fo
 
 ## QGIS CityJSON Loader plugin
 
-With the [CityJSON loader plugin](https://github.com/cityjson/cityjson-qgis-plugin) it is possible to load CityJSON files into QGIS 3, and view them in 3D. You can open the 3D viewer by selecting `View` -> `New 3D Map View`. For QGIS 3 versions older than 3.2, there is an [extra step necessary](https://github.com/cityjson/cityjson-qgis-plugin#3d-view-in-qgis-30).
+With the [CityJSON loader plugin](https://github.com/cityjson/cityjson-qgis-plugin) it is possible to load CityJSON files into QGIS 3, and view them in 3D. You can open the 3D viewer by selecting `View` -> `New 3D Map View`.
 
 <figure>
   <a href="/images_common/qgis.png">
