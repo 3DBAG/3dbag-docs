@@ -7,19 +7,24 @@ Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dank
 
 ### Overbouw
 
-Van overbouw is sprake wanneer een deel van een gebouw boven de open ruimte op maaiveldniveau uitsteekt, bijvoorbeeld bij een onderdoorgang.
+Van overbouw is sprake wanneer een deel van een gebouw boven de open ruimte op maaiveldniveau uitsteekt, bijvoorbeeld bij een onderdoorgang. We gebruiken de 2D BAG als bron data en daarmee ook hoe de BAG deze overbouw-situaties definieert: Dakoverstekken worden alleen meegenomen wanneer zij onderdeel zijn van het gebouw en daadwerkelijk een omsloten en bruikbare binnenruimte creëren. Dit betekent dat elementen zoals dakoverstekken, dakgoten, uitstekende dakranden, luifels boven entrees en vergelijkbare overkappingen niet worden opgenomen in de BAG-geometrie. Deze vallen daarmee buiten de scope van de 3DBAG-overbouw.
 
-De 2D-geometrie van overbouw bepalen we aan de hand van het verschil tussen de dakomtrek uit de BAG en de voetafdruk op maaiveldniveau uit de BGT. Voor het bepalen van de overbouwhoogte in de gemeente Amsterdam gebruiken we straatlidardata (mobile mapping vanuit een auto). Deze gegevens zijn beschikbaar gesteld door de gemeente Amsterdam, een van de partners van het 3DBAG-innovatieplatform. Voor de rest van Nederland hanteren we een conservatieve schatting van 2,4 meter, waarbij we aannemen dat de overbouw ten minste deze hoogte heeft. De bron van de overbouwhoogte (straatlidar of aanname) is als attribuut beschikbaar.
+De 2D-geometrie van overbouw bepalen we aan de hand van het verschil tussen de dakomtrek uit de BAG en de voetafdruk op maaiveldniveau uit de BGT. Voor het bepalen van de overbouwhoogte in de gemeente Amsterdam gebruiken we straatlidardata (mobile mapping vanuit een auto). Deze gegevens zijn beschikbaar gesteld door de gemeente Amsterdam, een van de partners van het 3DBAG-innovatieplatform. Voor de rest van Nederland hanteren we een conservatieve schatting van 2,4 meter op basis van een analyse op overbouw-situaties in Amsterdam, waarbij we aannemen dat de overbouw ten minste deze hoogte heeft. De bron van de overbouwhoogte (straatlidar of aanname) is als attribuut beschikbaar.
 
 We nodigen bronhouders van straatlidardata uit om hun gegevens beschikbaar te stellen voor toekomstige versies van de 3DBAG. Zo kunnen we ook in andere delen van Nederland de overbouwhoogtes realistischer modelleren. Ben je bronhouder en heb je hier interesse in? Laat het ons weten via info@3dbag.nl.
 
-### Tot slot
 
+### Financiële support
+Deze versie van de 3DBAG is gefinancierd door partners van het [3DBAG-innovatieplatform](https://innovation.3dbag.nl). 
+De functionaliteit voor de modellering van overbouw en de verbeteringen in de geometrische validiteit zijn mogelijk gemaakt door het Innovatiebudget Digitale Overheid 2025 en gerealiseerd in samenwerking met de partners van het 3DBAG-innovatieplatform.
+
+### Compleetheid en Geometrische validiteit
 Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96%.
+
+### Tot slot
 
 We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor deze versie gebruikten we versie 1.1.0-beta-2 van onze software voor gebouwreconstructie [*roofer*](https://innovation.3dbag.nl/roofer/). Wil je de software van 3DBAG gebruiken of bijdragen aan 3DBAG? Je bent welkom in onze [Zulip-chat](https://3dbag.zulipchat.com).
 
-Deze versie van de 3DBAG is gefinancierd door het [3DBAG-innovatieplatform](https://innovation.3dbag.nl). De modellering van overbouw en de verbeteringen in de geometrische validiteit zijn mogelijk gemaakt door het Innovatiebudget Digitale Overheid 2025 en gerealiseerd in samenwerking met de partners van het 3DBAG-innovatieplatform.
 
 #### Gewijzigd / Opgelost
 + De reconstructieparameters zijn aangepast om dakkapellen beter te herkennen en meer details weer te geven.
