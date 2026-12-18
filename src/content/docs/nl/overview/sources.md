@@ -2,31 +2,51 @@
 title: Databronnen
 ---
 
-De kenmerken en kwaliteit van de 3DBAG hangen af van de inputdata die gebruikt wordt voor de 3D reconstructie. Hoe beter de inputdata, des te beter de kwaliteit van het gereconstrueerde 3D model. Onze implementatiekeuzes zijn dan ook deels gebaseerd op specifieke eigenschappen van de input data. Om beter te begrijpen wat de 3DBAG nu eigenlijk is, geven we hier meer details over de inputdata op basis waarvan de 3DBAG is gecreëerd.
-
-## BAG
-
-De [Basisregistratie Adressen en Gebouwen (BAG)](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag) is de meest gedetailleerde en openlijk beschikbare dataset van gebouwen en adressen in Nederland. Het bevat informatie over ieder adres in een gebouw, zoals het huidige gebruik, constructiedatum of registratiestatus. De dataset wordt regelmatig geüpdatet met geregistreerde, gebouwde of gesloopte gebouwen. Gemeenten zijn als bronhouders van de BAG verantwoordelijk voor de inwinning van de BAG-gegevens binnen hun grenzen en het waarborgen van de kwaliteit daarvan. Deze gegevens worden centraal beschikbaar gesteld door het Kadaster.
-
-De BAG bevat meerdere objecttypen. Voor de 3DBAG worden alleen de panden gebruikt. De polygonen in de BAG representeren de omlijning van panden als de projectie van bovenaf (inclusief ondergrondse delen). Voor de BAG gelden enkele uitzonderingen voor elementen die hierbij worden meegenomen. Dakoverstekken worden alleen meegenomen wanneer het gaat om bouwelementen die daadwerkelijk een afgesloten en bruikbare binnenruimte creëren. Bouwelementen zoals dakoverstekken en dakranden, goten en uitstekende dakranden, entree-overkappingen en vergelijkbare beschuttende constructies worden daarom niet opgenomen in de BAG-geometrie. De BGT bevat de zogenaamde voetafdruk- of maaiveldgeometrie, dat wil zeggen de begrenzing van een pand daar waar het de grond raakt. 
-In veel gevallen valt de BGT-geometrie samen met de BAG-geometrie. Een uitzondering is bijvoorbeeld een gebouw op 'palen'. In de BGT wordt de voetafdruk van deze kolommen opgenomen wanneer de kolommen een dragend onderdeel van het gebouw vormen of wanneer de overkraging/uitkraging is voorzien van wanden, waardoor een omsloten ruimte ontstaat. De kolommen moeten in dat geval groter zijn dan 30 cm. 
-Meer details over de BAG en BGT specificaties voor pand evenals een uitleg over de verschillen en overeenkomsten tussen BAG- en BGT-geometrie kan [hier](https://geonovum.github.io/IMGeo-objectenhandboek/pand) worden gevonden.
-De geometrie van BAG-panden wordt verkregen uit luchtfoto's en terrestrische metingen en kent een positionele nauwkeurigheid van 30 cm. Een overzicht van de attributen van BAG-objecten is [hier](https://imbag.github.io/praktijkhandleiding/attributen) te vinden.
-
-Als inputdata voor de 3DBAG wordt altijd de meest recente [BAG 2.0](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag/bag-2.0-producten/bag-2.0-wat-is-er-veranderd) gebruikt.
+De kwaliteit en kenmerken van de 3DBAG hangen deels af van de brongegevens die we gebruiken: hoe beter de input, hoe beter de 3DBAG. Verscheidene van onze keuzes zijn ingegeven door de kenmerken van deze datasets. Om de 3DBAG te begrijpen, helpt het daarom om eerst naar de databronnen te kijken.
 
 ## AHN
 
-Het [Actueel Hoogtebestand Nederland (AHN)](https://www.ahn.nl/) is het openlijk beschikbare digitale hoogtemodel van Nederland. Vanuit de lucht worden door middel van LiDAR-metingen precieze en gedetailleerde hoogtegegevens ingewonnen, resulterend in een dataset met gemiddeld 8 punten per vierkante meter voor de huidige AHN versie (AHN3).
+Het [Actueel Hoogtebestand Nederland (AHN)](https://www.ahn.nl/) is de openbaar beschikbare hoogtedataset van Nederland. De data wordt ingewonnen met airborne laserscanning (LiDAR). Het AHN verschijnt in meerdere edities, maar voor de 3DBAG gebruiken we alleen edities vanaf AHN3. In de metadata van elke editie staan de inwinseizoenen, die vluchten uit het voorafgaande kalenderjaar kunnen bevatten. Officiële downloads van vlieglijnen zijn beschikbaar via de [AHN-dataroom](https://www.ahn.nl/dataroom).
 
-Voor de 3DBAG wordt er gebruikt gemaakt van een slimme combinatie van AHN3 en AHN4. AHN3 is tussen 2014 en 2019 ingewonnen, en AHN4 tussen 2020 en 2022. Informatie over het precieze inwinjaar van een specifiek gebied kun je [hier](https://www.ahn.nl/historie) vinden. Let op dat indien een gebouw gebouwd of gewijzigd is na de inwindatum van de meeste recente AHN puntenwolk, het voor kan komen dat dit gebouw nog niet bestaat of niet meer klopt in de 3DBAG.
+| Editie | Inwinseizoenen | Datums in de gepubliceerde vlieglijnen |
+| --- | --- | --- |
+| AHN3 | 2014–2019 | 2013-12-20 tot 2019-03-28 |
+| AHN4 | 2020–2022 | 2019-11-22 tot 2022-03-25 |
+| AHN5 | 2023–2024 | 2022-12-13 tot 2024-03-26 |
+| AHN6 | 2025–2026 | 2025-01-13 tot 2026-04-07 |
 
-Voor de laatste versie van de 3DBAG gebruiken we zowel AHN3 als AHN4. Zo kunnen we voor ieder BAG pand de best mogelijke 3D reconstructie realiseren. Als een pand sinds de inwinning van AHN3 niet gemuteerd is kiezen we de puntenwolk die de beste puntdekking biedt. Hiermee wordt de kans op foutjes in 3D reconstructie door grote delen zonder punten verminderd.
+Voor de laatste paar 3DBAG-releases hebben we alle beschikbare AHN-edities in het reconstructieproces gebruikt. Dit is bedoeld om voor elk gebouw de best mogelijke 3D-reconstructie te garanderen. Als een gebouw is gewijzigd, krijgt de meest recente editie de voorkeur. Als een gebouw sinds de vroegste inwinning (AHN3) niet is veranderd, kiezen we de puntenwolk met de beste puntdekking. Dit verkleint de kans dat een gebouw kleine fouten bevat door grote gaten in de data (occlusies) in de puntenwolk. Het attribuut `b3_pw_bron` legt vast welke AHN-editie (AHN3–AHN6) is gebruikt om het model te reconstrueren. Daarnaast geeft het attribuut `b3_mutatie_ahn*_ahn*` aan of er tussen twee edities een significante wijziging in het gebouw is gedetecteerd.
 
-Dit neemt niet weg dat de puntendichtheid van het AHN tuseen verschillende panden maar ook binnen een pand-polygoon kan varieren. Gaten in de puntenwolk kunnen worden veroorzaakt door bijvoorbeeld occlusie, water/ramen op de daken of de scanhoek bij inwinning. De classificatie van de punten in grond- en gebouwpunten in het AHN is ook niet altijd correct. Het aantal beschikbare punten en de verdeling ervan over het dakvlak heeft een grote invloed op de nauwkeurigheid van de reconstructie. De kwaliteitsattributen bij de gebouwen geven hier een indicatie van.
+Het [AHN-inwinningsprogramma](https://rapportage.hetwaterschapshuis.nl/wp-content/uploads/2026/03/hWh-begroting-2027-V1.0.pdf#page=29) plant voor 2027 nog meer AHN6-inwinning. De hierboven genoemde gepubliceerde vlieglijnen en seizoenen zijn gecontroleerd op 9 december 2026 en zijn gebruikt voor de laatste 3DBAG-release. Let op: wijzigingen, sloop of nieuwbouw die na de laatste lokale AHN-vlucht hebben plaatsgevonden, zijn niet terug te vinden in de puntenwolk of in de gereconstrueerde modellen.
+
+De puntdichtheid is sinds de vroegste edities flink toegenomen: voor de meest recente editie, AHN6, geldt een minimum van 10 punten per vierkante meter. De puntdichtheid kan verschillen tussen gebouwen en zelfs binnen één gebouw. Ook kunnen er gaten in de puntenwolk voorkomen, veroorzaakt door occlusie door objecten, waterplassen op daken of de scanhoek. Het aantal beschikbare punten, de verdeling daarvan en de nauwkeurigheid van hun classificatie hebben een zeer grote invloed op de kwaliteit van de gereconstrueerde modellen. Deze informatie wordt vastgelegd in verschillende [attributen](../../schema/attributes/) in onze output. Concreet geeft `b3_puntdichtheid_ahn*` per editie de puntdichtheid in punten per vierkante meter binnen het BAG-polygoon, en `b3_nodata_fractie_ahn*` het aandeel van de voetafdruk zonder puntdata. Beide kijken alleen naar punten die als gebouw of grond zijn geclassificeerd.
+
+## BAG
+
+De [Basisregistratie Adressen en Gebouwen (BAG)](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag) is de meest gedetailleerde, openbaar beschikbare dataset over gebouwen en adressen in Nederland. De BAG bevat gegevens over alle adressen en gebouwen in Nederland, zoals bouwjaar, oppervlakte, gebruik en registratiestatus. Een overzicht van de attributen van de BAG is te vinden in de [BAG-handleiding](https://imbag.github.io/praktijkhandleiding/attributen).
+
+Gemeenten zijn de bronhouders van de BAG en verantwoordelijk voor de inwinning, het onderhoud en de kwaliteitsborging van de gegevens binnen hun grenzen. De dataset wordt regelmatig bijgewerkt wanneer nieuwe gebouwen worden geregistreerd, gebouwd of gesloopt. De gegevens van alle gemeenten samen worden gecentraliseerd en gepubliceerd door het Kadaster.
+
+De BAG bevat verschillende soorten geometrische objecten. Voor de 3DBAG worden alleen de *panden* gebruikt. De polygonen in de BAG geven de omlijning van een gebouw weer, geprojecteerd van bovenaf (inclusief ondergrondse delen). Voor de elementen die in de BAG-geometrie worden opgenomen, gelden verschillende uitzonderingen. Dakoverstekken worden alleen opgenomen wanneer het bouwelementen zijn die daadwerkelijk een afgesloten en bruikbare binnenruimte creëren. Daarom worden dakoverstekken die geen bruikbare ruimte omsluiten, evenals dakranden, goten, overstekende dakranden, entree-overkappingen en vergelijkbare beschuttende constructies, niet opgenomen in de BAG-geometrie. Als bron voor de 3DBAG gebruiken we altijd de meest recente [BAG 2.0](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag/bag-2.0-producten/bag-2.0-wat-is-er-veranderd) gegevens.
+
+## BGT
+
+De [Basisregistratie Grootschalige Topografie (BGT)](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bgt) is de basisregistratie voor grootschalige topografie van Nederland. De BGT levert gedetailleerde topografische informatie met een geometrische nauwkeurigheid van 30 cm of beter, waaronder wegen, water, terrein, gebouwen en andere objecten. De registratie wordt gezamenlijk onderhouden door gemeenten, provincies, waterschappen en Rijkswaterstaat.
+
+De BGT bevat maaiveld- of voetafdrukgeometrie: de begrenzing van een gebouw waar het de grond raakt. Deze valt vaak samen met de BAG-geometrie. Bij gebouwen op kolommen of palen neemt de BGT bijvoorbeeld de voetafdruk van de kolommen mee wanneer deze constructief dragend zijn of het overstekende deel omsluiten. Meer details over de verschillen tussen BAG en BGT zijn [hier](https://geonovum.github.io/IMGeo-objectenhandboek/pand) te vinden.
+
+In de 3DBAG-pipeline biedt BGT-data context en validatie voor gebouwvoetafdrukken, helpt het bij het detecteren van overbouw en verbetert het daarmee ons begrip van de omliggende topografie.
 
 ## TOP10NL
 
-TOP10NL is onderdeel van de [TOPNL-bestanden](https://www.kadaster.nl/zakelijk/producten/geo-informatie/topnl). Deze behoren tot de [Basisregistratie Topografie (BRT)](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brt). Ditzijn eveneens landsdekkende datasets, die gebruikt kunnen worden als gegevensbron en als ondergrond voor visualisatie. De TOP10NL kan gebruikt worden op schaalniveaus tussen 1:5.000 tot en met 1:25.000. Het bevat onder andere wegdelen, gebouwen en terreinen.
+TOP10NL is een van de [TOPNL-datasets](https://www.kadaster.nl/zakelijk/producten/geo-informatie/topnl), die behoren tot de [Basisregistratie Topografie (BRT)](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brt) van Nederland. TOP10NL kan op verschillende schalen worden gebruikt, van 1:5.000 tot 1:25.000. Het bevat verschillende objecttypen, waaronder gebouwen en hun functie. De TOPNL-data kunnen zowel als databron als voor achtergrondkaarten in visualisaties worden gebruikt.
 
-Uit deze dataset worden uitsluitend de gebouwen gebruikt. Uit de classificatie hiervan kunnen we kassen en warenhuizen identificeren, wat problematische gevallen zijn bij de 3D reconstructie. Daarom modelleren we die uitsluitend in versimpelde vorm.
+Uit de TOP10NL gebruiken we alleen de gebouwen om kassen en grote warenhuizen onder de BAG-objecten te identificeren. Door hun glazen daken vormen kassen een probleem voor ons reconstructiealgoritme. Daarom modelleren we ze alleen in vereenvoudigde vorm.
+
+## CBS
+
+[**Kerncijfers wijken en buurten**](https://opendata.cbs.nl) levert bevolkingsdichtheid, woningtype en nabijheid van voorzieningen. De [**Wijk- en buurtkaart**](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart) levert de buurtgrenzen die worden gebruikt om die cijfers aan BAG-panden te koppelen voor het schatten van het aantal bouwlagen.
+
+## Straat-lidar
+
+De gemeente Amsterdam heeft private straat-lidar beschikbaar gesteld aan het 3DBAG-innovatieplatform. Deze levert gemeten plafondhoogtes voor onderdoorgangen, en de licentie is onbekend. Voor de hoogteschatting kunnen ook terreinhoogtes uit de 5 m digitale terreinmodellen van AHN5 en AHN6 worden gebruikt. De release-inventarisatie vermeldt deze bronnen wanneer ze bijdragen aan gemeten hoogtes. [Verwerking van straat-lidar](release_notes.md#overbouw)
