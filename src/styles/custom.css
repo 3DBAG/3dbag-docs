@@ -4,3 +4,12 @@
 	--sl-font: 'Inter', system-ui, sans-serif;
 	--sl-font-mono: 'Roboto Mono', ui-monospace, monospace;
 }
+
+/* Starlight applies `height: auto` to iframes, which collapses embedded videos.
+   Restore a 16:9 aspect ratio (the only embeds are YouTube videos). */
+.sl-markdown-content iframe {
+	width: 100%;
+	max-width: 560px;
+	height: auto;
+	aspect-ratio: 16 / 9;
+}
