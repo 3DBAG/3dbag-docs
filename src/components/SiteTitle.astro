@@ -1,14 +1,15 @@
 ---
+const base = import.meta.env.BASE_URL;
 const { siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
 <a href={siteTitleHref} class="site-title" translate="no" aria-label="3DBAG">
 	<span class="brand-name">3DBAG</span>
 	<span class="brand-sep">by</span>
-	<img class="brand-logo" src="/assets/images/logo.svg" alt="" width="28" height="28" />
+	<img class="brand-logo" src={`${base}assets/images/logo.svg`} alt="" width="28" height="28" />
 	<span class="brand-name">tudelft3d</span>
 	<span class="brand-sep">+</span>
-	<img class="brand-logo" src="/assets/images/logo-3dgi.svg" alt="" width="28" height="28" />
+	<img class="brand-logo" src={`${base}assets/images/logo-3dgi.svg`} alt="" width="28" height="28" />
 	<span class="brand-name">3DGI</span>
 </a>
 
