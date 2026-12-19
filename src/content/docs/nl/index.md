@@ -26,7 +26,7 @@ De 3DBAG is eveneens een plek voor experimenten. We gebruiken de data zelf ook o
 - **Drie [levels of detail](schema/concepts/#level-of-detail-lod)**.
 Kies de meest geschikte LoD voor je toepassing: LoD1.2, LoD1.3 of LoD2.2.
 - **Zowel 2D als 3D**.
-Naast de 3D modellen bieden we ook 2D projecties van de dakvormen met bijgevoegde hoogtereferenties aan.
+De downloadbare bestanden (CityJSON, GeoPackage, OBJ, IFC) bevatten de 3D modellen. Daarnaast bieden de 2D webservices (WFS en WMS) de 2D projecties van de dakvlakken met bijbehorende hoogtereferenties aan.
 - **Ondergrondse en met elkaar overlappende panden/panddelen niet meegenomen**.
 Zowel volledig ondergrondse als overlappende panden (wanneer een pand boven een ander zweeft) zijn niet meegenomen in de reconstructie. Van panden met delen onder het maaiveld zijn de ondergrondse delen afgesneden.
 - **Terugval op simpele modellen bij problematische invoer**.

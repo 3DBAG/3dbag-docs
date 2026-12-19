@@ -49,4 +49,4 @@ De [**Kerncijfers wijken en buurten**](https://opendata.cbs.nl) van het Centraal
 
 ## Straat-lidar
 
-De gemeente Amsterdam heeft private straat-lidar beschikbaar gesteld aan het 3DBAG-innovatieplatform. Deze levert gemeten plafondhoogtes voor onderdoorgangen, en de licentie is onbekend. Voor de hoogteschatting kunnen ook terreinhoogtes uit de 5 m digitale terreinmodellen van AHN5 en AHN6 worden gebruikt. De release-inventarisatie vermeldt deze bronnen wanneer ze bijdragen aan gemeten hoogtes. [Verwerking van straat-lidar](release_notes.md#overbouw)
+De gemeente Amsterdam heeft private straat-lidar beschikbaar gesteld aan het 3DBAG-innovatieplatform. Deze levert gemeten plafondhoogtes voor onderdoorgangen, en de licentie is onbekend. Voor de hoogteschatting kunnen ook terreinhoogtes uit de 5 m digitale terreinmodellen van AHN5 en AHN6 worden gebruikt. De release-inventarisatie vermeldt deze bronnen wanneer ze bijdragen aan gemeten hoogtes. [Verwerking van straat-lidar](../release_notes/#overbouw)

@@ -4,7 +4,7 @@ title: Webservices
 
 Webservices maken het mogelijk om via een URL exact te specificeren welke 3DBAG gebouwen je wilt downloaden. Wij bieden traditionele 2D webservices (WFS/WMS) en een 3D webservice aan (3DBAG API).
 
-De 2D webservices worden ondersteund door de meeste GIS software pakketten. Ze bevatten zowel de [2D lagen](../schema/layers/), als de tegel-index die we gebruiken voor het verspreiden van de data in de verschillende formaten.
+De 2D webservices worden ondersteund door de meeste GIS-softwarepakketten. Ze leveren direct de [2D lagen](../../schema/layers/) van de 3DBAG - de 2D projecties van de dakvlakken met hun hoogte-attributen - en een tegel-index die overeenkomt met de 3DBAG-tegels die in verschillende formaten gedownload kunnen worden. De 2D lagen zijn alleen via deze webservices beschikbaar.
 
 Daarnaast is er ook een 3DBAG 3D API beschikbaar. Hiermee kunnen alle 3DBAG gebouwen met 3D geometrie en alle beschikbare attributen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat gedownload worden.
 
@@ -89,10 +89,10 @@ Momenteel is de 3DBAG API nog niet OGC-compliant, maar het is wel ons doel om in
 [3D Tiles](https://www.ogc.org/standards/3dtiles/) is een Open Geospatial Consortium community standaard voor het streamen van enorme heterogene 3D geospatial datasets.
 Wij gebruiken 3D Tiles voor het streamen van de gebouwmodellen naar onze 3D Viewer en we stellen dezelfde set 3D Tiles ook beschikbaar voor extern gebruik.
 
-De drie LoD-s (LoD1.2, LoD1.3, LoD2.2) worden als aparte tegelsets aangeboden.
+De drie LoDs (LoD1.2, LoD1.3, LoD2.2) worden als aparte tegelsets aangeboden.
 De link naar de tegelsets is te vinden op onze [Downloads pagina](https://3dbag.nl/nl/download).
 
-Er zijn momenteen geen beperkingen in kwa gebruiksvolume, maar dit kan in de toekomst veranderen.
+Er zijn momenteel geen beperkingen in kwa gebruiksvolume, maar dit kan in de toekomst veranderen.
 De [Copyright notice](https://docs.3dbag.nl/nl/copyright/) is verplicht.
 
 Details van de 3D-tegels:

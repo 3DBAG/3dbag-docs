@@ -2,7 +2,7 @@
 title: In the media
 ---
 
-Below you can find a list of notable articles, posts, tweets and videos about 3D BAG. Please [send us a mail](../contact/) if you think something is missing!
+Below you can find a list of notable articles, posts, tweets and videos about 3D BAG. Please [send us a mail](../../contact/) if you think something is missing!
 
 ## Applications of 3DBAG
 + 3D printing

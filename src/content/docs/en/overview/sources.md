@@ -55,5 +55,5 @@ The [**Kerncijfers wijken en buurten**](https://opendata.cbs.nl) of Statistics N
 
 ## Street LiDAR
 
-The City of Amsterdam contributed private street-level LiDAR to the 3DBAG Innovation Platform. It supplies measured ceiling heights for underpasses, and its licence is unknown. The height estimation can also use terrain elevations from the AHN5 and AHN6 5 m digital terrain models. The release inventory credits these sources when they contribute to measured heights. [Street-level LiDAR processing](release_notes.md#building-overhangs)
+The City of Amsterdam contributed private street-level LiDAR to the 3DBAG Innovation Platform. It supplies measured ceiling heights for underpasses, and its licence is unknown. The height estimation can also use terrain elevations from the AHN5 and AHN6 5 m digital terrain models. The release inventory credits these sources when they contribute to measured heights. [Street-level LiDAR processing](../release_notes/#building-overhangs)
 
