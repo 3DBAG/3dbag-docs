@@ -30,25 +30,46 @@ Note: The 2D layers and the separate `pand` layer of earlier releases are no lon
 
 ### GeoPackage data dump file
 When working with the compressed GeoPackage files, it is not strictly necessary to decompress them.
-GDAL supports [virtual file systems](https://gdal.org/user/virtual_file_systems.html#vsizip-zip-archives), which allows to access the contents of the compressed .gpkg without decompressing the file first.
-The GeoPackage that contains the entire 3DBAG (the data dump file) has been compressed as a [Seek-Optimized ZIP (SOZip)](https://gdal.org/user/virtual_file_systems.html#sozip-seek-optimized-zip) file.
-[GDAL (from version 3.7)](https://gdal.org/user/virtual_file_systems.html#sozip-seek-optimized-zip) supports the seek-optimized profile for .zip files, giving an improved performance.
+GDAL supports [virtual file systems](https://gdal.org/en/stable/user/virtual_file_systems.html#vsigzip-gzipped-file), which allows to access the contents of the compressed .gpkg without decompressing the file first.
+The GeoPackage that contains the entire 3DBAG (the data dump file) is compressed with gzip (`.gpkg.gz`), which GDAL reads through the `/vsigzip/` virtual file system.
+Note that gzip does not support random access, so operations that need to seek through the file can be slower than on a decompressed file.
 
-An example GDAL command for accessing the uncompressed Netherlands GeoPackage:
+An example GDAL command for accessing the compressed Netherlands GeoPackage:
 
-`ogrinfo -so -al /vsizip/3dbag_nl.gpkg.zip`
+`ogrinfo -so -al /vsigzip/3dbag_nl.gpkg.gz`
 
 The compressed GeoPackage files can be imported directly to a PostgreSQL database using [GDAL](https://gdal.org) and more specifically the [ogr2ogr](https://gdal.org/programs/ogr2ogr.html) tool. Here is an example:
 
-`PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsizip/3dbag_nl.gpkg.zip"`
+`PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsigzip/3dbag_nl.gpkg.gz"`
 
 ## GeoPackage in 3D in QGIS
 
-When opening a 3DBAG file in QGIS (by dragging the file or going to `Layer` -> `Add Layer` -> `Add Vector Layer...`), you can choose which layers to import. All layers are 3D, so you can view them in the 3D viewer (exact steps may vary between QGIS versions):
+When opening a 3DBAG file in QGIS (by dragging the file or going to `Layer` -> `Add Layer` -> `Add Vector Layer...`), you can choose which layers to import.
 
-1. Adjust the `Layer Properties`. Go to the `3D View` tab and change `No Symbols` to `Single Symbol` and adjust the settings to your preference. In older QGIS 3 versions you will find the button `Enable 3D renderer` instead.
+To view the data in 3D (steps for QGIS 3.44, exact steps may vary between versions):
 
-2. Go to `View` -> `3D Map View` to open the 3D viewer.
+1. Open the 3D viewer with `View` -> `3D Map Views` -> `New 3D Map View`.
+2. Open the `Layer Properties` of the layer you want to see. Go to the `3D View` tab, tick `Enable 3D Renderer` and keep the renderer on `Single Symbol`.
+3. For the 3DBAG data, set `Altitude clamping` to `Absolute`, so the Z values (NAP elevations) are used instead of the terrain height, and set `Extrusion` to `0` since the geometry already has height.
+4. In the 3D view, click `Zoom Full` to frame the data. Drag with the left mouse button to pan, with the middle button to tilt and rotate, and scroll to zoom.
+
+The `buildingpart_solid_*` layers contain no geometry, so use `semantics` to view the 3D surfaces (roofs, walls and ground surfaces), and `building_multisurface_lod0` for the footprints and attributes.
+
+`semantics` contains the surfaces of all LoDs together (LoD1.2, LoD1.3 and LoD2.2), distinguished by the `geometry_lod` column. The 3D view renders every visible layer that has 3D rendering enabled, so hide the footprint layer if you only want to see the building surfaces.
+
+To view a single LoD, filter the `semantics` layer:
+
+1. Right-click the layer in the `Layers` and open `Layer Properties` -> `Source` and click `Query Builder`.
+2. Enter an expression, for example `"geometry_lod" = '2.2'`.
+3. Click `OK`. Only the matching surfaces are drawn, in 2D and in 3D.
+
+You can combine conditions, for example to see only the LoD2.2 roofs:
+
+`"geometry_lod" = '2.2' AND "semantic_type" = 'RoofSurface'`
+
+To remove the filter, right-click the layer and choose `Filter...` again, clear the expression and click `OK`.
+
+If the 3D view stays empty, check that the layer is visible in the Layers panel, and inspect the camera settings under `Configure...` -> `Advanced` -> `Show camera info` (the `Near plane` and `Far plane` may need adjustment).
 
 <figure>
   <a href="/images_common/gpkg.png">
