@@ -53,6 +53,13 @@ To view the data in 3D (steps for QGIS 3.44, exact steps may vary between versio
 
 1. Open the 3D viewer with `View` -> `3D Map Views` -> `New 3D Map View`.
 2. Open the `Layer Properties` of the layer you want to see. Go to the `3D View` tab, tick `Enable 3D Renderer` and keep the renderer on `Single Symbol`.
+<figure>
+  <a href="/images_common/gpkg.png">
+    <img src="/images_common/gpkg.png" width="400" />
+  </a>
+  <figcaption>The tab in the Layer Properties with the settings for the 3D Map View.</figcaption>
+</figure>
+
 3. For the 3DBAG data, set `Altitude clamping` to `Absolute`, so the Z values (NAP elevations) are used instead of the terrain height, and set `Extrusion` to `0` since the geometry already has height.
 4. In the 3D view, click `Zoom Full` to frame the data. Drag with the left mouse button to pan, with the middle button to tilt and rotate, and scroll to zoom.
 
@@ -74,12 +81,6 @@ To remove the filter, right-click the layer and choose `Filter...` again, clear 
 
 If the 3D view stays empty, check that the layer is visible in the Layers panel, and inspect the camera settings under `Configure...` -> `Advanced` -> `Show camera info` (the `Near plane` and `Far plane` may need adjustment).
 
-<figure>
-  <a href="/images_common/gpkg.png">
-    <img src="/images_common/gpkg.png" width="400" />
-  </a>
-  <figcaption>The tab in the Layer Properties with the settings for the 3D Map View.</figcaption>
-</figure>
 
 <figure>
   <a href="/images_common/gpkg2.png">
