@@ -2,19 +2,21 @@
 title: About Us
 ---
 
-The [3D geoinformation research group](https://3d.bk.tudelft.nl/) is part of the [Delft University of Technology](https://www.tudelft.nl/), and is affiliated with [AMS, the Amsterdam Institute for Advanced Metropolitan Solutions](https://www.ams-institute.org/). It focuses on the technologies underpinning geographical information systems (GIS), and aims at designing, developing, and implementing better systems to model 3D cities, buildings, and landscapes. These systems help in environmental modelling, urban planning, crisis management, automated cartographic generalisation, information modelling, modelling of the interior of buildings, etc. It is a multidisciplinary group, consisting of computer scientists, geomatics engineers, and geographers.
+The 3DBAG is the result of a joint effort by the 3D geoinformation research group at TU Delft and 3DGI.
 
-[3DGI](https://3dgi.xyz/) is a spin-off of the research group and does consultancy and software development in the field of 3D geo-information.
+The [3D geoinformation research group](https://3d.bk.tudelft.nl/) is part of [TU Delft](https://www.tudelft.nl/). The group focuses on the technologies underpinning geographic information systems (GIS) and aims to design, develop and implement better systems for modelling 3D cities, buildings and landscapes.
+
+[3DGI](https://3dgi.xyz/) is a spin-off of the research group and provides consultancy and software development in the field of 3D geoinformation.
 
 The 3DBAG is currently maintained by:
 
-+ Balázs Dukai (3DGI)
-+ Ravi Peters (3DGI)
-+ Gina Stavropoulou (tudelft3d)
-+ Jantien Stoter (tudelft3d)
+- Balázs Dukai (3DGI)
+- Ravi Peters (3DGI)
+- Gina Stavropoulou (tudelft3d)
+- Jantien Stoter (tudelft3d)
 
-In the past also the following persons have contributed to the creation of the 3DBAG:
+The following people have also contributed to the 3DBAG in the past:
 
-+ Jordi van Liempt
-+ Stelios Vitalis
-+ Teng Wu
+- Jordi van Liempt
+- Stelios Vitalis
+- Teng Wu
