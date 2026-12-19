@@ -44,7 +44,7 @@ All layers are imported as separate tables, with the 3D geometries as PostGIS ge
 
 Alternatively, you can import the layers with QGIS: open `Database` -> `DB Manager`, connect to your PostGIS database and use `Import Layer/File`. Converting the geometry type first is no longer necessary, since the geometry type is already uniform within each layer.
 
-### GeoPackage data dump file
+## GeoPackage data dump file
 When working with the compressed GeoPackage files, it is not strictly necessary to decompress them.
 GDAL supports [virtual file systems](https://gdal.org/en/stable/user/virtual_file_systems.html#vsigzip-gzipped-file), which allows to access the contents of the compressed .gpkg without decompressing the file first.
 The GeoPackage that contains the entire 3DBAG (the data dump file) is compressed with gzip (`.gpkg.gz`), which GDAL reads through the `/vsigzip/` virtual file system.
@@ -79,7 +79,7 @@ To view the data in 3D (steps for QGIS 3.44, exact steps may vary between versio
   <a href="/images_common/gpkg2.png">
     <img src="/images_common/gpkg2.png" />
   </a>
-  <figcaption>A portion of the 3DBAG data in GeoPackage format. On the top is the 3D Map View, in the left the attributes, and in the bottom the 2D features.</figcaption>
+  <figcaption>A portion of the 3DBAG data in GeoPackage format. At the top is the 3D Map View and on the left the attributes.</figcaption>
 </figure>
 
 The `buildingpart_solid_*` layers contain no geometry, so use `semantics` to view the 3D surfaces (roofs, walls and ground surfaces), and `building_multisurface_lod0` for the footprints and attributes.
@@ -88,7 +88,7 @@ The `buildingpart_solid_*` layers contain no geometry, so use `semantics` to vie
 
 To view a single LoD, filter the `semantics` layer:
 
-1. Right-click the layer in the `Layers` and open `Layer Properties` -> `Source` and click `Query Builder`.
+1. Right-click the layer in the `Layers` panel and open `Layer Properties` -> `Source` and click `Query Builder`.
 2. Enter an expression, for example `"geometry_lod" = '2.2'`.
 3. Click `OK`. Only the matching surfaces are drawn, in 2D and in 3D.
 
