@@ -1,58 +1,58 @@
 {
-  "pand": {
+  "building_multisurface_lod0": {
     "en": {
-      "description": "Stores the attributes and geometry of the `Pand` object of the BAG, plus the attributes of the 3DBAG that relate to the whole building. Contains only those buildings that went into the reconstruction. The attribute [`fid`](attributes/#fid) is the unique, numeric ID of the objects. Besides being the primary key, `fid` is also used for joining the other layers to `pand`."
+      "description": "The LoD0 footprint (`MultiSurface`) of each building, with all attributes of the building. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers. Attributes are stored in columns prefixed with `attribute__`."
     },
     "nl": {
-      "description": "Bevat de attributen en geometrie van het `Pand`-object van de BAG, plus de attributen van de 3DBAG die verband hebben met het gehele gebouw. Omvat uitsluitend de gebouwen die daadwerkelijk door de reconstructie gegaan zijn. Het attribuut `fid` is het unieke, numerieke ID van de objecten. Naast dat het de primaire *key* is, wordt `fid` ook gebruikt voor het samenvoegen van andere lagen met `pand`."
+      "description": "De LoD0-voetafdruk (`MultiSurface`) van elk gebouw, met alle attributen van het gebouw. De kolom `cityobject_id` bevat de BAG-identificatie en kan gebruikt worden om de lagen te koppelen. Attributen staan in kolommen met het voorvoegsel `attribute__`."
     }
   },
-  "lod12_3d": {
+  "buildingpart_solid_lod1_2": {
     "en": {
-      "description": "A 3D model of the building parts above the terrain, modelled in LoD1.2. Can join to `pand` on `fid`."
+      "description": "The building parts at LoD1.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces."
     },
     "nl": {
-      "description": "Een 3D model van de bovengrondse gebouwdelen, gemodelleerd in LoD1.2. Kan samengevoegd worden met `pand` op `fid`."
+      "description": "De gebouwdelen in LoD1.2. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken."
     }
   },
-  "lod12_2d": {
+  "buildingpart_solid_lod1_3": {
     "en": {
-      "description": "The 2D projection of the LoD1.2 model. The elevation of the detected LoD1.2 roof planes are stored as height attributes ([`h_dak_*`](attributes/#h_dak_50p)). Only the above terrain parts of the BAG footprint are included. Can join to `pand` on `fid`."
+      "description": "The building parts at LoD1.3. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces."
     },
     "nl": {
-      "description": "De 2D projectie van het LoD1.2 model. De elevatie van de gedetecteerde LoD1.2 dakoppervlakken zijn opgeslagen als hoogteattributen ([`h_dak_*`](attributes/#h_dak_50p)). Alleen de bovengrondse delen van de BAG-voetafdruk zijn meegenomen. Kan samengevoegd worden met `pand` op `fid`."
+      "description": "De gebouwdelen in LoD1.3. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken."
     }
   },
-  "lod13_3d": {
+  "buildingpart_solid_lod2_2": {
     "en": {
-      "description": "A 3D model of the building parts above the terrain, modelled in LoD1.3. Can join to `pand` on `fid`."
+      "description": "The building parts at LoD2.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces."
     },
     "nl": {
-      "description": "Een 3D model van de bovengrondse gebouwdelen, gemodelleerd in LoD1.3. Kan samengevoegd worden met `pand` op `fid`."
+      "description": "De gebouwdelen in LoD2.2. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken."
     }
   },
-  "lod13_2d": {
+  "semantics": {
     "en": {
-      "description": "The 2D projection of the LoD1.3 model. The elevation of the detected LoD1.3 roof planes are stored as height attributes ([`h_dak_*`](attributes/#h_dak_50p)). Only the above terrain parts of the BAG footprint are included. Can join to `pand` on `fid`."
+      "description": "One row per semantic surface of the 3D models, with the surface geometry, its type (`semantic_type`) and surface attributes (e.g. `b3_z_dak_50p` and `b3_hellingshoek`). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid."
     },
     "nl": {
-      "description": "De 2D projectie van het LoD1.3 model. De elevatie van de gedetecteerde LoD1.3 dakoppervlakken zijn opgeslagen als hoogteattributen ([`h_dak_*`](attributes/#h_dak_50p)). Alleen de bovengrondse delen van de BAG-voetafdruk zijn meegenomen. Kan samengevoegd worden met `pand` op `fid`."
+      "description": "Eén rij per semantisch oppervlak van de 3D-modellen, met de geometrie van het oppervlak, het type (`semantic_type`) en de oppervlakattributen (bijv. `b3_z_dak_50p` en `b3_hellingshoek`). `geometry_id` koppelt een oppervlak aan zijn gebouwdeel, en `primitive_ix`, `shell_ix` en `surface_ix` bepalen de positie binnen het solid."
     }
   },
-  "lod22_3d": {
+  "cityobject_hierarchy": {
     "en": {
-      "description": "A 3D model of the building parts above the terrain, modelled in LoD2.2. Can join to `pand` on `fid`."
+      "description": "Parent/child relations between city objects: each `Building` is linked to its `BuildingPart`s."
     },
     "nl": {
-      "description": "Een 3D model van de bovengrondse gebouwdelen, gemodelleerd in LoD2.2. Kan samengevoegd worden met `pand` op `fid`."
+      "description": "Ouder-kindrelaties tussen city objects: elk `Building` is gekoppeld aan zijn `BuildingPart`(s)."
     }
   },
-  "lod22_2d": {
+  "semantic_hierarchy": {
     "en": {
-      "description": "The 2D projection of the LoD2.2 model. The elevation of the detected LoD2.2 roof planes are stored as height attributes ([`h_dak_*`](attributes/#h_dak_50p)). Note that the slanted roof planes of the 3D model cannot be reconstructed from these 2D polygons and height attributes. Only the above terrain parts of the BAG footprint are included. Can join to `pand` on `fid`."
+      "description": "Parent/child relations between semantic surfaces."
     },
     "nl": {
-      "description": "De 2D projectie van het LoD2.2 model. De elevatie van de gedetecteerde LoD2.2 dakoppervlakken zijn opgeslagen als hoogteattributen ([`h_dak_*`](attributes/#h_dak_50p)). Alleen de bovengrondse delen van de BAG-voetafdruk zijn meegenomen. Kan samengevoegd worden met `pand` op `fid`."
+      "description": "Ouder-kindrelaties tussen semantische oppervlakken."
     }
   }
 }
