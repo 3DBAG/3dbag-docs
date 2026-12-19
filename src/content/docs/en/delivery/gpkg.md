@@ -10,6 +10,10 @@ Note: To automatically download multiple 3DBAG tiles in GeoPackage format, pleas
 
 ## Layers
 
+The structure of the GeoPackage changed in this release and is not compatible with earlier releases. Instead of a separate `pand` layer, 2D layers and one 3D layer per LoD, the file now follows the structure of the CityJSON data model: one row per building and building part, one row per semantic surface, and explicit hierarchy tables. This preserves the semantic surfaces, their attributes (such as roof slope, azimuth and elevation) and the object hierarchy in a single relational file, and keeps the attribute names consistent across all our output formats. The 2D layers are no longer included; the LoD0 footprint is available on `building_multisurface_lod0`.
+
+Each GeoPackage file has the following layers:
+
 | Layer | Geometry | Contents |
 | --- | --- | --- |
 | `building_multisurface_lod0` | 3D MultiPolygon | The LoD0 footprint of each building, with all building attributes. |
@@ -26,7 +30,6 @@ The solid geometry is not stored in the `geom` column of the `buildingpart_solid
 
 `cityobject_hierarchy` links each `Building` to its `BuildingPart`s, while `semantic_hierarchy` links semantic surfaces to each other.
 
-Note: The 2D layers and the separate `pand` layer of earlier releases are no longer included.
 
 ### GeoPackage data dump file
 When working with the compressed GeoPackage files, it is not strictly necessary to decompress them.
