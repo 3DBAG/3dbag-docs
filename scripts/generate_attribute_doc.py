@@ -38,23 +38,28 @@ def create_main_table(attribute: Attribute, lang: DocumentationLanguage) -> str:
     unit = attribute.unit.get_translation(lang) if attribute.unit else None
     scale = attribute.scale.get_translation(lang) if attribute.scale else None
 
+    if lang == DocumentationLanguage.EN:
+        labels = ["Description", "Source", "Data Type", "Unit", "Scale",
+                  "Precision", "Value Format", "Nullable", "Semantic Type"]
+        headers = ["Property", "Value"]
+    else:
+        labels = ["Omschrijving", "Bron", "Datatype", "Eenheid", "Schaal",
+                  "Precisie", "Waardeformaat", "Nullable", "Semantisch type"]
+        headers = ["Eigenschap", "Waarde"]
+
     table_content = [
-        ["Description", description],
-        ["Source", format_value(attribute.source)],
-        ["Data Type", format_value(str(attribute.type))],
-        ["Unit", format_value(unit)],
-        ["Scale", format_value(scale)],
-        ["Precision", format_value(attribute.precision)],
-        ["Value Format", format_value(attribute.value_format, verbatim=True)],
-        ["Nullable", format_value(attribute.nullable)],
-        ["Semantic Type", format_value(attribute.semantic_type)]
+        [labels[0], description],
+        [labels[1], format_value(attribute.source)],
+        [labels[2], format_value(str(attribute.type))],
+        [labels[3], format_value(unit)],
+        [labels[4], format_value(scale)],
+        [labels[5], format_value(attribute.precision)],
+        [labels[6], format_value(attribute.value_format, verbatim=True)],
+        [labels[7], format_value(attribute.nullable)],
+        [labels[8], format_value(attribute.semantic_type)]
     ]
 
-    if lang == DocumentationLanguage.EN:
-        table_main_headers = ["Property", "Value"]
-    else:
-        table_main_headers = ["Eigenschap", "Waarde"]
-    return tabulate(table_content, headers=table_main_headers, tablefmt=TABLE_FORMAT)
+    return tabulate(table_content, headers=headers, tablefmt=TABLE_FORMAT)
 
 
 def create_values_table(attribute: Attribute, lang: DocumentationLanguage) -> Optional[str]:
@@ -98,24 +103,31 @@ def geopackage_entries(name: str) -> list[tuple[str, str]]:
 
 def create_formats_table(attribute_name: str, lang: DocumentationLanguage) -> Optional[str]:
     """Create the data format availability table for an attribute."""
+    if lang == DocumentationLanguage.EN:
+        format_header, property_header, value_header = "Data Format", "Property", "Value"
+        location_label, type_label = "Locations", "Data Type"
+    else:
+        format_header, property_header, value_header = "Bestandsformaat", "Eigenschap", "Waarde"
+        location_label, type_label = "Locaties", "Datatype"
+
     table_content = []
 
     for location, data_type in cityjson_entries(attribute_name):
-        table_content.append(["CityJSON", "Locations", location])
-        table_content.append(["CityJSON", "Data Type", data_type])
+        table_content.append(["CityJSON", location_label, location])
+        table_content.append(["CityJSON", type_label, data_type])
 
     for location, data_type in geopackage_entries(attribute_name):
-        table_content.append(["GeoPackage", "Locations", location])
-        table_content.append(["GeoPackage", "Data Type", data_type])
+        table_content.append(["GeoPackage", location_label, location])
+        table_content.append(["GeoPackage", type_label, data_type])
 
     if not table_content:
         return None
 
-    if lang == DocumentationLanguage.EN:
-        table_formats_headers = ["Data Format", "Property", "Value"]
-    else:
-        table_formats_headers = ["Bestandsformaat", "Eigenschap", "Waarde"]
-    return tabulate(table_content, headers=table_formats_headers, tablefmt=TABLE_FORMAT)
+    return tabulate(
+        table_content,
+        headers=[format_header, property_header, value_header],
+        tablefmt=TABLE_FORMAT,
+    )
 
 
 def attribute_to_markdown(attribute_name: str, attribute: Attribute,
