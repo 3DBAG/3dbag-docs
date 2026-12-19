@@ -2,12 +2,31 @@
 title: GeoPackage
 ---
 
-[GeoPackage](https://www.geopackage.org/) is an open geodata format, based on [SQLite](https://www.sqlite.org/index.html). It supports vector features, tile matrix sets, attributes and also extensions. The format can be used for storing certain types of 3D geometry. It is widely adopted an can be used in QGIS, ArcGIS and FME too.
+[GeoPackage](https://www.geopackage.org/) is an open geodata format, based on [SQLite](https://www.sqlite.org/index.html). It supports vector features, tile matrix sets, attributes and also extensions. The format can be used for storing certain types of 3D geometry. It is widely adopted and can be used in QGIS, ArcGIS and FME.
 
-We have 3DBAG GeoPackage files available separately for each tile, and we also offer one big file that contains the entire 3DBAG dataset. The GeoPackage files contain [all the layers](../../schema/layers/).
-
+We have 3DBAG GeoPackage files available separately for each tile, and we also offer one big file that contains the entire 3DBAG dataset. All geometries are in the [Amersfoort / RD New + NAP height](https://epsg.io/7415) coordinate reference system (EPSG:7415).
 
 Note: To automatically download multiple 3DBAG tiles in GeoPackage format, please refer to [this script](https://github.com/3DBAG/3dbag-scripts/blob/main/tile_download.py).
+
+## Layers
+
+| Layer | Geometry | Contents |
+| --- | --- | --- |
+| `building_multisurface_lod0` | 3D MultiPolygon | The LoD0 footprint of each building, with all building attributes. |
+| `buildingpart_solid_lod1_2` | - (surfaces in `semantics`) | One row per building part at LoD1.2. |
+| `buildingpart_solid_lod1_3` | - (surfaces in `semantics`) | One row per building part at LoD1.3. |
+| `buildingpart_solid_lod2_2` | - (surfaces in `semantics`) | One row per building part at LoD2.2. |
+| `semantics` | 3D Polygon | One row per semantic surface, with the surface geometry and surface attributes. |
+| `cityobject_hierarchy` | - | Parent/child relations between city objects. |
+| `semantic_hierarchy` | - | Parent/child relations between semantic surfaces. |
+
+The building attributes are stored on `building_multisurface_lod0`, in columns prefixed with `attribute__` (e.g. `attribute__b3_h_gebouw`). The column `cityobject_id` contains the BAG identificatie of the building and can be used to join the layers. The [attributes page](../../schema/attributes/) describes each attribute.
+
+The solid geometry is not stored in the `geom` column of the `buildingpart_solid_*` layers. Instead, `geometry_id` links each building part to the rows in `semantics`, which contains the geometry of every individual surface. There, `primitive_ix`, `shell_ix` and `surface_ix` locate the surface within the solid, and `semantic_type` gives its type (e.g. `RoofSurface` or `WallSurface`). Surface attributes such as `attribute__b3_hellingshoek` and `attribute__b3_z_dak_50p` are also stored in `semantics`.
+
+`cityobject_hierarchy` links each `Building` to its `BuildingPart`s, while `semantic_hierarchy` links semantic surfaces to each other.
+
+Note: The 2D layers and the separate `pand` layer of earlier releases are no longer included.
 
 ### GeoPackage data dump file
 When working with the compressed GeoPackage files, it is not strictly necessary to decompress them.
@@ -17,7 +36,7 @@ The GeoPackage that contains the entire 3DBAG (the data dump file) has been comp
 
 An example GDAL command for accessing the uncompressed Netherlands GeoPackage:
 
-`ogrinfo -so -al /vsizip/nl_3dbag.gpkg.zip`
+`ogrinfo -so -al /vsizip/3dbag_nl.gpkg.zip`
 
 The compressed GeoPackage files can be imported directly to a PostgreSQL database using [GDAL](https://gdal.org) and more specifically the [ogr2ogr](https://gdal.org/programs/ogr2ogr.html) tool. Here is an example:
 
@@ -25,7 +44,7 @@ The compressed GeoPackage files can be imported directly to a PostgreSQL databas
 
 ## GeoPackage in 3D in QGIS
 
-When opening a 3DBAG file in QGIS (by dragging the file or going to `Layer` -> `Add Layer` -> `Add Vector Layer...`), you can choose which layers to import. In QGIS 3 it is possible to view the 3D layers in the 3D viewer (exact steps may vary between versions):
+When opening a 3DBAG file in QGIS (by dragging the file or going to `Layer` -> `Add Layer` -> `Add Vector Layer...`), you can choose which layers to import. All layers are 3D, so you can view them in the 3D viewer (exact steps may vary between QGIS versions):
 
 1. Adjust the `Layer Properties`. Go to the `3D View` tab and change `No Symbols` to `Single Symbol` and adjust the settings to your preference. In older QGIS 3 versions you will find the button `Enable 3D renderer` instead.
 
