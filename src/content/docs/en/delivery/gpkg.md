@@ -30,6 +30,19 @@ The solid geometry is not stored in the `geom` column of the `buildingpart_solid
 
 `cityobject_hierarchy` links each `Building` to its `BuildingPart`s, while `semantic_hierarchy` links semantic surfaces to each other.
 
+## Import to PostgreSQL
+
+The GeoPackage can be imported directly into a PostgreSQL database with [PostGIS](https://postgis.net/) enabled, using [GDAL](https://gdal.org) and more specifically the [ogr2ogr](https://gdal.org/programs/ogr2ogr.html) tool:
+
+```sh
+psql -d postgres -c 'CREATE DATABASE 3dbag;'
+psql -d 3dbag -c 'CREATE EXTENSION postgis;'
+ogr2ogr -f PostgreSQL PG:"dbname=3dbag" 8-908-556.gpkg -lco SPATIAL_INDEX=NONE -gt 65536
+```
+
+All layers are imported as separate tables, with the 3D geometries as PostGIS geometries in EPSG:7415.
+
+Alternatively, you can import the layers with QGIS: open `Database` -> `DB Manager`, connect to your PostGIS database and use `Import Layer/File`. Converting the geometry type first is no longer necessary, since the geometry type is already uniform within each layer.
 
 ### GeoPackage data dump file
 When working with the compressed GeoPackage files, it is not strictly necessary to decompress them.
@@ -62,6 +75,12 @@ To view the data in 3D (steps for QGIS 3.44, exact steps may vary between versio
 
 3. For the 3DBAG data, set `Altitude clamping` to `Absolute`, so the Z values (NAP elevations) are used instead of the terrain height, and set `Extrusion` to `0` since the geometry already has height.
 4. In the 3D view, click `Zoom Full` to frame the data. Drag with the left mouse button to pan, with the middle button to tilt and rotate, and scroll to zoom.
+<figure>
+  <a href="/images_common/gpkg2.png">
+    <img src="/images_common/gpkg2.png" />
+  </a>
+  <figcaption>A portion of the 3DBAG data in GeoPackage format. On the top is the 3D Map View, in the left the attributes, and in the bottom the 2D features.</figcaption>
+</figure>
 
 The `buildingpart_solid_*` layers contain no geometry, so use `semantics` to view the 3D surfaces (roofs, walls and ground surfaces), and `building_multisurface_lod0` for the footprints and attributes.
 
@@ -77,45 +96,3 @@ You can combine conditions, for example to see only the LoD2.2 roofs:
 
 `"geometry_lod" = '2.2' AND "semantic_type" = 'RoofSurface'`
 
-To remove the filter, right-click the layer and choose `Filter...` again, clear the expression and click `OK`.
-
-If the 3D view stays empty, check that the layer is visible in the Layers panel, and inspect the camera settings under `Configure...` -> `Advanced` -> `Show camera info` (the `Near plane` and `Far plane` may need adjustment).
-
-
-<figure>
-  <a href="/images_common/gpkg2.png">
-    <img src="/images_common/gpkg2.png" />
-  </a>
-  <figcaption>A portion of the 3DBAG data in GeoPackage format. On the top is the 3D Map View, in the left the attributes, and in the bottom the 2D features.</figcaption>
-</figure>
-
-## Import from QGIS to Postgres
-To import your 3DBAG `.gpkg` file from QGIS into your PostgreSQL database, you may need to convert the geometry column type to ensure compatibility. Follow these steps:
-
-#### 1) Convert Geometry Type:
-
-Use the `Collect Geometries` tool to standardize the geometry type.
-Go to `Vector` → `Geometry Tools` → `Collect Geometries`.
-Select your layer and create a temporary output layer.
-
- <figure>
-  <a href="/images_common/gpkg3.png">
-    <img src="/images_common/gpkg3.png" />
-  </a>
-  <figcaption>Changing the geometry column type in QGIS.</figcaption>
-</figure>
-
-#### 2) Import the Layer to PostgreSQL
-
-1) Open `Database`-->`DB Manager`
-2) Expand `PostGIS` and connect to your database.
-3) Click the `Import Layer/File` button and
-4) Select the temporary layer as the input.
-5) Fill in the required details (table name, schema, etc.)
-
- <figure>
-  <a href="/images_common/gpkg4.png">
-    <img src="/images_common/gpkg4.png" />
-  </a>
-  <figcaption>How to import layer from QGIS to your DB.</figcaption>
-</figure>
