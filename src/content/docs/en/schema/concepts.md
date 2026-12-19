@@ -13,7 +13,7 @@ These labels are called *semantics*, and accordingly we call the labelled surfac
 In the 3DBAG, we use the so called [*improved LoD specification*](http://doi.org/10.1016/j.compenvurbsys.2016.04.005), as it is displayed in the figure below.
 
 <figure>
-  <img src="https://3d.bk.tudelft.nl/lod/lodtud.png" />
+  <img src="/images_common/lodtud.png" />
   <figcaption><b>An improved LOD specification for 3D building models.</b> Filip Biljecki, Hugo Ledoux, and Jantien Stoter. Computers, Environment and Urban Systems, 59: 25–37, 2016. <a href="http://doi.org/10.1016/j.compenvurbsys.2016.04.005">DOI</a></figcaption>
 </figure>
 
