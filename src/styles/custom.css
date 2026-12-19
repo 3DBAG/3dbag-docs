@@ -114,3 +114,12 @@ h6 {
 	height: auto;
 	aspect-ratio: 16 / 9;
 }
+
+/* Figure captions: smaller and muted so they read as captions, not body text */
+.sl-markdown-content figcaption {
+	margin-top: 0.5rem;
+	font-size: var(--sl-text-sm);
+	font-style: italic;
+	line-height: var(--sl-line-height);
+	color: var(--sl-color-gray-3);
+}
