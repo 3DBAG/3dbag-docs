@@ -1,11 +1,57 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { satteri } from '@astrojs/markdown-satteri';
+
+const base = process.env.ASTRO_BASE || '/';
+const basePrefix = base.replace(/\/$/, '');
+
+// Prefix root-absolute URLs with the configured base path. Astro does this for
+// URLs it generates itself, but not for hand-written ones such as
+// <img src="/images_common/...">, which break when the site is deployed under a
+// sub-path (e.g. ASTRO_BASE=/3dbag-docs).
+const withBase = (url) => {
+	if (!basePrefix || !url.startsWith('/') || url.startsWith('//')) {
+		return url;
+	}
+	if (url === basePrefix || url.startsWith(`${basePrefix}/`)) {
+		return url;
+	}
+	return basePrefix + url;
+};
+
+const prefixBaseUrls = {
+	name: 'prefix-base-urls',
+	element: {
+		filter: ['a', 'img', 'source', 'video', 'audio'],
+		visit(node, ctx) {
+			for (const name of ['src', 'href', 'poster']) {
+				const value = node.properties?.[name];
+				if (typeof value === 'string') {
+					ctx.setProperty(node, name, withBase(value));
+				}
+			}
+		},
+	},
+	raw(node, ctx) {
+		const value = node.value.replace(
+			/\b(src|href|poster)=("|')(\/(?!\/)[^"']*)\2/gi,
+			(match, attribute, quote, url) =>
+				`${attribute}=${quote}${withBase(url)}${quote}`,
+		);
+		if (value !== node.value) {
+			ctx.replaceNode(node, { type: 'raw', value });
+		}
+	},
+};
 
 // https://astro.build/config
 export default defineConfig({
 	site: process.env.ASTRO_SITE || 'https://docs.3dbag.nl/',
-	base: process.env.ASTRO_BASE || '/',
+	base,
+	markdown: {
+		processor: satteri({ hastPlugins: [prefixBaseUrls] }),
+	},
 	integrations: [
 		starlight({
 			title: '3DBAG',
