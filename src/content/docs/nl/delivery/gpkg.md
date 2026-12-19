@@ -56,7 +56,9 @@ Een voorbeeld van een GDAL-commando om het gecomprimeerde Nederlandse GeoPackage
 
 De gecomprimeerde GeoPackage-bestanden kunnen direct in een PostgreSQL-database geïmporteerd worden met [GDAL](https://gdal.org) en meer specifiek de [ogr2ogr](https://gdal.org/programs/ogr2ogr.html)-tool. Hier is een voorbeeld:
 
-`PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsigzip/3dbag_nl.gpkg.gz"`
+```sh
+PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsigzip/3dbag_nl.gpkg.gz"
+```
 
 ## GeoPackage in 3D in QGIS
 
