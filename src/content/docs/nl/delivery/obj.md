@@ -4,7 +4,9 @@ title: Wavefront OBJ
 
 [Wavefront OBJ](http://paulbourke.net/dataformats/obj/) is een open bestandsformaat voor 3D graphics. Het bevat dus geen attributen van de 3DBAG gebouwen, maar uitsluitend de geometrieën. Het is voornamelijk beschikbaar voor het integreren van de 3DBAG data in 3D CAD software (waar mogelijk conversie van de data voor benodigd is) en software voor 3D-modellering (bijvoorbeeld [Blender](https://www.blender.org/)).
 
-De OBJ-bestanden van de 3DBAG bevatten alleen de 3D geometrieën en [elke 3D laag](../schema/layers/) is opgeslagen in een apart bestand. Ze zijn gecomprimeerd in een ZIP-bestand per tegel. De object-coördinaten zijn in het [Amersfoort / RD New + NAP height](http://epsg.io/7415) geodetisch coördinatensysteem.
+De OBJ-bestanden van de 3DBAG bevatten alleen de 3D geometrieën en [elke 3D laag](../../schema/layers/) is opgeslagen in een apart bestand. Per tegel zijn er drie OBJ-bestanden, gecomprimeerd in één ZIP-bestand: `{tile}-lod12.obj`, `{tile}-lod13.obj` en `{tile}-lod22.obj`. De object-coördinaten zijn in het [Amersfoort / RD New + NAP-hoogte](https://epsg.io/7415) coördinatenstelsel.
+
+NB: In de nieuwste release bevat de OBJ-output geen materiaalkleuren (er wordt geen `.mtl`-bestand meegeleverd). Dit is een bekend probleem.
 
 NB: Om geautomatiseerd meerdere 3DBAG-tiles in OBJ-formaat te downloaden, kun je [dit script](https://github.com/3DBAG/3dbag-scripts/blob/main/tile_download.py) gebruiken.
 
