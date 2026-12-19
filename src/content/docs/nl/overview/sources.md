@@ -45,7 +45,7 @@ Uit de TOP10NL gebruiken we alleen de gebouwen om kassen en grote warenhuizen on
 
 ## CBS
 
-[**Kerncijfers wijken en buurten**](https://opendata.cbs.nl) levert bevolkingsdichtheid, woningtype en nabijheid van voorzieningen. De [**Wijk- en buurtkaart**](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart) levert de buurtgrenzen die worden gebruikt om die cijfers aan BAG-panden te koppelen voor het schatten van het aantal bouwlagen.
+De [**Kerncijfers wijken en buurten**](https://opendata.cbs.nl) van het Centraal Bureau voor de Statistiek (CBS) leveren statistieken op buurtniveau, waaronder bevolkingsdichtheid, het aandeel meergezinswoningen en de gemiddelde afstand tot handel en horeca. De [**Wijk- en buurtkaart**](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart) levert de buurtgrenzen die worden gebruikt om die cijfers aan BAG-panden te koppelen. Samen vormen ze invoerkenmerken voor het schatten van het aantal bouwlagen (`b3_bouwlagen`) per gebouw.
 
 ## Straat-lidar
 

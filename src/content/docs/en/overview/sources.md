@@ -51,7 +51,7 @@ From the TOP10NL, we only use the buildings to identify greenhouses and large wa
 
 ## CBS
 
-[**Kerncijfers wijken en buurten**](https://opendata.cbs.nl) supplies population density, housing type and proximity to facilities. The [**Wijk- en buurtkaart**](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart) provides the neighbourhood boundaries used to join those figures to BAG buildings for estimating the number of storeys.
+The [**Kerncijfers wijken en buurten**](https://opendata.cbs.nl) of Statistics Netherlands (CBS) provide neighbourhood-level statistics, including population density, the share of multi-family dwellings and the average distance to shops and hospitality. The [**Wijk- en buurtkaart**](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart) provides the neighbourhood boundaries used to join these figures to BAG buildings. Together they form input features for estimating the number of storeys (`b3_bouwlagen`) of each building.
 
 ## Street LiDAR
 
