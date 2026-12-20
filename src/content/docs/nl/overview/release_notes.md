@@ -92,7 +92,7 @@ Speciale dank aan Amir Hakim voor zijn werk aan de IFC-export.
 #### Toegevoegd
 + Nieuwe uitvoerformaten
     + [3D Tiles versie 1.1](../../delivery/webservices/#3d-tiles)
-    + [IFC versie 4.3](../../delivery/ifc/)
+    + [IFC versie 4](../../delivery/ifc/)
 + Nieuwe attributen:
     + [`b3_h_nok`](../../schema/attributes/#b3_h_nok)
     + [`b3_n_nok`](../../schema/attributes/#b3_n_nok)
