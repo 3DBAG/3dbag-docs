@@ -85,7 +85,7 @@ Special thanks to Amir Hakim for his work on the IFC export functionality.
 + Removed attribute `b3_succes`
 + Fixed extremely low and negative roof elevation values for some buildings
 + Fixed in tile download map:
-    + [Transparancy reduces after map move](https://github.com/3DBAG/3dbag-viewer/issues/95)
+    + [Transparency reduces after map move](https://github.com/3DBAG/3dbag-viewer/issues/95)
     + Map start point is now set to the center of the country.
 + New attribute schema page in [documentation](https://docs.3dbag.nl/en/schema/attributes/)
 
@@ -117,9 +117,9 @@ This release counts 10 796 210 BAG objects with a 3D building model and was fund
 
 #### Changed / Fixed
 + Fixed: attributes `b3_azimut`, `b3_hellingshoek` are null for many buildings.
-+ Removed atribute `b3_reconstructie_onvolledig`, replaced by `b3_extrusie` and `b3_pw_onvoldoende`.
-+ The computation of the `b3_rmse_*` attributes are now calculated using all the AHN building points, instead of only roofplane points.
-+ Buildings with a footprint area above 30 000 square meters and very complex buildings with more than 900 roofplanes are now only reconstruction in LoD1.1.
++ Removed attribute `b3_reconstructie_onvolledig`, replaced by `b3_extrusie` and `b3_pw_onvoldoende`.
++ The computation of the `b3_rmse_*` attributes is now calculated using all the AHN building points, instead of only roofplane points.
++ Buildings with a footprint area above 30 000 square meters and very complex buildings with more than 900 roofplanes are now only reconstructed in LoD1.1.
 
 
 #### Added
@@ -139,7 +139,7 @@ This release counts 10 796 210 BAG objects with a 3D building model and was fund
 
 #### Known issues
 + BAG date/time attributes in GPKG output are of the string type
-+ A small number of triangulated builings in the OBJ output have large spikes.
++ A small number of triangulated buildings in the OBJ output have large spikes.
 + Attribute `b3_kwaliteitsindicator` is currently missing from the CityJSON output
 
 ## 2024.04.20 – beta
@@ -151,8 +151,8 @@ __Patch release of 2024.02.28__
 This release fixes a number of issues with the previous release. The number of missing buildings is significantly reduced, making this the largest 3DBAG release ever with 10 413 738 reconstructed buildings. Also an issue with the attribute `b3_bouwlagen` was fixed for buildings with a negative minimum roof elevation.
 
 #### Changed / Fixed
-+ Fixed: Attribute `b3_bouwlagen` are null for buildings with a negative minimum roof elevation.
-+ The number of missing buildings was reduced by 40842 compared to the previous released.
++ Fixed: Attribute `b3_bouwlagen` is null for buildings with a negative minimum roof elevation.
++ The number of missing buildings was reduced by 40842 compared to the previous release.
 
 #### Known issues
 + BAG date/time attributes in GPKG output are of the string type
@@ -172,7 +172,7 @@ A number of other additions and bug fixes is also included in this release. See 
 + Fix incorrect semantic labels for ground and roof surfaces in OBJ and GPKG outputs (`labels` attribute)
 + Update CityJSON outputs to CityJSON v2.0
 + Added the `PointOfContact` information, 3DBAG `version` and a link to the full metadata file in the metadata object of CityJSON outputs
-+ Added `processStep`-s to the lineage (see the metadata)
++ Added `processStep` entries to the lineage (see the metadata)
 + Changed the URL scheme for downloads
 
 #### Added
@@ -186,7 +186,7 @@ A number of other additions and bug fixes is also included in this release. See 
 
 #### Known issues
 + BAG date/time attributes in GPKG output are of the string type
-+ Attribute `b3_bouwlagen` are null for buildings with a negative minimum roof height.
++ Attribute `b3_bouwlagen` is null for buildings with a negative minimum roof height.
 + Attributes `b3_kwaliteitsindicator`, `b3_azimut`, `b3_hellingshoek` are currently missing from the CityJSON output
 + The following tiles maybe have incomplete data in the GPKG 2D layer output (missing attributes): 9/500/596, 7/528/608, 7/384/496
 
@@ -194,7 +194,7 @@ A number of other additions and bug fixes is also included in this release. See 
 
 *Release date: 18 October 2023*
 
-The most notable changes with this release are the addition of attributes with estimates for the area of various surfaces types (e.g. party wall, exterior wall, roof, floor), and the introduction of a new experimental RESTful API at [`api.3dbag.nl`](https://api.3dbag.nl). The new API returns the full 3D geometry as well as all the attributes in the [CityJSONFeatures format](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature). The WFS/WMS api's will remain available as well.
+The most notable changes with this release are the addition of attributes with estimates for the area of various surfaces types (e.g. party wall, exterior wall, roof, floor), and the introduction of a new experimental RESTful API at [`api.3dbag.nl`](https://api.3dbag.nl). The new API returns the full 3D geometry as well as all the attributes in the [CityJSONFeatures format](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature). The WFS/WMS APIs will remain available as well.
 
 A number of bug fixes is also included in this release. See below for the full details.
 
@@ -243,13 +243,13 @@ This is the third public beta release of the 3DBAG. It's been a while since the 
 
 [The team behind 3DBAG](../group/) has changed in the sense that some people have moved on to other jobs, others are working on 3DBAG with a different affiliation ([3DGI](https://3dgi.xyz), a spinoff of the [tudelft3d](https://3d.bk.tudelft.nl/) research group) and we also have welcomed a [new member](http://3d.bk.tudelft.nl/gstavropoulou).
 
-The biggest technical change is that the 3DBAG now uses the AHN4 pointcloud which was acquired between 2020 and 2022. This means that the building models are much more up-to-date, compared to the previous release which was based solely on AHN3 (acquired starting from 2014). For this new release we use a 'smart' combination of AHN3 and AHN4. We did not opt for a simple 'drop-in' replacement of AHN3 by AHN4 because of the quality issues that we discovered in AHN4. These issues affect a small, yet significant fraction of the buildings. The 'smart' combination entails that our algorithms automatically select the 'best' available point cloud on a per building basis. The selection is based primarily on point coverage, ie. how well the roof surface of a building is covered with AHN points and *most importantly* if there are any big gaps. Naturally, AHN3 is only considered when a building has not changed compared to the AHN4 data. AHN3 is used for ~8.5% of the buildings, the rest all uses AHN4.
+The biggest technical change is that the 3DBAG now uses the AHN4 pointcloud which was acquired between 2020 and 2022. This means that the building models are much more up-to-date, compared to the previous release which was based solely on AHN3 (acquired starting from 2014). For this new release we use a 'smart' combination of AHN3 and AHN4. We did not opt for a simple 'drop-in' replacement of AHN3 by AHN4 because of the quality issues that we discovered in AHN4. These issues affect a small, yet significant fraction of the buildings. The 'smart' combination entails that our algorithms automatically select the 'best' available point cloud on a per building basis. The selection is based primarily on point coverage, i.e. how well the roof surface of a building is covered with AHN points and *most importantly* if there are any big gaps. Naturally, AHN3 is only considered when a building has not changed compared to the AHN4 data. AHN3 is used for ~8.5% of the buildings, the rest all uses AHN4.
 
 There are also some changes in the BAG viewer and the download page. Most notably, the viewer now brings you to an interesting landmark that is randomly picked when you load the website, and all 3DBAG attributes are now visible in the viewer. The download page now also offers a metadata file about the dataset as a whole (including lineage) and the PostgreSQL dump was replaced by one big GPKG file (something that several people have asked for).
 
 And last, but not least: behind the scenes *a lot of work* has been done to completely recreate our automatic building reconstruction pipeline. This helps us to reliably produce new 3DBAG releases from now on. A tangible benefit to the 3DBAG users is that we now have much fewer missing buildings compared to the previous releases. We will continue to work on our pipeline in the background and streamline our internal processes even further.
 
-This release contains a record number of 10 383 384 builings. The overall geometric val3dity is also at a record at 99.15% (up from 98.25% in the previous release, counted on the LoD2.2 geometries).
+This release contains a record number of 10 383 384 buildings. The overall geometric val3dity is also at a record at 99.15% (up from 98.25% in the previous release, counted on the LoD2.2 geometries).
 
 Thank you for using the 3DBAG! As always our [feedback forms](https://forms.gle/NZg83heXM75pAmfVA) are available and we are reading all the emails that we receive at info@3dbag.nl.
 
@@ -263,14 +263,14 @@ Thank you for using the 3DBAG! As always our [feedback forms](https://forms.gle/
 + The building part ID (`pand_deel_id`) to the 3D layers. Previously it was only part of the 2D layers.
 + Reconstruction algorithm
     + added procedure for automatic selection of pointcloud (AHN3 or 4) best suited for reconstruction on a per building basis
-    + building areas are now calculated and outputted
+    + building areas are now calculated and output
     + changed the method for calculating the height attributes on roofparts
 + A metadata file is now available on the download page. The metadata contains information about the current release, including the versions of the source data sets and the versions of the software that were used for producing the release. The metadata file unifies some of the information that were previously scattered across different formats.
 + 3DBAG viewer
     + When opening the 3DBAG viewer you are brought to a random landmark
     + You can now view all attributes directly in the viewer
     + Clicking on the attribute name in the viewer attribute table now brings you to the corresponding section in the documentation
-    + Update basemap to Luchfoto Actueel
+    + Update basemap to Luchtfoto Actueel
 + Various quality attributes relating to the 'smart' point cloud selection algorithm.
 + 3DGI attribution
 + Created a [3DBAG twitter account](https://twitter.com/3D_BAG). Follow this to be notified about 3DBAG updates and other announcements.
@@ -291,7 +291,7 @@ Thank you for using the 3DBAG! As always our [feedback forms](https://forms.gle/
 + The postgres database dump was replaced by one big gpkg file zipped into a [seek-optimized ZIP (SOZip)](https://gdal.org/programs/sozip.html#sozip) file.
 + Improvements in the reconstruction algorithm
     + new procedure for overlap detection between buildings. In this procedure it is guaranteed that points on areas of overlap are only assigned to one of the overlapping buildings.
-    + fine tuning of snapping thresholds to achieve better geomtric validity
+    + fine tuning of snapping thresholds to achieve better geometric validity
     + various small improvements
 + The layer `ondergrond` was removed.
 + Changed WFS/WMS namespace from `BAG3D_v2` to `BAG3D`.
@@ -374,8 +374,8 @@ Thank you for using 3DBAG!
     - The original BAG footprint is now included for each object
     - CityObject ID's are now based on the BAG `identificatie` attribute
 + Improvements in the reconstruction algorithm
-    + Added new triangulation-based snapping node. The goal of this node is to remove (near) duplicate vertices in the 2D roof partition without introducing topological problems. This fixes problems with e.g. spikes (due vertices with invalid coordinates) and missing faces in the final 3D models. With this improvement we have >98% valid geometries, up from 89% in the previous version. We checked this with [val3dity](https://github.com/tudelft3d/val3dity).
-    + Added a nearest neighbor interpolation for no-data pixels in the heightfield that is used during optimisation. This interpolation picks the lowest value in the neighborhood (with radius of 10 cm at the moment) of the nodata pixel of interest. This should reduce the occurence of erroneous thin vertical 'screens' in building models (several still remain however).
+    + Added new triangulation-based snapping node. The goal of this node is to remove (near) duplicate vertices in the 2D roof partition without introducing topological problems. This fixes problems with e.g. spikes (due to vertices with invalid coordinates) and missing faces in the final 3D models. With this improvement we have >98% valid geometries, up from 89% in the previous version. We checked this with [val3dity](https://github.com/tudelft3d/val3dity).
+    + Added a nearest neighbor interpolation for no-data pixels in the heightfield that is used during optimisation. This interpolation picks the lowest value in the neighborhood (with radius of 10 cm at the moment) of the nodata pixel of interest. This should reduce the occurrence of erroneous thin vertical 'screens' in building models (several still remain however).
     + Several other smaller bugfixes and improvements.
 
 + The object ID in the OBJ files is now the BAG ID (`identificatie`) instead of an integer sequence.
@@ -408,10 +408,10 @@ Thank you for using 3DBAG!
 
 #### Known issues
 + Artificial vertical 'screens' still occur in some building models.
-+ 1.75% of the buildings is geometrically invalid, consult the `val3dity_codes` attribute to find out which ones.
++ 1.75% of the buildings are geometrically invalid, consult the `val3dity_codes` attribute to find out which ones.
 + Missing tiles for download (in all formats): 10, 41, 42, 117, 143, 228, 301, 381, 776, 1485, 1876, 2178, 2333, 2436, 2511, 2662, 2713, 5158, 5186, 5228, 6813, 7364. In the 3D viewer some additional tiles may be missing.
 + Self-intersection on buildings that have a roofplane detected that extends below `h_maaiveld`.
-+ Possibly incaccurate building geometry for buildings with glass roofs.
++ Possibly inaccurate building geometry for buildings with glass roofs.
 + Intersecting 3D geometries in case the input BAG footprints overlap.
 + Possible duplicate vertices in CityJSON files.
 
@@ -435,7 +435,7 @@ Thank you for using 3DBAG!
 
 + Downloads are available in tiles instead of the whole country. Except the PostgreSQL backup, which is only available for the whole country.
 + Switched to BAG 2.0.
-+ Basically all the attributes have changed. Note that due to our new reconstruction method, the meaning of the building height percentiles `h_dak` have changed too. Previously we had multiple percentiles for the ground height, while there is only one `h_maaiveld` now.
++ Basically all the attributes have changed. Note that due to our new reconstruction method, the meaning of the building height percentiles `h_dak` has changed too. Previously we had multiple percentiles for the ground height, while there is only one `h_maaiveld` now.
 + All the URLs.
 + New contact information.
 
@@ -446,5 +446,5 @@ Thank you for using 3DBAG!
 #### Known issues
 
 + Some buildings have a 'spike': a large deviation in the building geometry due to one vertex with an erroneous coordinate (3D models only).
-+ Not all buildings are geometrically valid (eg. missing face). Note that this should be evident from the val3dity_codes attribute (3D models only).
++ Not all buildings are geometrically valid (e.g. missing face). Note that this should be evident from the val3dity_codes attribute (3D models only).
 + Missing tiles (in all formats): 6, 8, 10, 20, 42, 50, 51, 52, 53, 57, 309, 736, 1389, 2178, 3647. On the top of the previous list, the following tiles are missing a CityJSON format: 19, 251, 298, 365, 381, 702, 1051, 1812, 2535, 2700, 2962, 2996, 3173, 3324, 3381, 3796, 4248, 4511, 4615, 4729, 5316, 5411, 6237, 6690, 6986, 7290, 7470, 7597, 8061.

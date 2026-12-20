@@ -10,7 +10,7 @@ De 3DBAG is open data. Dit geldt ook voor alle downloadbare databestanden en dat
 
 1. credits geeft aan de 3D geoinformation group en 3DGI,
 2. een link naar de licentie bijvoegt,
-3. en aangeeft als je enige veranderingen aan hebt gebracht aan de data.
+3. en aan te geven of je wijzigingen aan de data hebt aangebracht.
 
 *Let op dat sommige inhoud van de documentatie hergebruikt is uit andere teksten. De bron van deze inhoud is expliciet aangegeven, en het is belangrijk om je te houden aan diens respectievelijke licentie wanneer je deze gebruikt.*
 

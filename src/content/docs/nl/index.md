@@ -10,7 +10,7 @@ Op deze pagina vind je algemene informatie over de 3DBAG en hoe deze is ontwikke
 - [Schema](schema/concepts/) geeft gedetailleerde informatie over de structuur van de 3DBAG.
 - [Dataformaten](delivery/webservices/) geeft uitleg over de formaten waarin de 3DBAG beschikbaar is en hoe deze gebruikt kunnen worden.
 - [Gebruiksvoorwaarden](copyright/) legt uit aan welke voorwaarden gebruikers van de 3DBAG moeten voldoen.
-- [Contact](contact/) geeft aan waar je vragen kunt stellen en hoe je ons kan contacteren voor andere opmerkingen.
+- [Contact](contact/) geeft aan waar je vragen kunt stellen en hoe je ons kunt contacteren voor andere opmerkingen.
 - En in de [Viewer](https://3dbag.nl) kun je de 3DBAG zien vanuit je browser!
 
 ## Wat is de 3DBAG?
@@ -64,16 +64,16 @@ De tools en algoritmen die zijn gebruikt voor het genereren van de 3D Basisvoorz
 
 ### 3D omgevingsmodel voor geluid
 
-Het [3D omgevingsmodel voor geluid](https://www.pdok.nl/3d-input-data-voor-geluidssimulaties-versie-0.3.1) is gecreëerd in samenwerken met het RIVM, Rijkswaterstaat, Interprovinciaal Overleg, Kadaster en de 3D geoinformation onderzoeksgroep.
+Het [3D omgevingsmodel voor geluid](https://www.pdok.nl/3d-input-data-voor-geluidssimulaties-versie-0.3.1) is gecreëerd in samenwerking met het RIVM, Rijkswaterstaat, Interprovinciaal Overleg, Kadaster en de 3D geoinformation onderzoeksgroep.
 
 Zowel het 3D omgevingsmodel voor geluid als de 3DBAG gebruiken de BAG als basis voor de panden. Waar de 3DBAG uitsluitend het AHN gebruikt, is de 3D geluidsdata uitgebreid met LoD1.2 modellen die zijn gegenereerd met de actuele puntenwolk van het Kadaster voor panden die nieuwer zijn dan het AHN.
 
-Naast gebouwmodellen, bevat de 3D geluidsdata twee aanvullende lagen, zowel voor de hoogte van het terrein als de geluidabsorptiewaarden van bodemvlakken. De gebouwmodellen in het 3D omgevingsmodel voor geluid zijn gemodelleerd als LoD1.3 modellen en in 2D beschikbaar (met de hoote-informatie als attribuutwaarden) omdat de huidige software voor geluidssimulatie alleen 2D gebouwen (+ hoogteattributen) ondersteunt.
+Naast gebouwmodellen, bevat de 3D geluidsdata twee aanvullende lagen, zowel voor de hoogte van het terrein als de geluidabsorptiewaarden van bodemvlakken. De gebouwmodellen in het 3D omgevingsmodel voor geluid zijn gemodelleerd als LoD1.3 modellen en in 2D beschikbaar (met de hoogte-informatie als attribuutwaarden) omdat de huidige software voor geluidssimulatie alleen 2D gebouwen (+ hoogteattributen) ondersteunt.
 
 ## Financiering
 
 <img src="/images_common/erc_logo_small.png" alt="erc_logo" style="float:left; margin-right:1em;" />
 
-*Dit project heeft financiering ontvangen van de Europese Commissie (ERC) onder het European Unions Horizon2020 Research & Innovation Programme: grant agreement no. 677312 UMnD: Urban modelling in higher dimensions and grant agreement no. 101068452 3DBAG: detailed 3D Building models Automatically Generated for very large areas*
+*Dit project heeft financiering ontvangen van de Europese Commissie (ERC) onder het European Union's Horizon 2020 Research & Innovation Programme: grant agreement no. 677312 UMnD: Urban modelling in higher dimensions and grant agreement no. 101068452 3DBAG: detailed 3D Building models Automatically Generated for very large areas*
 
-De techniek achter de 3DBAG is ontwikkeld door de [3D Geoinformation research group](https://3d.bk.tudelft.nl/), Afdeling Urbanism, Delft University of Technology. Dit is onder andere gedaan binnen verschillende onderzoeksprojecten. Hiervoor hebben is financiering ontvangen van de European Commission (ERC), de  Nederlandse Organisatie voor Wetenschappelijk Onderzoek (NWO) en het Amsterdam Institute of Advanced Metropolitan Solutions (AMS).  De algoritmes zijn verder verbeterd in samenwerkingen met partners zoals RIVM, Rijkswaterstaat en Kadaster.
+De techniek achter de 3DBAG is ontwikkeld door de [3D Geoinformation research group](https://3d.bk.tudelft.nl/), Afdeling Urbanism, Delft University of Technology. Dit is onder andere gedaan binnen verschillende onderzoeksprojecten. Hiervoor hebben we financiering ontvangen van de European Commission (ERC), de  Nederlandse Organisatie voor Wetenschappelijk Onderzoek (NWO) en het Amsterdam Institute of Advanced Metropolitan Solutions (AMS).  De algoritmes zijn verder verbeterd in samenwerkingen met partners zoals RIVM, Rijkswaterstaat en Kadaster.

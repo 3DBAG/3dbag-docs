@@ -25,7 +25,7 @@ For the 3DBAG the relevant LoDs are 1.2, 1.3, and 2.2. Note that apart from the 
 
 ## 3D geometric primitives
 
-In 2D GIS, the geometry of objects can be represented by *points*, *lines*, *polygons* and their variations. There are standards that prescribe a set of rules for these primitives so that data can be exchanged in an interoperable manner (eg [Simple Feature Access](https://www.ogc.org/standards/sfa)).
+In 2D GIS, the geometry of objects can be represented by *points*, *lines*, *polygons* and their variations. There are standards that prescribe a set of rules for these primitives so that data can be exchanged in an interoperable manner (e.g. [Simple Feature Access](https://www.ogc.org/standards/sfa)).
 
 In 3D GIS, the geometric primitives and their rules need to be extended to the third dimension, so that their interactions can be described in a meaningful way. The figure below gives an overview of the commonly used primitives in 3D GIS.
 

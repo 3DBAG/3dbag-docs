@@ -4,7 +4,7 @@ title: Contact
 
 ## Help
 
-If you have questions or need help about the data, go to [https://geoforum.nl/](https://geoforum.nl/). When posting questions on the forum, please use the tag `3DBAG`. Although the forum is mainly in Dutch, you are free to use English of course.
+If you have questions or need help about the data, go to [https://geoforum.nl/](https://geoforum.nl/). When posting questions on the forum, please use the tag `3DBAG`. Although the forum is mainly in Dutch, you are free to use English, of course.
 
 ## Feedback
 
@@ -23,4 +23,4 @@ Special thanks to Garret Johnson for [3DTilesRendererJS](https://github.com/NASA
 
 ## Mail
 
-Finally, you an also contact us directly at <a href="mailto:info@3dbag.nl">info@3dbag.nl</a>.
+Finally, you can also contact us directly at <a href="mailto:info@3dbag.nl">info@3dbag.nl</a>.

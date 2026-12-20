@@ -18,7 +18,7 @@ The 3DBAG is open data. This includes all downloadable data files and data distr
 
 We require that you use the credit “© 3DBAG by tudelft3d and 3DGI”.
 
-In digital media you must also provide a link to [this copyright page](https://docs.3dbag.nl/en/copyright). In printed media, or where links are not possible, its best if you expand the credit to "3DBAG by 3D geoinformation research group (TU Delft) and 3DGI" and direct the readers to "3dbag.nl".
+In digital media you must also provide a link to [this copyright page](https://docs.3dbag.nl/en/copyright). In printed media, or where links are not possible, it's best if you expand the credit to "3DBAG by 3D geoinformation research group (TU Delft) and 3DGI" and direct the readers to "3dbag.nl".
 
 The name *tudelft3d* is a short alias to the full name *3D geoinformation research group*.
 
@@ -26,7 +26,7 @@ If you integrate the 3DBAG data in a browsable electronic map, the credit should
 
 ### How to cite 3DBAG
 
-Refer to the the article [Automated 3D Reconstruction of LoD2 and LoD1 Models for All 10 Million Buildings of the Netherlands](https://doi.org/10.14358/PERS.21-00032R2).
+Refer to the article [Automated 3D Reconstruction of LoD2 and LoD1 Models for All 10 Million Buildings of the Netherlands](https://doi.org/10.14358/PERS.21-00032R2).
 
 ```
 @article{Peters22,
