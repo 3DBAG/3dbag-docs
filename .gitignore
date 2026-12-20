@@ -13,3 +13,6 @@ src/content/docs/*/schema/attributes.md
 # IDE
 .idea
 .run
+
+# Nix build output
+/result

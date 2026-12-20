@@ -1,11 +1,15 @@
 # 3DBAG documentation
 
+## Building with Nix
+
+With flakes enabled, run `nix build` from the repository root to generate the static site in `result/`. This includes the generated documentation and search index. No separate setup is needed.
+
 ## Contributing
 
 The documentation is built with [Starlight](https://starlight.astro.build/) (the documentation theme for [Astro](https://astro.build/)), with full-text search powered by [Pagefind](https://pagefind.app/). Read their documentation for the details.
 
 1) Clone the repo.
-2) Install [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) if you don't have them.
+2) With Nix flakes enabled, run `nix develop` from the repository root. Otherwise, install GNU Make, [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) 24.
 3) Set up the project
 
     `make setup`
