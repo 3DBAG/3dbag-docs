@@ -87,15 +87,15 @@ Speciale dank aan Amir Hakim voor zijn werk aan de IFC-export.
 + Oplossingen voor de kaart waarop je tegels kunt downloaden
     + [De transparantie nam af bij het verschuiven van de kaart.](https://github.com/3DBAG/3dbag-viewer/issues/95)
     + De kaart opent nu in het midden van Nederland.
-+ De [documentatie](https://docs.3dbag.nl/nl/schema/attributes/) heeft een nieuwe pagina over het attributenschema.
++ De [documentatie](../../schema/attributes/) heeft een nieuwe pagina over het attributenschema.
 
 #### Toegevoegd
 + Nieuwe uitvoerformaten
-    + [3D Tiles versie 1.1](https://docs.3dbag.nl/docs/nl/delivery/webservices/#3d-tiles)
-    + [IFC versie 4.3](https://docs.3dbag.nl/docs/nl/delivery/ifc/)
+    + [3D Tiles versie 1.1](../../delivery/webservices/#3d-tiles)
+    + [IFC versie 4.3](../../delivery/ifc/)
 + Nieuwe attributen:
-    + [`b3_h_nok`](https://docs.3dbag.nl/nl/schema/attributes/#b3_h_nok)
-    + [`b3_n_nok`](https://docs.3dbag.nl/nl/schema/attributes/#b3_n_nok)
+    + [`b3_h_nok`](../../schema/attributes/#b3_h_nok)
+    + [`b3_n_nok`](../../schema/attributes/#b3_n_nok)
 + Het [gestructureerde attributenschema](https://github.com/3DBAG/3dbag-specs/blob/master/resources/attributes.json) wordt gebruikt om 3DBAG en de documentatie te genereren.
 + Op de downloadpagina staat bij de metadata nu een lijst van ontbrekende BAG-objecten.
 + De documentatie bevat nu verwijzingen naar 3dbag-scripts en beschrijvingen van de nieuwe exportformaten IFC en 3D Tiles.
@@ -126,15 +126,15 @@ Deze versie bevat 10 796 210 BAG-objecten met een 3D-gebouwmodel en is gefinanci
 + De attributen `b3_azimut` en `b3_hellingshoek` zijn nu ook beschikbaar in CityJSON.
 + De CityJSON-uitvoer bevat alle gebouwen, ook die zonder 3D-model.
 + Nieuwe attributen:
-    + [`b3_n_vlakken`](https://docs.3dbag.nl/nl/schema/attributes/#b3_n_vlakken)
-    + [`b3_is_glas_dak`](https://docs.3dbag.nl/nl/schema/attributes/#b3_is_glas_dak)
-    + [`b3_extrusie`](https://docs.3dbag.nl/nl/schema/attributes/#b3_extrusie)
-    + [`b3_succes`](https://docs.3dbag.nl/nl/schema/attributes/#b3_succes)
-    + [`b3_mutatie_ahn4_ahn5`](https://docs.3dbag.nl/nl/schema/attributes/#b3_mutatie_ahn4_ahn5)
-    + [`b3_puntdichtheid_ahn5`](https://docs.3dbag.nl/nl/schema/attributes/#b3_puntdichtheid_ahn5)
-    + [`b3_nodata_fractie_ahn5`](https://docs.3dbag.nl/nl/schema/attributes/#b3_nodata_fractie_ahn5)
-    + [`b3_nodata_radius_ahn5`](https://docs.3dbag.nl/nl/schema/attributes/#b3_nodata_radius_ahn5)
-    + [`b3_pw_onvoldoende`](https://docs.3dbag.nl/nl/schema/attributes/#b3_pw_onvoldoende)
+    + [`b3_n_vlakken`](../../schema/attributes/#b3_n_vlakken)
+    + [`b3_is_glas_dak`](../../schema/attributes/#b3_is_glas_dak)
+    + [`b3_extrusie`](../../schema/attributes/#b3_extrusie)
+    + [`b3_succes`](../../schema/attributes/#b3_succes)
+    + [`b3_mutatie_ahn4_ahn5`](../../schema/attributes/#b3_mutatie_ahn4_ahn5)
+    + [`b3_puntdichtheid_ahn5`](../../schema/attributes/#b3_puntdichtheid_ahn5)
+    + [`b3_nodata_fractie_ahn5`](../../schema/attributes/#b3_nodata_fractie_ahn5)
+    + [`b3_nodata_radius_ahn5`](../../schema/attributes/#b3_nodata_radius_ahn5)
+    + [`b3_pw_onvoldoende`](../../schema/attributes/#b3_pw_onvoldoende)
 
 
 #### Bekende problemen
@@ -176,10 +176,10 @@ Hieronder vind je ook de overige toevoegingen en foutcorrecties.
 + De URL-structuur voor downloads is gewijzigd.
 
 #### Toegevoegd
-+ Nieuw attribuut [`b3_bouwlagen`](https://docs.3dbag.nl/nl/schema/attributes/#b3_bouwlagen)
-+ Nieuw attribuut [`b3_kwaliteitsindicator`](https://docs.3dbag.nl/nl/schema/attributes/#b3_kwaliteitsindicator)
-+ Nieuw attribuut [`b3_azimut`](https://docs.3dbag.nl/nl/schema/attributes/#b3_azimut)
-+ Nieuw attribuut [`b3_hellingshoek`](https://docs.3dbag.nl/nl/schema/attributes/#b3_hellingshoek)
++ Nieuw attribuut [`b3_bouwlagen`](../../schema/attributes/#b3_bouwlagen)
++ Nieuw attribuut [`b3_kwaliteitsindicator`](../../schema/attributes/#b3_kwaliteitsindicator)
++ Nieuw attribuut [`b3_azimut`](../../schema/attributes/#b3_azimut)
++ Nieuw attribuut [`b3_hellingshoek`](../../schema/attributes/#b3_hellingshoek)
 + De tegelindex is nu als FlatGeobuf-bestand beschikbaar op de downloadpagina.
 + Het [kwaliteitsdashboard](https://3dbag.nl/dashboard) geeft een analyse van verschillende kwaliteitsaspecten van deze versie.
 + Op de downloadpagina staan nu ook eerdere versies van 3DBAG, vanaf versie 2023.10.08.

@@ -87,15 +87,15 @@ Special thanks to Amir Hakim for his work on the IFC export functionality.
 + Fixed in tile download map:
     + [Transparency reduces after map move](https://github.com/3DBAG/3dbag-viewer/issues/95)
     + Map start point is now set to the center of the country.
-+ New attribute schema page in [documentation](https://docs.3dbag.nl/en/schema/attributes/)
++ New attribute schema page in [documentation](../../schema/attributes/)
 
 #### Added
 + New output formats
-    + [3D tiles version 1.1](https://docs.3dbag.nl/docs/en/delivery/webservices/#3d-tiles)
-    + [IFC version 4.3](https://docs.3dbag.nl/docs/nl/delivery/ifc/)
+    + [3D tiles version 1.1](../../delivery/webservices/#3d-tiles)
+    + [IFC version 4.3](../../delivery/ifc/)
 + new attributes:
-    + [`b3_h_nok`](https://docs.3dbag.nl/en/schema/attributes/#b3_h_nok)
-    + [`b3_n_nok`](https://docs.3dbag.nl/en/schema/attributes/#b3_n_nok)
+    + [`b3_h_nok`](../../schema/attributes/#b3_h_nok)
+    + [`b3_n_nok`](../../schema/attributes/#b3_n_nok)
 + [Structured attribute schema](https://github.com/3DBAG/3dbag-specs/blob/master/resources/attributes.json). This is used during the 3DBAG generation process and to generate documentation.
 + List with the missing BAG objects was added to the metadata section on the download page.
 + Documentation: added references to 3dbag-scripts, added new export formats (IFC, 3D tiles).
@@ -126,15 +126,15 @@ This release counts 10 796 210 BAG objects with a 3D building model and was fund
 + The attributes `b3_azimut`, `b3_hellingshoek` are now also available in the CityJSON output
 + Output for all buildings in CityJSON output, also those without 3D model
 + new attributes:
-    + [`b3_n_vlakken`](https://docs.3dbag.nl/en/schema/attributes/#b3_n_vlakken)
-    + [`b3_is_glas_dak`](https://docs.3dbag.nl/en/schema/attributes/#b3_is_glas_dak)
-    + [`b3_extrusie`](https://docs.3dbag.nl/en/schema/attributes/#b3_extrusie)
-    + [`b3_succes`](https://docs.3dbag.nl/en/schema/attributes/#b3_succes)
-    + [`b3_mutatie_ahn4_ahn5`](https://docs.3dbag.nl/en/schema/attributes/#b3_mutatie_ahn4_ahn5)
-    + [`b3_puntdichtheid_ahn5`](https://docs.3dbag.nl/en/schema/attributes/#b3_puntdichtheid_ahn5)
-    + [`b3_nodata_fractie_ahn5`](https://docs.3dbag.nl/en/schema/attributes/#b3_nodata_fractie_ahn5)
-    + [`b3_nodata_radius_ahn5`](https://docs.3dbag.nl/en/schema/attributes/#b3_nodata_radius_ahn5)
-    + [`b3_pw_onvoldoende`](https://docs.3dbag.nl/en/schema/attributes/#b3_pw_onvoldoende)
+    + [`b3_n_vlakken`](../../schema/attributes/#b3_n_vlakken)
+    + [`b3_is_glas_dak`](../../schema/attributes/#b3_is_glas_dak)
+    + [`b3_extrusie`](../../schema/attributes/#b3_extrusie)
+    + [`b3_succes`](../../schema/attributes/#b3_succes)
+    + [`b3_mutatie_ahn4_ahn5`](../../schema/attributes/#b3_mutatie_ahn4_ahn5)
+    + [`b3_puntdichtheid_ahn5`](../../schema/attributes/#b3_puntdichtheid_ahn5)
+    + [`b3_nodata_fractie_ahn5`](../../schema/attributes/#b3_nodata_fractie_ahn5)
+    + [`b3_nodata_radius_ahn5`](../../schema/attributes/#b3_nodata_radius_ahn5)
+    + [`b3_pw_onvoldoende`](../../schema/attributes/#b3_pw_onvoldoende)
 
 
 #### Known issues
@@ -176,10 +176,10 @@ A number of other additions and bug fixes is also included in this release. See 
 + Changed the URL scheme for downloads
 
 #### Added
-+ New attribute [`b3_bouwlagen`](https://docs.3dbag.nl/en/schema/attributes/#b3_bouwlagen)
-+ New attribute [`b3_kwaliteitsindicator`](https://docs.3dbag.nl/en/schema/attributes/#b3_kwaliteitsindicator)
-+ New attribute [`b3_azimut`](https://docs.3dbag.nl/en/schema/attributes/#b3_azimut)
-+ New attribute [`b3_hellingshoek`](https://docs.3dbag.nl/en/schema/attributes/#b3_hellingshoek)
++ New attribute [`b3_bouwlagen`](../../schema/attributes/#b3_bouwlagen)
++ New attribute [`b3_kwaliteitsindicator`](../../schema/attributes/#b3_kwaliteitsindicator)
++ New attribute [`b3_azimut`](../../schema/attributes/#b3_azimut)
++ New attribute [`b3_hellingshoek`](../../schema/attributes/#b3_hellingshoek)
 + The tile index is now available as a FlatGeobuf file. See download page
 + [Quality dashboard](https://3dbag.nl/dashboard) with an analysis of various quality aspects of the release
 + Previous versions of 3DBAG are now also available on the Downloads page, starting from version 2023.10.08
