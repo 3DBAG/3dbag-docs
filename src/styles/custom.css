@@ -123,3 +123,16 @@ h6 {
 	line-height: var(--sl-line-height);
 	color: var(--sl-color-gray-3);
 }
+
+.cc-license {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25em;
+	white-space: nowrap;
+}
+
+.cc-license img {
+	width: 1.15em;
+	height: 1.15em;
+	margin: 0;
+}
