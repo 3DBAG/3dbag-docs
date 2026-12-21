@@ -35,7 +35,7 @@ We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor
 + De geometrische geldigheid is verbeterd. val3dity meldt aanzienlijk minder fouten door niet-manifolde geometrieën, zelf-intersecties en niet-waterdichte objecten.
 + Fouten waardoor dakdelen soms een verkeerde en zelfs extreem hoge ligging kregen, zijn verholpen.
 + Het model voor het schatten van het aantal bouwlagen (`b3_bouwlagen`) is bijgewerkt.
-+ De structuur van de GPKG-bestanden is aangepast.
++ De [structuur van de GPKG-bestanden](../../delivery/gpkg/) is aangepast.
 + De 3DBAG-API is sneller geworden.
 + De oppervlakteattributen voor dakvlakken met gaten zijn gecorrigeerd.
 + `b3_h_*` heet nu `b3_z_*` om duidelijk te maken dat het om hoogteliggingen gaat en niet om de hoogte van het gebouw zelf.

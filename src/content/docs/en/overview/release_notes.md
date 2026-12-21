@@ -30,7 +30,7 @@ The [3DBAG Innovation Platform](https://innovation.3dbag.nl) funded this release
 + Improved geometric validity, resulting in significantly fewer val3dity errors for non-manifold, self-intersecting and non-watertight objects.
 + Fixed bugs that could assign a wrong elevation to a roof part (this sometimes led to extreme heights in the past).
 + Updated the model for estimating the number of floors (`b3_bouwlagen`).
-+ Changed the [structure of the GPKG files](../delivery/gpkg.md).
++ Changed the [structure of the GPKG files](../../delivery/gpkg/).
 + Improved performance of the 3DBAG API.
 + Fixed incorrect area attributes for roof surfaces with holes.
 + Renamed `b3_h_*` to `b3_z_*` to clarify that these are elevations and not heights.
