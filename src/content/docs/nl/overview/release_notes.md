@@ -94,7 +94,7 @@ Speciale dank aan Amir Hakim voor zijn werk aan de IFC-export.
     + [3D Tiles versie 1.1](../../delivery/webservices/#3d-tiles)
     + [IFC versie 4](../../delivery/ifc/)
 + Nieuwe attributen:
-    + [`b3_h_nok`](../../schema/attributes/#b3_h_nok)
+    + [`b3_h_nok`](../../schema/attributes/#b3_z_nok)
     + [`b3_n_nok`](../../schema/attributes/#b3_n_nok)
 + Het [gestructureerde attributenschema](https://github.com/3DBAG/3dbag-specs/blob/master/resources/attributes.json) wordt gebruikt om 3DBAG en de documentatie te genereren.
 + Op de downloadpagina staat bij de metadata nu een lijst van ontbrekende BAG-objecten.
@@ -129,7 +129,7 @@ Deze versie bevat 10 796 210 BAG-objecten met een 3D-gebouwmodel en is gefinanci
     + [`b3_n_vlakken`](../../schema/attributes/#b3_n_vlakken)
     + [`b3_is_glas_dak`](../../schema/attributes/#b3_is_glas_dak)
     + [`b3_extrusie`](../../schema/attributes/#b3_extrusie)
-    + [`b3_succes`](../../schema/attributes/#b3_succes)
+    + [`b3_succes`](../../schema/attributes/)
     + [`b3_mutatie_ahn4_ahn5`](../../schema/attributes/#b3_mutatie_ahn4_ahn5)
     + [`b3_puntdichtheid_ahn5`](../../schema/attributes/#b3_puntdichtheid_ahn5)
     + [`b3_nodata_fractie_ahn5`](../../schema/attributes/#b3_nodata_fractie_ahn5)
