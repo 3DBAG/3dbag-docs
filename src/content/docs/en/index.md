@@ -62,7 +62,7 @@ The [3D Geluid](https://www.pdok.nl/3d-input-data-voor-geluidssimulaties-versie-
 
 Both the 3D Geluid data and the 3DBAG use the BAG as a basis for the buildings. While the 3DBAG uses the AHN only, the 3D Geluid data has been extended with LoD1.2 models that were generated with Kadaster's current point cloud for buildings that are newer than the AHN data.
 
-Besides building models, the 3D Geluid data also contains two additional layers that model the height of the terrain, and the sound absorption values of the various terrain objects. The building models in the 3D Geluid data are LoD1.3 and represented as 2D only, since the current common noise calculation software can only handle 2D buildings (+ height attribute).
+Besides building models, the 3D Geluid data also contains two additional layers that model the height of the terrain and the sound absorption values of the various terrain objects. The building models in the 3D Geluid data are LoD1.3 and represented as 2D only, since the current common noise calculation software can only handle 2D buildings (+ height attribute).
 
 Similarly to the 3D Basisvoorziening, the LoD1.3 models in the 3D Geluid data were generated with a previous, more stable version of the same algorithms that we use in the 3DBAG.
 
@@ -70,4 +70,4 @@ Similarly to the 3D Basisvoorziening, the LoD1.3 models in the 3D Geluid data we
 
 <img src="/images_common/erc_logo_small.png" alt="erc_logo" style="float:left; margin-right:1em;" /> *This project has received funding from the European Research Council (ERC) under the European Union's Horizon 2020 Research & Innovation Programme: grant agreement no. 677312 UMnD: Urban modelling in higher dimensions and grant agreement no. 101068452 3DBAG: detailed 3D Building models Automatically Generated for very large areas*
 
-The technology behind the 3DBAG service was developed by the [3D Geoinformation research group](https://3d.bk.tudelft.nl/), Department of Urbanism at Delft University of Technology. This has been done in various research projects. Funding has been received from the European Commission (ERC), the Netherlands Organization for Scientific Research (NWO), and the Amsterdam Institute of Advanced Metropolitan Solutions (AMS). The algorithms have been further improved in collaborations with partners such as RIVM, Rijkswaterstaat and Kadaster.
+The technology behind the 3DBAG service was developed by the [3D Geoinformation research group](https://3d.bk.tudelft.nl/), Department of Urbanism at Delft University of Technology. This has been done in various research projects. Funding has been received from the European Research Council (ERC), the Netherlands Organization for Scientific Research (NWO), and the Amsterdam Institute of Advanced Metropolitan Solutions (AMS). The algorithms have been further improved in collaborations with partners such as RIVM, Rijkswaterstaat and Kadaster.

@@ -6,7 +6,7 @@ title: Copyright and License
 
  <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://3dbag.nl">3DBAG</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://3d.bk.tudelft.nl/">3D geoinformation research group</a> and <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://3dgi.xyz/">3DGI</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" class="cc-license">CC BY 4.0<img alt="" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img alt="" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"></a></p>
 
-The 3DBAG is open data. This includes all downloadable data files and data distributed through web services. You are free to copy, distribute, and adapt the 3DBAG data, as long as you,
+The 3DBAG is open data. This includes all downloadable data files and data distributed through web services. You are free to copy, distribute, and adapt the 3DBAG data, as long as you:
 
 1. give credit to the 3D geoinformation group and 3DGI,
 2. provide a link to this license,
@@ -20,7 +20,7 @@ We require that you use the credit “© 3DBAG by tudelft3d and 3DGI”.
 
 In digital media you must also provide a link to [this copyright page](https://docs.3dbag.nl/en/copyright). In printed media, or where links are not possible, it's best if you expand the credit to "3DBAG by 3D geoinformation research group (TU Delft) and 3DGI" and direct the readers to "3dbag.nl".
 
-The name *tudelft3d* is a short alias to the full name *3D geoinformation research group*.
+The name *tudelft3d* is a short alias for the full name *3D geoinformation research group*.
 
 If you integrate the 3DBAG data in a browsable electronic map, the credit should appear in the bottom right corner of the map.
 

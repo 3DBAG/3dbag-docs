@@ -4,7 +4,7 @@ title: Contact
 
 ## Help
 
-If you have questions or need help about the data, go to [https://geoforum.nl/](https://geoforum.nl/). When posting questions on the forum, please use the tag `3DBAG`. Although the forum is mainly in Dutch, you are free to use English, of course.
+If you have questions or need help with the data, go to [https://geoforum.nl/](https://geoforum.nl/). When posting questions on the forum, please use the tag `3DBAG`. Although the forum is mainly in Dutch, you are free to use English, of course.
 
 ## Feedback
 
@@ -17,7 +17,7 @@ If you want to report issues with specific models, you can do so by clicking on 
 
 ## Viewer
 
-At the [GitHub repository](https://github.com/tudelft3d/3dbag-viewer/) of the viewer, bugs specifically in the viewer can be reported.
+Bugs that are specific to the viewer can be reported in its [GitHub repository](https://github.com/tudelft3d/3dbag-viewer/).
 
 Special thanks to Garret Johnson for [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS), which is used for visualising the buildings, and to 3DGI for [tyler](https://github.com/3DGI/tyler/), used to export our data to 3D Tiles and other formats.
 

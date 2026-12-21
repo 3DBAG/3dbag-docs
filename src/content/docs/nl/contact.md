@@ -16,7 +16,7 @@ Mocht je problemen met specifieke modellen willen rapporteren, kun je dat doen d
 
 ## Viewer
 
-Op de [GitHub repository](https://github.com/tudelft3d/3dbag-viewer/) van de viewer kunnen bugs die specifiek met de viewer te maken hebben gemeld worden.
+Bugs die specifiek met de viewer te maken hebben, kun je melden in de [GitHub-repository](https://github.com/tudelft3d/3dbag-viewer/) ervan.
 
 Dank aan Garret Johnson voor [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS), wat gebruikt wordt om de gebouwen te visualiseren, en aan 3DGI voor [tyler](https://github.com/3DGI/tyler/), gebruikt voor het exporteren van onze data naar 3D Tiles en andere formaten.
 
