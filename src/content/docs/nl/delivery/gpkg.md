@@ -10,7 +10,7 @@ NB: Om geautomatiseerd meerdere 3DBAG-tegels in GeoPackage-formaat te downloaden
 
 ## Lagen
 
-De structuur van het GeoPackage is in deze release veranderd en is niet compatibel met eerdere releases. In plaats van een aparte `pand`-laag, 2D-lagen en één 3D-laag per LoD volgt het bestand nu de structuur van het CityJSON-datamodel: één rij per gebouw en gebouwdeel, één rij per semantisch oppervlak en expliciete hiërarchietabellen. Dit bewaart de semantische oppervlakken, hun attributen (zoals dakhelling, azimut en elevatie) en de objecthiërarchie in één relationeel bestand, en houdt de attribuutnamen consistent over al onze uitvoerformaten. De 2D-lagen zijn niet meer inbegrepen; de LoD0-voetafdruk is beschikbaar op `building_multisurface_lod0`.
+De structuur van het GeoPackage is in deze release veranderd en is niet compatibel met eerdere releases. In plaats van een aparte `pand`-laag, 2D-lagen en één 3D-laag per LoD volgt het bestand nu de structuur van het CityJSON-datamodel: één rij per gebouw en gebouwdeel, één rij per semantisch oppervlak en expliciete hiërarchietabellen. Dit bewaart de semantische oppervlakken, hun attributen (zoals dakhelling, azimut en elevatie) en de objecthiërarchie in één relationeel bestand, en houdt de attribuutnamen consistent over al onze uitvoerformaten. De 2D-lagen zijn niet meer inbegrepen (ze blijven beschikbaar via de 2D webservices, zie [Webservices](../webservices/)); de LoD0-voetafdruk is beschikbaar op `building_multisurface_lod0`.
 
 Elk GeoPackage-bestand heeft de volgende lagen:
 
@@ -46,6 +46,45 @@ In de 3D-modellen draagt elk oppervlak een semantisch label, zoals `RoofSurface`
 | `geom` | De 3D-geometrie van het oppervlak. |
 
 Voor de meeste 3DBAG-geometrieën is er één Solid met één shell, dus `solid_ix` is NULL, `shell_ix` is 0 en is `primitive_ix` gelijk aan `surface_ix`. De oppervlakattributen (bijv. `b3_z_dak_50p` of `b3_hellingshoek`) worden herhaald op elke rij die hetzelfde `semantic_id` deelt.
+
+De hoogtes op gebouwniveau staan als attributen op `building_multisurface_lod0`; de hoogte van elk dakvlak staat op de afzonderlijke oppervlakken in `semantics`.
+
+<!-- start layers (DO NOT REMOVE THIS MARKER AND DO NOT EDIT THE TEXT BELOW. SEE README.) -->
+### `building_multisurface_lod0`
+
+Eén rij per gebouw, inclusief gebouwen zonder 3D-model. Bevat de LoD0-voetafdruk (`MultiSurface`) als geometrie en alle attributen van het gebouw in kolommen met het voorvoegsel `attribute__`. De kolom `cityobject_id` bevat de BAG-identificatie en kan gebruikt worden om de lagen te koppelen.
+
+
+### `buildingpart_solid_lod1_2`
+
+De gebouwdelen in LoD1.2. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken.
+
+
+### `buildingpart_solid_lod1_3`
+
+De gebouwdelen in LoD1.3. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken.
+
+
+### `buildingpart_solid_lod2_2`
+
+De gebouwdelen in LoD2.2. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken.
+
+
+### `semantics`
+
+Eén rij per semantisch oppervlak van de LoD1.2-, LoD1.3- en LoD2.2-modellen, met de geometrie van het oppervlak, het type (`semantic_type`), de LoD (`geometry_lod`) en de oppervlakattributen (bijv. `b3_z_dak_50p`, `b3_hellingshoek` en de overbouwattributen). `geometry_id` koppelt een oppervlak aan zijn gebouwdeel, en `primitive_ix`, `shell_ix` en `surface_ix` bepalen de positie binnen het solid.
+
+
+### `cityobject_hierarchy`
+
+Ouder-kindrelaties tussen city objects: elk `Building` is gekoppeld aan zijn `BuildingPart`(s).
+
+
+### `semantic_hierarchy`
+
+Ouder-kindrelaties tussen semantische oppervlakken.
+
+<!-- end layers (DO NOT REMOVE THIS MARKER) -->
 
 ## Importeren naar PostgreSQL
 

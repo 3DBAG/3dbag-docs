@@ -44,50 +44,6 @@ The ground elevation is determined as the 5th elevation percentile of all the AH
 
 The roof elevations ([`b3_z_dak_*`](../attributes/#b3_z_dak_50p)) of a building are based on the most detailed reconstructed 3D model (LoD2.2). Per roof surface we always compute the 0th (minimum), 50th (median), 70th and 100th (maximum) percentiles. For instance [`b3_z_dak_50p`](../attributes/#b3_z_dak_50p) means the median elevation of the roof surface.
 
-### Elevations in the layers
-The building-level elevations are stored as attributes on the building layer (`building_multisurface_lod0`). The elevation of each roof surface is also stored on the individual surfaces in the `semantics` layer.
-
 :::note[Elevation picking in the 3D webviewer]
     If you click on a building in our 3D webviewer, you'll notice an elevation value shown in the bottom left corner of the screen. This is the height of the building at the clicked location as measured from the base of the building, i.e. `b3_z_maaiveld` is already subtracted from this.
 :::
-
-:::note[2D layers]
-    The 2D projection layers (`lod12`, `lod13` and `lod22`) are only available through the 2D webservices (WFS and WMS), see [Webservices](../../delivery/webservices/). The GeoPackage contains only 3D geometry, in EPSG:7415.
-:::
-
-<!-- start layers (DO NOT REMOVE THIS MARKER AND DO NOT EDIT THE TEXT BELOW. SEE README.) -->
-## `building_multisurface_lod0`
-
-One row per building, including buildings without a 3D model. Contains the LoD0 footprint (`MultiSurface`) as geometry and all attributes of the building in columns prefixed with `attribute__`. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers.
-
-
-## `buildingpart_solid_lod1_2`
-
-The building parts at LoD1.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces.
-
-
-## `buildingpart_solid_lod1_3`
-
-The building parts at LoD1.3. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces.
-
-
-## `buildingpart_solid_lod2_2`
-
-The building parts at LoD2.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces.
-
-
-## `semantics`
-
-One row per semantic surface of the LoD1.2, LoD1.3 and LoD2.2 models, with the surface geometry, its type (`semantic_type`), the LoD (`geometry_lod`) and the surface attributes (e.g. `b3_z_dak_50p`, `b3_hellingshoek` and the overhang attributes). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid.
-
-
-## `cityobject_hierarchy`
-
-Parent/child relations between city objects: each `Building` is linked to its `BuildingPart`s.
-
-
-## `semantic_hierarchy`
-
-Parent/child relations between semantic surfaces.
-
-<!-- end layers (DO NOT REMOVE THIS MARKER) -->

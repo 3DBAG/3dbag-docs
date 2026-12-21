@@ -63,7 +63,7 @@ The generated files are written to `src/content/docs/<language id>/schema/attrib
 
 ### Documenting data layers
 
-Works the same way as the attributes, but with a different Python script and a JSON catalogue (`layers.json`). The script only replaces the text between the `<!-- start layers ... -->` and `<!-- end layers ... -->` markers in `src/content/docs/<language id>/schema/layers.md`.
+Works the same way as the attributes, but with a different Python script and a JSON catalogue (`layers.json`). The script only replaces the text between the `<!-- start layers ... -->` and `<!-- end layers ... -->` markers in `src/content/docs/<language id>/delivery/gpkg.md`.
 
 ## 3DBAG organisation
 

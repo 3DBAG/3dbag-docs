@@ -9,7 +9,7 @@ lang = sys.argv[2]
 assert lang in ("en", "nl")
 layer_catalogue = project_dir / "layers.json"
 assert layer_catalogue.exists()
-layers_md = project_dir / "src" / "content" / "docs" / lang / "schema" / "layers.md"
+layers_md = project_dir / "src" / "content" / "docs" / lang / "delivery" / "gpkg.md"
 
 with Path(layer_catalogue).resolve().open("r") as fo:
     layers = json.load(fo)
@@ -25,7 +25,7 @@ with layers_md.open("w") as fo:
 
     for lname, ldesc in layers.items():
         if lang in ldesc:
-            fo.write(f"\n## `{lname}`\n\n")
+            fo.write(f"\n### `{lname}`\n\n")
             fo.write(f"{ldesc[lang]['description']}\n\n")
 
     fo.write(layers_md_txt[idx_end:])

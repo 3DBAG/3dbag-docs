@@ -47,50 +47,6 @@ De maaiveldhoogte wordt bepaald als het 5e hoogtepercentiel van alle AHN-maaivel
 
 De dakhoogtes ([`b3_z_dak_*`](../attributes/#b3_z_dak_50p)) van een gebouw zijn gebaseerd op het meest gedetailleerde gereconstrueerde 3D-model (LoD2.2). Per dakvlak berekenen we altijd het 0e (minimum), 50e (mediaan), 70e en 100e (maximum) percentiel. [`b3_z_dak_50p`](../attributes/#b3_z_dak_50p) betekent bijvoorbeeld de mediaanhoogte van het dakvlak.
 
-### Hoogtes in de lagen
-De hoogtes op gebouwniveau worden als attributen op de gebouwlaag (`building_multisurface_lod0`) opgeslagen. De hoogte van elk dakvlak wordt ook op de afzonderlijke oppervlakken in de `semantics`-laag opgeslagen.
-
 :::note[Hoogte aflezen in de 3D webviewer]
     Als je op een gebouw in onze 3D webviewer klikt, zie je linksonder in het scherm een hoogtewaarde. Dit is de hoogte van het gebouw op de geklikte locatie, gemeten vanaf de basis van het gebouw, dus `b3_z_maaiveld` is hier al van afgetrokken.
 :::
-
-:::note[2D-lagen]
-    De 2D-projectielagen (`lod12`, `lod13` en `lod22`) zijn alleen beschikbaar via de 2D webservices (WFS en WMS), zie [Webservices](../../delivery/webservices/). Het GeoPackage bevat alleen 3D-geometrie, in EPSG:7415.
-:::
-
-<!-- start layers (DO NOT REMOVE THIS MARKER AND DO NOT EDIT THE TEXT BELOW. SEE README.) -->
-## `building_multisurface_lod0`
-
-Eén rij per gebouw, inclusief gebouwen zonder 3D-model. Bevat de LoD0-voetafdruk (`MultiSurface`) als geometrie en alle attributen van het gebouw in kolommen met het voorvoegsel `attribute__`. De kolom `cityobject_id` bevat de BAG-identificatie en kan gebruikt worden om de lagen te koppelen.
-
-
-## `buildingpart_solid_lod1_2`
-
-De gebouwdelen in LoD1.2. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken.
-
-
-## `buildingpart_solid_lod1_3`
-
-De gebouwdelen in LoD1.3. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken.
-
-
-## `buildingpart_solid_lod2_2`
-
-De gebouwdelen in LoD2.2. De geometrie van elk oppervlak staat in `semantics`; `geometry_id` koppelt een gebouwdeel aan zijn oppervlakken.
-
-
-## `semantics`
-
-Eén rij per semantisch oppervlak van de LoD1.2-, LoD1.3- en LoD2.2-modellen, met de geometrie van het oppervlak, het type (`semantic_type`), de LoD (`geometry_lod`) en de oppervlakattributen (bijv. `b3_z_dak_50p`, `b3_hellingshoek` en de overbouwattributen). `geometry_id` koppelt een oppervlak aan zijn gebouwdeel, en `primitive_ix`, `shell_ix` en `surface_ix` bepalen de positie binnen het solid.
-
-
-## `cityobject_hierarchy`
-
-Ouder-kindrelaties tussen city objects: elk `Building` is gekoppeld aan zijn `BuildingPart`(s).
-
-
-## `semantic_hierarchy`
-
-Ouder-kindrelaties tussen semantische oppervlakken.
-
-<!-- end layers (DO NOT REMOVE THIS MARKER) -->
