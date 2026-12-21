@@ -30,6 +30,23 @@ De geometrie van het solid staat niet in de `geom`-kolom van de `buildingpart_so
 
 `cityobject_hierarchy` koppelt elk `Building` aan zijn `BuildingPart`(s), terwijl `semantic_hierarchy` semantische oppervlakken aan elkaar koppelt.
 
+### Semantische oppervlakken
+
+In de 3D-modellen draagt elk oppervlak een semantisch label, zoals `RoofSurface`, `WallSurface`, `GroundSurface` of `OuterCeilingSurface`. In het GeoPackage is elk van deze oppervlakken een rij in de `semantics`-laag. De belangrijkste kolommen zijn:
+
+| Kolom | Betekenis |
+| --- | --- |
+| `cityobject_id` | Het ID van het gebouwdeel waartoe het oppervlak behoort. |
+| `geometry_id` | Koppelt het oppervlak aan de rij van zijn gebouwdeel in de `buildingpart_solid_*`-lagen. |
+| `semantic_id` | Het ID van het semantische oppervlak. Rijen die het delen behoren tot hetzelfde semantische oppervlak en delen de attributen; `semantic_hierarchy` verwijst naar deze IDs. |
+| `primitive_ix` | De index van het oppervlak binnen de geometrische primitief, geteld over al zijn oppervlakken. |
+| `solid_ix`, `shell_ix`, `surface_ix` | De positie van het oppervlak in de geneste structuur solid → shell → surface. `solid_ix` is NULL voor een enkel Solid, `shell_ix` is 0 voor de buitenste shell, en `surface_ix` nummert de oppervlakken binnen die shell. |
+| `geometry_type`, `geometry_lod` | De geometrische primitief (`Solid`) en de LoD (`1.2`, `1.3` of `2.2`). |
+| `semantic_type` | Het type oppervlak, bijv. `RoofSurface`. |
+| `geom` | De 3D-geometrie van het oppervlak. |
+
+Voor de meeste 3DBAG-geometrieën is er één Solid met één shell, dus `solid_ix` is NULL, `shell_ix` is 0 en is `primitive_ix` gelijk aan `surface_ix`. De oppervlakattributen (bijv. `b3_z_dak_50p` of `b3_hellingshoek`) worden herhaald op elke rij die hetzelfde `semantic_id` deelt.
+
 ## Importeren naar PostgreSQL
 
 Het GeoPackage kan direct in een PostgreSQL-database met [PostGIS](https://postgis.net/) geïmporteerd worden, met behulp van [GDAL](https://gdal.org) en meer specifiek de [ogr2ogr](https://gdal.org/programs/ogr2ogr.html)-tool:

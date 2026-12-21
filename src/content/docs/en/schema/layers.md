@@ -26,7 +26,13 @@ The figure below illustrates the relation between the **feature** and the variou
 
 ## Overhangs
 
-A building overhang (*overbouw*), such as a passageway under a building, is modelled in LoD2.2. The underside of an overhang is a semantic surface of type `OuterCeilingSurface`. The attribute [`b3_bevat_overbouw`](../attributes/#b3_bevat_overbouw) indicates whether a building has an overhang, while [`b3_overbouw_hoogtebron`](../attributes/#b3_overbouw_hoogtebron), [`b3_overbouw_betrouwbaarheidsscore`](../attributes/#b3_overbouw_betrouwbaarheidsscore) and [`b3_overbouw_is_doorgang`](../attributes/#b3_overbouw_is_doorgang) describe the clearance of each overhang surface.
+A building overhang (*overbouw*), such as a passageway under a building, is a part of a building that extends over open space at ground level.
+
+Overhangs are derived from the difference between two source datasets: the [BAG](../../overview/sources/#bag) models the building's largest extent as seen from above, including overhanging parts, while the [BGT](../../overview/sources/#bgt) contains the ground-level footprint - the boundary of the building where it meets the ground. Where the BAG outline extends beyond the BGT footprint, the building spans open space at ground level.
+
+The clearance beneath an overhang is measured with street-level lidar where available (in Amsterdam, provided by the City of Amsterdam); elsewhere a conservative estimate of 2.4 m is used. The attribute [`b3_overbouw_hoogtebron`](../attributes/#b3_overbouw_hoogtebron) records which source was used, [`b3_overbouw_betrouwbaarheidsscore`](../attributes/#b3_overbouw_betrouwbaarheidsscore) gives a confidence score for the estimated ceiling height, and [`b3_overbouw_is_doorgang`](../attributes/#b3_overbouw_is_doorgang) indicates whether the overhang is a passage with more than one exterior opening. At building level, [`b3_bevat_overbouw`](../attributes/#b3_bevat_overbouw) indicates whether a building has at least one overhang.
+
+Overhangs are modelled in LoD2.2: the underside of an overhang is a semantic surface of type `OuterCeilingSurface`. They are not visible in the 2D layers, since those are projections of the roof surfaces, but they can be viewed through the semantic surfaces, for example by filtering the `semantics` layer on `semantic_type = 'OuterCeilingSurface'`.
 
 ![3dbag_layers](../images/3d_bag_overhangs_en.png)
 

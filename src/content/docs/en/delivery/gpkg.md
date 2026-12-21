@@ -30,6 +30,23 @@ The solid geometry is not stored in the `geom` column of the `buildingpart_solid
 
 `cityobject_hierarchy` links each `Building` to its `BuildingPart`s, while `semantic_hierarchy` links semantic surfaces to each other.
 
+### Semantic surfaces
+
+In the 3D models, every surface carries a semantic label such as `RoofSurface`, `WallSurface`, `GroundSurface` or `OuterCeilingSurface`. In the GeoPackage each of these surfaces is a row in the `semantics` layer. The most important columns are:
+
+| Column | Meaning |
+| --- | --- |
+| `cityobject_id` | The ID of the building part that the surface belongs to. |
+| `geometry_id` | Links the surface to its building part row in the `buildingpart_solid_*` layers. |
+| `semantic_id` | The ID of the semantic surface. Rows that share it belong to the same semantic surface and share its attributes; `semantic_hierarchy` references these IDs. |
+| `primitive_ix` | The index of the surface within the geometry primitive, counted over all its surfaces. |
+| `solid_ix`, `shell_ix`, `surface_ix` | The position of the surface in the nested structure solid → shell → surface. `solid_ix` is NULL for a single Solid, `shell_ix` is 0 for the outer shell, and `surface_ix` numbers the surfaces within that shell. |
+| `geometry_type`, `geometry_lod` | The geometry primitive (`Solid`) and its LoD (`1.2`, `1.3` or `2.2`). |
+| `semantic_type` | The surface type, e.g. `RoofSurface`. |
+| `geom` | The 3D geometry of the surface. |
+
+For most 3DBAG geometries there is one Solid with one shell, so `solid_ix` is NULL, `shell_ix` is 0 and `primitive_ix` equals `surface_ix`. The surface attributes (e.g. `b3_z_dak_50p` or `b3_hellingshoek`) are repeated on every row that shares a `semantic_id`.
+
 ## Import to PostgreSQL
 
 The GeoPackage can be imported directly into a PostgreSQL database with [PostGIS](https://postgis.net/) enabled, using [GDAL](https://gdal.org) and more specifically the [ogr2ogr](https://gdal.org/programs/ogr2ogr.html) tool:
