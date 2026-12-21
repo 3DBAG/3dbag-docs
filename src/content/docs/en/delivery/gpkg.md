@@ -14,15 +14,17 @@ The structure of the GeoPackage changed in this release and is not compatible wi
 
 Each GeoPackage file has the following layers:
 
+<!-- start layers (DO NOT REMOVE THIS MARKER AND DO NOT EDIT THE TEXT BELOW. SEE README.) -->
 | Layer | Geometry | Contents |
 | --- | --- | --- |
-| `building_multisurface_lod0` | 3D MultiPolygon | The LoD0 footprint of each building, with all building attributes. |
-| `buildingpart_solid_lod1_2` | - (surfaces in `semantics`) | One row per building part at LoD1.2. |
-| `buildingpart_solid_lod1_3` | - (surfaces in `semantics`) | One row per building part at LoD1.3. |
-| `buildingpart_solid_lod2_2` | - (surfaces in `semantics`) | One row per building part at LoD2.2. |
-| `semantics` | 3D Polygon | One row per semantic surface, with the surface geometry and surface attributes. |
-| `cityobject_hierarchy` | - | Parent/child relations between city objects. |
+| `building_multisurface_lod0` | 3D MultiPolygon | One row per building, including buildings without a 3D model. Contains the LoD0 footprint (`MultiSurface`) as geometry and all attributes of the building in columns prefixed with `attribute__`. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers. |
+| `buildingpart_solid_lod1_2` | - (surfaces in `semantics`) | The building parts at LoD1.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces. |
+| `buildingpart_solid_lod1_3` | - (surfaces in `semantics`) | The building parts at LoD1.3. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces. |
+| `buildingpart_solid_lod2_2` | - (surfaces in `semantics`) | The building parts at LoD2.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces. |
+| `semantics` | 3D Polygon | One row per semantic surface of the LoD1.2, LoD1.3 and LoD2.2 models, with the surface geometry, its type (`semantic_type`), the LoD (`geometry_lod`) and the surface attributes (e.g. `b3_z_dak_50p`, `b3_hellingshoek` and the overhang attributes). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid. |
+| `cityobject_hierarchy` | - | Parent/child relations between city objects: each `Building` is linked to its `BuildingPart`s. |
 | `semantic_hierarchy` | - | Parent/child relations between semantic surfaces. |
+<!-- end layers (DO NOT REMOVE THIS MARKER) -->
 
 The building attributes are stored on `building_multisurface_lod0`, in columns prefixed with `attribute__` (e.g. `attribute__b3_h_gebouw`). The column `cityobject_id` contains the BAG identificatie of the building and can be used to join the layers. The [attributes page](../../schema/attributes/) describes each attribute.
 
@@ -49,42 +51,7 @@ For most 3DBAG geometries there is one Solid with one shell, so `solid_ix` is NU
 
 The building-level elevations are stored as attributes on `building_multisurface_lod0`; the elevation of each roof surface is stored on the individual surfaces in `semantics`.
 
-<!-- start layers (DO NOT REMOVE THIS MARKER AND DO NOT EDIT THE TEXT BELOW. SEE README.) -->
-### `building_multisurface_lod0`
 
-One row per building, including buildings without a 3D model. Contains the LoD0 footprint (`MultiSurface`) as geometry and all attributes of the building in columns prefixed with `attribute__`. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers.
-
-
-### `buildingpart_solid_lod1_2`
-
-The building parts at LoD1.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces.
-
-
-### `buildingpart_solid_lod1_3`
-
-The building parts at LoD1.3. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces.
-
-
-### `buildingpart_solid_lod2_2`
-
-The building parts at LoD2.2. The geometry of each surface is stored in `semantics`; `geometry_id` links a building part to its surfaces.
-
-
-### `semantics`
-
-One row per semantic surface of the LoD1.2, LoD1.3 and LoD2.2 models, with the surface geometry, its type (`semantic_type`), the LoD (`geometry_lod`) and the surface attributes (e.g. `b3_z_dak_50p`, `b3_hellingshoek` and the overhang attributes). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid.
-
-
-### `cityobject_hierarchy`
-
-Parent/child relations between city objects: each `Building` is linked to its `BuildingPart`s.
-
-
-### `semantic_hierarchy`
-
-Parent/child relations between semantic surfaces.
-
-<!-- end layers (DO NOT REMOVE THIS MARKER) -->
 
 ## Import to PostgreSQL
 
@@ -153,4 +120,3 @@ To view a single LoD, filter the `semantics` layer:
 You can combine conditions, for example to see only the LoD2.2 roofs:
 
 `"geometry_lod" = '2.2' AND "semantic_type" = 'RoofSurface'`
-
