@@ -1,10 +1,10 @@
 {
   "building_multisurface_lod0": {
     "en": {
-      "description": "The LoD0 footprint (`MultiSurface`) of each building, with all attributes of the building. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers. Attributes are stored in columns prefixed with `attribute__`."
+      "description": "One row per building, including buildings without a 3D model. Contains the LoD0 footprint (`MultiSurface`) as geometry and all attributes of the building in columns prefixed with `attribute__`. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers."
     },
     "nl": {
-      "description": "De LoD0-voetafdruk (`MultiSurface`) van elk gebouw, met alle attributen van het gebouw. De kolom `cityobject_id` bevat de BAG-identificatie en kan gebruikt worden om de lagen te koppelen. Attributen staan in kolommen met het voorvoegsel `attribute__`."
+      "description": "Eén rij per gebouw, inclusief gebouwen zonder 3D-model. Bevat de LoD0-voetafdruk (`MultiSurface`) als geometrie en alle attributen van het gebouw in kolommen met het voorvoegsel `attribute__`. De kolom `cityobject_id` bevat de BAG-identificatie en kan gebruikt worden om de lagen te koppelen."
     }
   },
   "buildingpart_solid_lod1_2": {
@@ -33,10 +33,10 @@
   },
   "semantics": {
     "en": {
-      "description": "One row per semantic surface of the 3D models, with the surface geometry, its type (`semantic_type`) and surface attributes (e.g. `b3_z_dak_50p` and `b3_hellingshoek`). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid."
+      "description": "One row per semantic surface of the LoD1.2, LoD1.3 and LoD2.2 models, with the surface geometry, its type (`semantic_type`), the LoD (`geometry_lod`) and the surface attributes (e.g. `b3_z_dak_50p`, `b3_hellingshoek` and the overhang attributes). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid."
     },
     "nl": {
-      "description": "Eén rij per semantisch oppervlak van de 3D-modellen, met de geometrie van het oppervlak, het type (`semantic_type`) en de oppervlakattributen (bijv. `b3_z_dak_50p` en `b3_hellingshoek`). `geometry_id` koppelt een oppervlak aan zijn gebouwdeel, en `primitive_ix`, `shell_ix` en `surface_ix` bepalen de positie binnen het solid."
+      "description": "Eén rij per semantisch oppervlak van de LoD1.2-, LoD1.3- en LoD2.2-modellen, met de geometrie van het oppervlak, het type (`semantic_type`), de LoD (`geometry_lod`) en de oppervlakattributen (bijv. `b3_z_dak_50p`, `b3_hellingshoek` en de overbouwattributen). `geometry_id` koppelt een oppervlak aan zijn gebouwdeel, en `primitive_ix`, `shell_ix` en `surface_ix` bepalen de positie binnen het solid."
     }
   },
   "cityobject_hierarchy": {

@@ -11,17 +11,24 @@ In order to create an accurate model of the <span style="color:#24a1c8ff">**abov
 From the parts above terrain we then generate the 3D models in LoD1.2, 1.3 and 2.2. In addition, the building footprint is provided as a LoD0 layer together with the building attributes.
 
 :::note[b3_kas_warenhuis]
-    In the case of greenhouses and large warehouses we do not cut off any parts of the BAG model; we take the polygon as is and only generate an LoD1.1 blockmodel. Thus, such buildings only have an LoD1.1 model (available in all LoD layers of 3DBAG) and are marked with the attribute value [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
+    In the case of greenhouses and large warehouses we do not cut off any parts of the BAG model; we take the polygon as is and only generate an LoD1.1 blockmodel (`b3_extrusie` = `lod11_fallback`). Thus, such buildings only have an LoD1.1 model. This model is available in all LoD layers of 3DBAG and is marked with the attribute value [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
 :::
+
+Buildings for which no 3D model could be generated (`b3_extrusie` = `skip`) are still included in the LoD0 layer, with only their footprint and attributes. The [`b3_extrusie`](../attributes/#b3_extrusie) attribute records which method was used for each building.
 
 A BAG object (a *feature*) can have multiple geometry parts depending on the representation.
 
-Some buildings have multiple disjoint parts above the terrain, while they are connected with an underground garage for instance. In such cases, the [`b3_pand_deel_id`](../attributes/#b3_pand_deel_id) attribute can identify these parts within the same feature.
+Some buildings have multiple disjoint parts above the terrain, while they are connected with an underground garage for instance. Each part is modelled as a separate `BuildingPart` with its own `cityobject_id`, linked to the `Building` that it belongs to.
 
 The figure below illustrates the relation between the **feature** and the various geometry parts <span style="color:#24a1c8ff">**above terrain**</span>.
 
 <img src="/images_common/3d_bag_layers_reference.png" alt="3dbag_ref" width="100%" />
 
+## Overhangs
+
+A building overhang (*overbouw*), such as a passageway under a building, is modelled in LoD2.2. The underside of an overhang is a semantic surface of type `OuterCeilingSurface`. The attribute [`b3_bevat_overbouw`](../attributes/#b3_bevat_overbouw) indicates whether a building has an overhang, while [`b3_overbouw_hoogtebron`](../attributes/#b3_overbouw_hoogtebron), [`b3_overbouw_betrouwbaarheidsscore`](../attributes/#b3_overbouw_betrouwbaarheidsscore) and [`b3_overbouw_is_doorgang`](../attributes/#b3_overbouw_is_doorgang) describe the clearance of each overhang surface.
+
+![3dbag_layers](../images/3d_bag_overhangs_en.png)
 
 ## Calculation of elevation values
 
@@ -39,13 +46,13 @@ The building-level elevations are stored as attributes on the building layer (`b
 :::
 
 :::note[2D layers]
-    The 2D projection layers (`lod12`, `lod13` and `lod22`) are only available through the 2D webservices (WFS and WMS), see [Webservices](../../delivery/webservices/). The GeoPackage contains only 3D geometry.
+    The 2D projection layers (`lod12`, `lod13` and `lod22`) are only available through the 2D webservices (WFS and WMS), see [Webservices](../../delivery/webservices/). The GeoPackage contains only 3D geometry, in EPSG:7415.
 :::
 
 <!-- start layers (DO NOT REMOVE THIS MARKER AND DO NOT EDIT THE TEXT BELOW. SEE README.) -->
 ## `building_multisurface_lod0`
 
-The LoD0 footprint (`MultiSurface`) of each building, with all attributes of the building. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers. Attributes are stored in columns prefixed with `attribute__`.
+One row per building, including buildings without a 3D model. Contains the LoD0 footprint (`MultiSurface`) as geometry and all attributes of the building in columns prefixed with `attribute__`. The column `cityobject_id` contains the BAG identificatie and can be used to join the layers.
 
 
 ## `buildingpart_solid_lod1_2`
@@ -65,7 +72,7 @@ The building parts at LoD2.2. The geometry of each surface is stored in `semanti
 
 ## `semantics`
 
-One row per semantic surface of the 3D models, with the surface geometry, its type (`semantic_type`) and surface attributes (e.g. `b3_z_dak_50p` and `b3_hellingshoek`). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid.
+One row per semantic surface of the LoD1.2, LoD1.3 and LoD2.2 models, with the surface geometry, its type (`semantic_type`), the LoD (`geometry_lod`) and the surface attributes (e.g. `b3_z_dak_50p`, `b3_hellingshoek` and the overhang attributes). `geometry_id` links a surface to its building part, and `primitive_ix`, `shell_ix` and `surface_ix` locate it within the solid.
 
 
 ## `cityobject_hierarchy`
