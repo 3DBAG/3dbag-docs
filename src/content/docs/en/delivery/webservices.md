@@ -17,12 +17,18 @@ You can find the webservice links on the 3DBAG [Downloads](https://3dbag.nl/en/d
 
 The [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is an Open Geospatial Consortium standard, and it describes how to query, create and modify geospatial data through the internet.
 
-Available layers:
+The 3DBAG WFS implements **WFS 2.0.0**. Features are returned in **EPSG:28992 (RD New / Amersfoort)**, as GML 3.2 by default, or as **GeoJSON** on request (`outputFormat=application/json`). The service supports spatial filtering (`bbox`) and limiting/paging results (`count`).
 
-- lod12
-- lod13
-- lod22
-- tiles
+Available layers (with their technical type names):
+
+| Layer | Type name |
+| --- | --- |
+| building_multisurface_lod0 | `BAG3D:multisurface` |
+| lod12_2d | `BAG3D:lod12` |
+| lod13_2d | `BAG3D:lod13` |
+| lod22_2d | `BAG3D:lod22` |
+| tiles | `BAG3D:tiles` |
+
 
 <figure>
   <a href="/images_common/wfs.png">
@@ -35,7 +41,9 @@ In order to properly filter the WFS layer in python, please take a look at [our 
 
 ### WMS (2D)
 
-The [Web Map Service](https://www.ogc.org/standards/wms) is an Open Geospatial Consortium standard to retrieve maps as images through the internet.
+The [Web Map Service](https://www.ogc.org/standards/wms) (WMS) is an Open Geospatial Consortium standard to retrieve maps as images through the internet.
+
+The 3DBAG WMS implements **WMS 1.3.0** and offers the same layers as the WFS (`BAG3D:lod12`, `BAG3D:lod13`, `BAG3D:lod22`, `BAG3D:multisurface`, `BAG3D:tiles`), rendered as images in EPSG:28992.
 
 <figure>
   <a href="/images_common/wms.png">
@@ -48,8 +56,9 @@ The [Web Map Service](https://www.ogc.org/standards/wms) is an Open Geospatial C
 
 [Here](https://www.youtube.com/watch?v=dWTGOm3Emw4&list=PL4POqt8zsiXFJEEF88f6uAnfuOQSAoG6l) you find a tutorial on using webservices in QGIS, created by one of our colleagues of the 3D geoinformation research group. At `3:18` in the video you can see how to load the webservices of the previous 3DBAG version. The process is almost the same for the current 3DBAG version.
 
-The video also refers to the [PDOK services plugin](https://plugins.qgis.org/plugins/pdokservicesplugin/), which is very handy for loading base layers.
+Both services can be added via **Layer → Add Layer → Add WFS Layer** and **Add WMS/WMTS Layer**. The data is in EPSG:28992; if your project uses another CRS, make sure on-the-fly reprojection is enabled.
 
+The video also refers to the [PDOK services plugin](https://plugins.qgis.org/plugins/pdokservicesplugin/), which is very handy for loading base layers.
 
 ## 3D services
 ### 3DBAG API 
