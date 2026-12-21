@@ -5,6 +5,8 @@ from tabulate import tabulate
 from bag3d.specs.semantic import load_attributes, Attribute, DocumentationLanguage
 from bag3d.specs.projections.cityjson import load_cityjson_projection
 from bag3d.specs.projections.geopackage import load_geopackage_projection
+from bag3d.specs.projections.ifc import load_ifc_projection
+from bag3d.specs.projections.ogc3dtiles import load_ogc3dtiles_projection
 
 # Constants
 TABLE_FORMAT = "github"
@@ -13,6 +15,8 @@ DOUBLE_NEWLINE = "\n\n"
 # Format projections (loaded once; used to build the availability table).
 CITYJSON_PROJECTION = load_cityjson_projection()
 GEOPACKAGE_PROJECTION = load_geopackage_projection()
+IFC_PROJECTION = load_ifc_projection()
+TILES_PROJECTION = load_ogc3dtiles_projection()
 
 
 def format_value(value, verbatim: bool = False) -> str:
@@ -101,6 +105,29 @@ def geopackage_entries(name: str) -> list[tuple[str, str]]:
     return entries
 
 
+def ifc_entries(name: str) -> list[tuple[str, str]]:
+    """Return (location, type) entries for an attribute in IFC."""
+    entries = []
+    for pset_name, pset in IFC_PROJECTION.property_sets.items():
+        if name in pset.attributes:
+            entries.append((pset_name, pset.attributes[name].value_type))
+    return entries
+
+
+def tiles_entries(name: str) -> list[tuple[str, str]]:
+    """Return (location, type) entries for an attribute in 3D Tiles."""
+    lods, component_types = [], []
+    for tileset in TILES_PROJECTION.tilesets:
+        if name in tileset.properties:
+            lods.append(tileset.lod)
+            component_type = tileset.properties[name].component_type
+            if component_type not in component_types:
+                component_types.append(component_type)
+    if not lods:
+        return []
+    return [(", ".join(lods), ", ".join(component_types))]
+
+
 def create_formats_table(attribute_name: str, lang: DocumentationLanguage) -> Optional[str]:
     """Create the data format availability table for an attribute."""
     if lang == DocumentationLanguage.EN:
@@ -119,6 +146,14 @@ def create_formats_table(attribute_name: str, lang: DocumentationLanguage) -> Op
     for location, data_type in geopackage_entries(attribute_name):
         table_content.append(["GeoPackage", location_label, location])
         table_content.append(["GeoPackage", type_label, data_type])
+
+    for location, data_type in ifc_entries(attribute_name):
+        table_content.append(["IFC", location_label, location])
+        table_content.append(["IFC", type_label, data_type])
+
+    for location, data_type in tiles_entries(attribute_name):
+        table_content.append(["3D Tiles", location_label, location])
+        table_content.append(["3D Tiles", type_label, data_type])
 
     if not table_content:
         return None
