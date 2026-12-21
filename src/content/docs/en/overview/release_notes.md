@@ -6,15 +6,16 @@ title: Release Notes
 
 *Release date: xx December 2026*
 
-This release brings several major improvements to 3DBAG. The new AHN6 point cloud gives us more up-to-date building models. We now model building overhangs in LoD2.2, and we’ve completely redesigned the 3dbag.nl website. We’ve also substantially improved the geometric validity of the models and increased the level of detail, so features such as dormers are more clearly defined. New attributes include `b3_gebouwpositie`, which lets you distinguish, for example, between end-of-terrace and mid-terrace houses.
+This release brings several major improvements to 3DBAG. The new AHN6 point cloud gives us more up-to-date building models. We now model building overhangs in LoD2.2, and we’ve completely redesigned the 3dbag.nl website. We’ve also substantially improved the geometric validity of the models and increased the level of detail, so features such as dormers are more clearly defined. New attributes include `b3_gebouwpositie`, which lets you distinguish, for example, between end-of-terrace and mid-terrace houses, and `b3_h_gebouw`, which is the height of the building calculated by subtracting the ground elevation from the maximum roof elevation.
 
 ### Building overhangs
 
 An overhang (*overbouw* in Dutch) is a part of a building that extends over an open space at ground level, such as a passageway.
 
-We derive the 2D geometry of overhangs from the difference between the roof outline in the BAG and the building footprint at ground level in the BGT. In Amsterdam, we determine the clearance beneath overhangs using street-level lidar data collected by a vehicle-mounted mobile mapping system. The City of Amsterdam, one of the partners in the 3DBAG Innovation Platform, provided these data. For the rest of the Netherlands, we use a conservative estimate of 2.4 metres, assuming that the clearance is at least this high. An attribute indicates whether the clearance is based on street-level lidar or on this assumption.
+We derive the 2D geometry of overhangs from the difference between the roof outline in the BAG and the building footprint at ground level in the BGT. The results are only available in LoD 2.2.
+The height of the overhangs is determined either as a conservative default estimate of 2.4 metres or, more accurately, using street-level lidar data collected by a vehicle-mounted mobile mapping system. An attribute indicates whether the clearance is based on street-level lidar or on this assumption.
 
-We invite organisations that manage street-level lidar data to share their data for future releases of 3DBAG. This will help us model clearances more accurately elsewhere in the Netherlands. If you manage such data and would like to contribute, please contact us at info@3dbag.nl.
+In this release, these lidar-based heights are only available for the Amsterdam region. The City of Amsterdam, one of the partners in the 3DBAG Innovation Platform, kindly provided these data. We invite organisations that manage street-level lidar data to share their data with us, so that it can be used to enrich future releases of 3DBAG. This will help us model clearances more accurately elsewhere in the Netherlands. If you manage such data and would like to contribute, please contact us at info@3dbag.nl.
 
 ### Closing notes
 
@@ -25,45 +26,45 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 The [3DBAG Innovation Platform](https://innovation.3dbag.nl) funded this release. The Innovatiebudget Digitale Overheid 2025 made it possible to model building overhangs and improve geometric validity. We carried out this work together with the partners in the 3DBAG Innovation Platform.
 
 #### Changed / Fixed
-+ Tuned reconstruction parameters for improved dormer detection and a bit more details in general
-+ Improved geometric validity resulting in significantly less val3dity errors for non-manifold, self-intersecting, non-watertight objects.
-+ Bug fixes that prevent the assignment of a wrong elevation to a roof part (this sometimes led to extreme heights in the past)
-+ Updated model for estimation of the number of floors (`b3_bouwlagen`)
-+ Structure of GPKG
-+ Improved performance 3DBAG API
-+ Fix incorrect area attributes for roof surfaces with holes
-+ Rename `b3_h_*` to `b3_z_*` to clarify these are elevations and not heights
-+ Rename `on_footprint_edge` to `b3_op_bag_lijnstuk` and add to docs
-+ Rename b3_pw_selectie_reden enum value _LATEST_BUT_OUTDATED to _LATEST
++ Tuned reconstruction parameters to better detect dormers and show slightly more detail in general.
++ Improved geometric validity, resulting in significantly fewer val3dity errors for non-manifold, self-intersecting and non-watertight objects.
++ Fixed bugs that could assign a wrong elevation to a roof part (this sometimes led to extreme heights in the past).
++ Updated the model for estimating the number of floors (`b3_bouwlagen`).
++ Changed the structure of the GPKG files.
++ Improved performance of the 3DBAG API.
++ Fixed incorrect area attributes for roof surfaces with holes.
++ Renamed `b3_h_*` to `b3_z_*` to clarify that these are elevations and not heights.
++ Renamed `on_footprint_edge` to `b3_op_bag_lijnstuk` and added it to the documentation.
++ Renamed the `b3_pw_selectie_reden` enum value `_LATEST_BUT_OUTDATED` to `_LATEST`.
 
 #### Added
-+ More up-to-date buildings from using AHN6 data where it is available (Roughly north of the Waal river/City of Nijmegen)
-  + new attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6`, `b3_puntdichtheid_ahn6`,
-+ Underpasses in LoD 2.2 buildings
-  + new attributes: `b3_bevat_overbouw`, `b3_overbouw_betrouwbaarheidsscore`, `b3_overbouw_hoogtebron`, `b3_overbouw_is_doorgang`
-+ Filtering of underground BAG objects by checking if there is no significant overlap with the corresponding BGT geometry
-+ Inclusion of objects in output that did not receive a 3D reconstruction due to insufficient pointcloud data. These objects only contain the LoD 0 footprint.
-+ Many viewer improvements
-  + Revamped UI with a more modern and minimal look that gives more screen space to the 3D viewer
-  + Download tile picker is now integrated in the 3D viewer
-  + New geocoder (address search)
-    + based on the PDOK locatieserver
-    + shows result type (municipality, street, locality, postal code)
-    + support for search by postal code and BAG ID (`identificatie` attribute)
-    + if the query matches a 3DBAG object it is now automatically highlighted
-  + Building information panel shows building address and link to Kadaster's regular BAG viewer with more information
++ More up-to-date buildings by using AHN6 data where it is available (roughly north of the Waal river).
+  + New attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6` and `b3_puntdichtheid_ahn6`.
++ Underpasses in LoD 2.2 buildings.
+  + New attributes: `b3_bevat_overbouw`, `b3_overbouw_betrouwbaarheidsscore`, `b3_overbouw_hoogtebron` and `b3_overbouw_is_doorgang`.
++ Filtering out underground BAG objects that have no significant overlap with the corresponding BGT geometry.
++ Inclusion of objects in the output that did not receive a 3D reconstruction due to insufficient point cloud data. These objects only contain the LoD 0 footprint.
++ Many viewer improvements.
+  + Revamped UI with a more modern and minimal look that gives more screen space to the 3D viewer.
+  + The download tile picker is now integrated into the 3D viewer.
+  + New geocoder (address search).
+    + Based on the PDOK Locatieserver.
+    + Shows the result type (municipality, street, locality, postal code).
+    + Supports searching by postal code and BAG ID (`identificatie` attribute).
+    + If the query matches a 3DBAG object, it is now automatically highlighted.
+  + The building information panel shows the building address and a link to Kadaster's regular BAG viewer for more information.
   + We now use MapLibre with
-    + terrain elevation based on the mapterhorn pipeline and AHN data
-    + vector tiles baselayer (OpenFreeMap)
-  + Buildings are now shown with their correct base elevation with respect to terrain
-+ Add object level attribute `b3_h_gebouw` that is computed as `b3_z_max - b3_z_maaiveld`, where b3_z_max is the highest roof elevation across all the roof surfaces.
-+ New attribute `b3_gebouwpositie` giving the type of position of a building relative to its neighbours.
+    + terrain elevation based on the Mapterhorn pipeline and AHN data
+    + a vector-tiles base layer (OpenFreeMap)
+  + Buildings are now shown with their correct base elevation with respect to the terrain.
++ New object-level attribute `b3_h_gebouw`, computed as `b3_z_max - b3_z_maaiveld`, where `b3_z_max` is the highest roof elevation across all roof surfaces.
++ New attribute `b3_gebouwpositie` indicating the position of a building relative to its neighbours.
 + New attribute `b3_aantal_vbo` giving the number of BAG dwellings (`vbo`) for the object.
 
 #### Known issues
-+ OBJ output does not have material colors
-+ `b3_aantal_vbo` only counts objects with woning type.
-+ `b3_overbouw_is_doorgang` is not always accurate
++ The OBJ output does not have material colors.
++ `b3_aantal_vbo` only counts dwellings with a residential function.
++ `b3_overbouw_is_doorgang` is still experimental and not always accurate.
 
 ## 2025.09.03
 
