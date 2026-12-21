@@ -12,7 +12,7 @@ De drie leidende principes van het formaat zijn compactheid, eenvoud en gebruiks
 
 De CityJSON-bestanden van de 3DBAG worden per tegel geleverd en bevatten alle [3D lagen](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2). De coördinaten zijn in het [Amersfoort / RD New + NAP-hoogte](https://epsg.io/7415)-coördinatenstelsel (EPSG:7415).
 
-Elk bestand bevat `Building`-objecten, één per BAG-pand, en `BuildingPart`-objecten. Een `Building` bevat de LoD0-voetafdruk als een `MultiSurface` en alle [attributen](../../schema/attributes/) die op het hele gebouw van toepassing zijn. De 3D-geometrieën van de [3D lagen](../../schema/layers/) (LoD1.2, LoD1.3, LoD2.2) worden in de bijbehorende `BuildingPart`-objecten opgeslagen als `Solid`-objecten met semantiek (bijv. `RoofSurface`, `WallSurface`, `GroundSurface`). Wanneer er geen 3D-model kon worden gegenereerd (`b3_extrusie` is `skip`), bevat de `Building` alleen de LoD0-voetafdruk.
+Elk bestand bevat `Building`-objecten, één per BAG-pand, en `BuildingPart`-kinderen. Een `Building` bevat de LoD0-voetafdruk als een `MultiSurface` en alle [attributen](../../schema/attributes/) die op het hele gebouw van toepassing zijn; de 3D-geometrieën (LoD1.2, LoD1.3, LoD2.2) staan in de `BuildingPart`s als `Solid`-objecten met semantiek (bijv. `RoofSurface`, `WallSurface`, `GroundSurface`). Object-ID's zijn de sleutels van het `CityObjects`-woordenboek: een `Building` gebruikt de BAG-pandidentificatie (bijv. `NL.IMBAG.Pand.0168100000201055`) en zijn delen voegen een suffix toe (bijv. `NL.IMBAG.Pand.0168100000201055-0`). Wanneer er geen 3D-model kon worden gegenereerd (`b3_extrusie` is `skip`), bevat de `Building` alleen de LoD0-voetafdruk.
 
 NB: Om geautomatiseerd meerdere 3DBAG-tegels in CityJSON-formaat te downloaden, kun je [dit script](https://github.com/3DBAG/3dbag-scripts/blob/main/tile_download.py) gebruiken.
 
@@ -40,7 +40,7 @@ Op macOS kan [azul](https://github.com/tudelft3d/azul) verschillende formaten vi
 
 ## QGIS CityJSON Loader plugin
 
-Met de [CityJSON Loader-plugin](https://github.com/cityjson/cityjson-qgis-plugin) kun je CityJSON-bestanden in QGIS 3 laden en ze in 3D bekijken. Je opent de 3D-weergave via `View` -> `New 3D Map View`.
+Met de [CityJSON Loader-plugin](https://github.com/cityjson/cityjson-qgis-plugin) kun je CityJSON-bestanden in QGIS 3 laden en ze in 3D bekijken. Je opent de 3D-weergave via `View` -> `3D Map Views` -> `New 3D Map View`.
 
 <figure>
   <a href="/images_common/qgis.png">
@@ -63,4 +63,10 @@ Om alleen de LoD2.2 uit een 3DBAG-bestand te halen:
 
 ```shell
 cjio <tegel-ID>.city.json lod_filter 2.2 save out.json
+```
+
+Een tegel subsetten op begrenzingsbox (in RD-coördinaten):
+
+```shell
+cjio <tegel-ID>.city.json subset --bbox 265742 475331 267000 476600 save subset.json
 ```
