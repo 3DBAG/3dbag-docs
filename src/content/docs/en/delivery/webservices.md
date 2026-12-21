@@ -13,11 +13,15 @@ You can find the webservice links on the 3DBAG [Downloads](https://3dbag.nl/en/d
 
 ## 2D webservices
 
+
+
 ### WFS (2D)
 
 The [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is an Open Geospatial Consortium standard, and it describes how to query, create and modify geospatial data through the internet.
 
 The 3DBAG WFS implements **WFS 2.0.0**. Features are returned in **EPSG:28992 (RD New / Amersfoort)**, as GML 3.2 by default, or as **GeoJSON** on request (`outputFormat=application/json`). The service supports spatial filtering (`bbox`) and limiting/paging results (`count`).
+
+The endpoint can be found on our [Downloads page](https://3dbag.nl/en/download).
 
 Available layers (with their technical type names):
 
@@ -30,13 +34,6 @@ Available layers (with their technical type names):
 | tiles | `BAG3D:tiles` |
 
 
-<figure>
-  <a href="/images_common/wfs.png">
-    <img src="/images_common/wfs.png" width="600" />
-  </a>
-  <figcaption>LoD1.3 2D WFS layer visualised in QGIS, with the BRT Baselayer from PDOK in the background.</figcaption>
-</figure>
-
 In order to properly filter the WFS layer in python, please take a look at [our script](https://github.com/3DBAG/3dbag-scripts/blob/main/wfs_filtering.py).
 
 ### WMS (2D)
@@ -45,12 +42,7 @@ The [Web Map Service](https://www.ogc.org/standards/wms) (WMS) is an Open Geospa
 
 The 3DBAG WMS implements **WMS 1.3.0** and offers the same layers as the WFS (`BAG3D:lod12`, `BAG3D:lod13`, `BAG3D:lod22`, `BAG3D:multisurface`, `BAG3D:tiles`), rendered as images in EPSG:28992.
 
-<figure>
-  <a href="/images_common/wms.png">
-    <img src="/images_common/wms.png" width="600" />
-  </a>
-  <figcaption>LoD1.3 2D WMS layer visualised in QGIS, with the BRT Baselayer from PDOK in the background.</figcaption>
-</figure>
+The endpoint can be found on our [Downloads page](https://3dbag.nl/en/download).
 
 ### 2D webservices in QGIS
 
@@ -63,7 +55,7 @@ The video also refers to the [PDOK services plugin](https://plugins.qgis.org/plu
 ## 3D services
 ### 3DBAG API 
 
-The base URL of the 3DBAG API is [api.3dbag.nl](https://api.3dbag.nl) and more information about the available endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/api.html). As opposed to the 2D webservices described above, the 3DBAG API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nl/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
+As opposed to the 2D webservices described above, the 3DBAG API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nl/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
 
  The 3D API returns a sequence of CityJSONFeature objects which can be saved in a [CityJSONSeq](https://www.cityjson.org/cityjsonseq/) file with the `city.jsonl` extension, using the Python snippet below:
 
@@ -92,7 +84,9 @@ cat <path-to>output.city.jsonl | cjio stdin save <path-to>output.city.json
 
 Note: For requests that return more than 10 buildings, the 3DBAG API paginates the results. We recommend using [our script to convert paginated responses into a single CityJSON file](https://github.com/3DBAG/3dbag-scripts/blob/main/api_to_cityjson.py).
 
-The 3DBAG API is currently not OGC-compliant, but we aim for full compliance with the [OGC API Features specification](https://ogcapi.ogc.org/features/) in a later release. At the moment the only supported CRS is Amersfoort / RD New + NAP height (EPSG:7415).
+The 3DBAG API is currently not OGC-compliant, but we aim for full compliance with the [OGC API Features specification](https://ogcapi.ogc.org/features/) in a later release. At the moment the only supported CRS is Amersfoort / RD New + NAP height (EPSG:7415). 
+
+The end point for the 3DBAG API can be found on our [Downloads page](https://3dbag.nl/en/download). More information about the available api endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/api.html). 
 
 ### 3D Tiles
 
@@ -103,7 +97,7 @@ The three LoDs (LoD1.2, LoD1.3, LoD2.2) are served as separate tilesets.
 The link to the tilesets can be found on our [Downloads page](https://3dbag.nl/en/download).
 
 The volume of usage is not limited, but this may change in the future.
-The [Copyright notice](https://docs.3dbag.nl/en/copyright/) is required.
+The [Copyright notice](../../copyright/) is required.
 
 Details of the 3D Tiles:
 
@@ -118,7 +112,7 @@ Details of the 3D Tiles:
 Our 3D Tiles are generated with [Tyler](https://github.com/3DGI/tyler).
 
 Below is a sample script to include the 3DBAG 3D Tiles in a Cesium viewer.
-Note that you need to substitute `<YOUR CESIUM ION TOKEN>` with your own [Cesium Ion access token](https://ion.cesium.com/signup/).
+Note that you need to substitute `<YOUR CESIUM ION TOKEN>` with your own [Cesium Ion access token](https://ion.cesium.com/signup/), and `<VERSION>` with the 3DBAG release version (e.g. `v20250903`).
 
 ```html
 <!DOCTYPE html>
@@ -153,7 +147,7 @@ Note that you need to substitute `<YOUR CESIUM ION TOKEN>` with your own [Cesium
 
     try {
         const tileset = await Cesium.Cesium3DTileset.fromUrl(
-            'https://data.3dbag.nl/v20250903/cesium3dtiles/lod22/tileset.json'
+            'https://data.3dbag.nl/<VERSION>/cesium3dtiles/lod22/tileset.json'
         );
         viewer.scene.primitives.add(tileset)
         viewer.zoomTo(

@@ -2,60 +2,62 @@
 title: Webservices
 ---
 
-Webservices maken het mogelijk om via een URL exact te specificeren welke 3DBAG gebouwen je wilt downloaden. Wij bieden traditionele 2D webservices (WFS/WMS) en een 3D webservice aan (3DBAG API).
+Webservices maken het mogelijk om via een URL precies te specificeren welke modellen je uit de 3DBAG wilt downloaden. We bieden traditionele 2D webservices (WFS en WMS) en twee 3D webservices: de 3DBAG API en 3D Tiles.
 
-De 2D webservices worden ondersteund door de meeste GIS-softwarepakketten. Ze leveren direct de [2D lagen](../../schema/layers/) van de 3DBAG - de 2D projecties van de dakvlakken met hun hoogte-attributen - en een tegel-index die overeenkomt met de 3DBAG-tegels die in verschillende formaten gedownload kunnen worden. De 2D lagen zijn alleen via deze webservices beschikbaar.
+De 2D webservices worden ondersteund door alle grote GIS-softwarepakketten. Ze leveren direct de [2D lagen](../../schema/layers/) van de 3DBAG - de 2D-projecties van de dakvlakken met hun hoogte-attributen - en een tegelindex die overeenkomt met de 3DBAG-tegels die in verschillende formaten gedownload kunnen worden. De 2D lagen zijn alleen via deze webservices beschikbaar.
 
-Daarnaast is er ook een 3DBAG 3D API beschikbaar. Hiermee kunnen alle 3DBAG gebouwen met 3D geometrie en alle beschikbare attributen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat gedownload worden.
+Daarnaast kan de 3D API gebruikt worden om 3DBAG-gebouwen met hun 3D-geometrie en alle beschikbare attributen op te halen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
 
-De links naar de webservices staan op de 3DBAG [Downloads](https://3dbag.nl/nl/download) pagina.
+De links naar de webservices vind je op de 3DBAG [Downloads](https://3dbag.nl/nl/download)-pagina.
+
 
 ## 2D webservices
 
+
+
 ### WFS (2D)
 
-[Web Feature Service (WFS)](https://www.ogc.org/standards/wfs) is een OGC-standaard die beschrijft hoe geografische vectordata opgevraagd, gecreëerd en bewerkt kan worden via internet.
+De [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is een standaard van het Open Geospatial Consortium die beschrijft hoe geografische data via internet opgevraagd, aangemaakt en bewerkt kan worden.
 
-Beschikbare lagen:
+De 3DBAG WFS implementeert **WFS 2.0.0**. Features worden teruggeleverd in **EPSG:28992 (RD New / Amersfoort)**, standaard als GML 3.2, of als **GeoJSON** op verzoek (`outputFormat=application/json`). De service ondersteunt ruimtelijk filteren (`bbox`) en het beperken of pagineren van resultaten (`count`).
 
-- lod12
-- lod13
-- lod22
-- tiles
+Het endpoint vind je op onze [Downloads-pagina](https://3dbag.nl/nl/download).
 
-<figure>
-  <a href="/images_common/wfs.png">
-    <img src="/images_common/wfs.png" width="600" />
-  </a>
-  <figcaption>LoD1.3 2D laag van de WFS gevisualiseerd in QGIS, met de BRT Achtergrondkaart van PDOK op de achtergrond.</figcaption>
-</figure>
+Beschikbare lagen (met hun technische typenamen):
+
+| Laag | Typenaam |
+| --- | --- |
+| building_multisurface_lod0 | `BAG3D:multisurface` |
+| lod12_2d | `BAG3D:lod12` |
+| lod13_2d | `BAG3D:lod13` |
+| lod22_2d | `BAG3D:lod22` |
+| tiles | `BAG3D:tiles` |
+
 
 Om de WFS-laag correct te filteren in Python, kun je [ons script](https://github.com/3DBAG/3dbag-scripts/blob/main/wfs_filtering.py) raadplegen.
 
 ### WMS (2D)
 
-Ook [Web Map Service (WMS)](https://www.ogc.org/standards/wms) is een OGC-standaard, maar dan om kaarten als afbeelding op te vragen.
+De [Web Map Service](https://www.ogc.org/standards/wms) (WMS) is een standaard van het Open Geospatial Consortium om kaarten als afbeeldingen via internet op te vragen.
 
-<figure>
-  <a href="/images_common/wms.png">
-    <img src="/images_common/wms.png" width="600" />
-  </a>
-  <figcaption>LoD1.3 2D laag van de WMS gevisualiseerd in QGIS, met de BRT Achtergrondkaart van PDOK op de achtergrond.</figcaption>
-</figure>
+De 3DBAG WMS implementeert **WMS 1.3.0** en biedt dezelfde lagen als de WFS (`BAG3D:lod12`, `BAG3D:lod13`, `BAG3D:lod22`, `BAG3D:multisurface`, `BAG3D:tiles`), weergegeven als afbeeldingen in EPSG:28992.
+
+Het endpoint vind je op onze [Downloads-pagina](https://3dbag.nl/nl/download).
 
 ### 2D webservices in QGIS
 
-[Hier](https://www.youtube.com/watch?v=dWTGOm3Emw4&list=PL4POqt8zsiXFJEEF88f6uAnfuOQSAoG6l) vind je een QGIS tutorial over webservices van een van onze 3D geoinformation groep collega's. Op 3:18 in de video laat hij specifiek zien hoe je de webservices van de vorige versie van de 3DBAG gebruikt. Het grootste verschil met de nieuwe 3DBAG is dat je nu kunt specificeren welke laag van de data je wilt gebruiken (de tegel-index of een van de LoDs).
+[Hier](https://www.youtube.com/watch?v=dWTGOm3Emw4&list=PL4POqt8zsiXFJEEF88f6uAnfuOQSAoG6l) vind je een tutorial over het gebruik van webservices in QGIS, gemaakt door een van onze collega's van de 3D geoinformation-onderzoeksgroep. Op `3:18` in de video zie je hoe je de webservices van de vorige 3DBAG-versie laadt. Het proces is bijna hetzelfde voor de huidige 3DBAG-versie.
 
-In die video wordt eveneens de [PDOK services plugin](https://plugins.qgis.org/plugins/pdokservicesplugin/) geïntroduceerd, met handige webservices die kunnen fungeren als referentiekaart.
+Beide services kun je toevoegen via **Layer → Add Layer → Add WFS Layer** en **Add WMS/WMTS Layer**. De data is in EPSG:28992; als je project een ander CRS gebruikt, zorg dan dat on-the-fly reprojectie aan staat.
 
+De video verwijst ook naar de [PDOK services plugin](https://plugins.qgis.org/plugins/pdokservicesplugin/), die erg handig is voor het laden van achtergrondlagen.
 
-## 3D webservices 
+## 3D webservices
 ### 3DBAG API
 
-De 3DBAG API is beschikbaar via [api.3dbag.nl](https://api.3dbag.nl). Gedetailleerde informatie over de werking kan gevonden worden op de [ingebedde documentatie pagina](https://api.3dbag.nl/api.html). In tegenstelling tot de 2D webservices hierboven, wordt er 3D geometrie geleverd. De 3DBAG API kan gebruikt worden om een enkel gebouw binnen te halen (op basis van de BAG `identificatie` code) of om alle gebouwen binnen een bounding box binnen te halen. De 3DBAG objecten worden teruggegeven in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
+In tegenstelling tot de 2D webservices hierboven levert de 3DBAG API 3D-geometrieën. Je kunt er [een enkel gebouw](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) mee ophalen (met de BAG `identificatie`-code) of [alle gebouwen binnen een bepaalde bounding box](https://api.3dbag.nl/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) met alle beschikbare attributen in [CityJSONFeature-objecten](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
 
-Hieronder staat een korte python code die laat zijn hoe je een [`.city.jsonl` bestand](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) kan maken van een  verzoek aan de 3DBAG API:
+ De 3D API retourneert een reeks CityJSONFeature-objecten die met het onderstaande Python-fragment in een [CityJSONSeq](https://www.cityjson.org/cityjsonseq/)-bestand met de extensie `city.jsonl` opgeslagen kunnen worden:
 
 ```python
 import urllib.request
@@ -74,41 +76,43 @@ with urllib.request.urlopen(myurl) as response:
                 my_file.write(json.dumps(f) + "\n")
 ```
 
-Als je je data in CityJSON-formaat nodig hebt, kun je van CityJSONSeq naar CityJSON converteren met het gereedschap [cjio](https://github.com/cityjson/cjio) als volgt:
+Als je je data in CityJSON-formaat nodig hebt, kun je CityJSONSeq naar CityJSON converteren met de tool [cjio](https://github.com/cityjson/cjio) als volgt:
 
 ```bash
 cat <path-to>output.city.jsonl | cjio stdin save <path-to>output.city.json
 ```
 
-Let op: Voor verzoeken die meer dan 10 gebouwen retourneren, worden de resultaten door de 3DBAG API gepagineerd. We raden aan om [ons script te gebruiken om gepagineerde responses om te zetten naar één CityJSON-bestand](https://github.com/3DBAG/3dbag-scripts/blob/main/api_to_cityjson.py).
+Let op: voor verzoeken die meer dan 10 gebouwen retourneren, pagineert de 3DBAG API de resultaten. We raden aan om [ons script te gebruiken om gepagineerde responses om te zetten naar één CityJSON-bestand](https://github.com/3DBAG/3dbag-scripts/blob/main/api_to_cityjson.py).
 
-Momenteel is de 3DBAG API nog niet OGC-compliant, maar het is wel ons doel om in een latere versie van de 3DBAG volledig compliant te zijn met de [OGC API Features specificatie](https://ogcapi.ogc.org/features/). Momenteel wordt alleen het CRS Amersfoort / RD New + NAP height (EPSG:7415) ondersteund.
+De 3DBAG API is momenteel niet OGC-compliant, maar het is ons doel om in een latere release volledig compliant te zijn met de [OGC API Features-specificatie](https://ogcapi.ogc.org/features/). Op dit moment is het enige ondersteunde CRS Amersfoort / RD New + NAP-hoogte (EPSG:7415).
+
+Het endpoint van de 3DBAG API vind je op onze [Downloads-pagina](https://3dbag.nl/nl/download). Meer informatie over de beschikbare API-endpoints staat op de [ingebedde documentatiepagina](https://api.3dbag.nl/api.html).
 
 ### 3D Tiles
 
-[3D Tiles](https://www.ogc.org/standards/3dtiles/) is een Open Geospatial Consortium community standaard voor het streamen van enorme heterogene 3D geospatial datasets.
-Wij gebruiken 3D Tiles voor het streamen van de gebouwmodellen naar onze 3D Viewer en we stellen dezelfde set 3D Tiles ook beschikbaar voor extern gebruik.
+[3D Tiles](https://www.ogc.org/standards/3dtiles/) is een OGC community standaard voor het streamen van enorme heterogene 3D-geospatiale datasets.
+We gebruiken 3D Tiles om de gebouwmodellen naar onze 3D Viewer te streamen en stellen dezelfde set 3D Tiles ook beschikbaar voor extern gebruik.
 
 De drie LoDs (LoD1.2, LoD1.3, LoD2.2) worden als aparte tegelsets aangeboden.
-De link naar de tegelsets is te vinden op onze [Downloads pagina](https://3dbag.nl/nl/download).
+De tegelsets zijn beschikbaar op `https://data.3dbag.nl/<version>/cesium3dtiles/<lod>/tileset.json`, waarbij `<version>` de releaseversie is die in de download-URL's gebruikt wordt (bijv. `v20250903`) en `<lod>` `lod12`, `lod13` of `lod22` is. De link naar de tegelsets vind je ook op onze [Downloads-pagina](https://3dbag.nl/nl/download).
 
-Er zijn momenteel geen beperkingen in kwa gebruiksvolume, maar dit kan in de toekomst veranderen.
-De [Copyright notice](https://docs.3dbag.nl/nl/copyright/) is verplicht.
+Het gebruik is momenteel niet beperkt, maar dit kan in de toekomst veranderen.
+De [Copyright notice](../../copyright/) is verplicht.
 
-Details van de 3D-tegels:
+Details van de 3D Tiles:
 
-- Maakt gebruik van 3D Tiles v1.1.
+- Maakt gebruik van [3D Tiles v1.1](https://docs.ogc.org/cs/22-025r4/22-025r4.html).
 - De tileset en content CRS is EPSG:4978.
 - De content van de tileset is binair glTF (.glb).
-- De glTF-assets bevatten metadata attributen (per Gebouw), met behulp van de [EXT_mesh_features](https://github.com/CesiumGS/glTF/tree/3d-tiles-next/extensions/2.0/Vendor/EXT_mesh_features) en [EXT_structural_metadata](https://github.com/CesiumGS/glTF/tree/3d-tiles-next/extensions/2.0/Vendor/EXT_structural_metadata) extensies.
+- De glTF-assets bevatten metadata-attributen (per gebouw), met behulp van de [EXT_mesh_features](https://github.com/CesiumGS/glTF/tree/3d-tiles-next/extensions/2.0/Vendor/EXT_mesh_features) en [EXT_structural_metadata](https://github.com/CesiumGS/glTF/tree/3d-tiles-next/extensions/2.0/Vendor/EXT_structural_metadata) extensies.
 - De gebouwen zijn in een uniforme kleur gekleurd.
 - De glTF-bestanden zijn gecomprimeerd, met behulp van de [KHR_mesh_quantization](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_mesh_quantization) en [EXT_meshopt_compression](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_meshopt_compression) extensies.
-- De tileset gebruikt _explicit tiling_ en is opgesplitst in meerdere [External tilesets](https://docs.ogc.org/cs/22-025r4/22-025r4.html#core-external-tilesets).
+- De hoofd-tileset gebruikt _explicit tiling_ en is opgesplitst in meerdere [External tilesets](https://docs.ogc.org/cs/22-025r4/22-025r4.html#core-external-tilesets).
 
 Onze 3D Tiles worden gemaakt met [Tyler](https://github.com/3DGI/tyler).
 
-Hieronder vind je een voorbeeld script om de 3DBAG 3D-tegels in een Cesium viewer op te nemen.
-Merk op dat je `<YOUR CESIUM ION TOKEN>` moet vervangen met je eigen [Cesium Ion access token](https://ion.cesium.com/signup/).
+Hieronder vind je een voorbeeldscript om de 3DBAG 3D Tiles in een Cesium viewer op te nemen.
+Merk op dat je `<YOUR CESIUM ION TOKEN>` moet vervangen door je eigen [Cesium Ion access token](https://ion.cesium.com/signup/) en `<VERSION>` door de 3DBAG-releaseversie (bijv. `v20250903`).
 
 ```html
 <!DOCTYPE html>
@@ -143,7 +147,7 @@ Merk op dat je `<YOUR CESIUM ION TOKEN>` moet vervangen met je eigen [Cesium Ion
 
     try {
         const tileset = await Cesium.Cesium3DTileset.fromUrl(
-            'https://data.3dbag.nl/v20250903/cesium3dtiles/lod22/tileset.json'
+            'https://data.3dbag.nl/<VERSION>/cesium3dtiles/lod22/tileset.json'
         );
         viewer.scene.primitives.add(tileset)
         viewer.zoomTo(
