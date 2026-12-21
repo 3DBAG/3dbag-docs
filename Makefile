@@ -4,11 +4,13 @@ setup: ## Install the dependencies
 	uv sync
 	npm install
 
+PYTHON ?= uv run
+
 gen: ## Generate the attribute and layer documentation pages
-	uv run scripts/generate_layers_docs.py . "nl"
-	uv run scripts/generate_layers_docs.py . "en"
-	uv run scripts/generate_attribute_doc.py --lang "nl" --root .
-	uv run scripts/generate_attribute_doc.py --lang "en" --root .
+	$(PYTHON) scripts/generate_layers_docs.py . "nl"
+	$(PYTHON) scripts/generate_layers_docs.py . "en"
+	$(PYTHON) scripts/generate_attribute_doc.py --lang "nl" --root .
+	$(PYTHON) scripts/generate_attribute_doc.py --lang "en" --root .
 
 build: gen ## Build the static site into ./dist
 	npm run build

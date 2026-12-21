@@ -123,3 +123,27 @@ h6 {
 	line-height: var(--sl-line-height);
 	color: var(--sl-color-gray-3);
 }
+
+a[rel~='external']::after {
+	content: '';
+	display: inline-block;
+	width: 0.9em;
+	height: 0.9em;
+	margin-inline-start: 0.35em;
+	vertical-align: -0.05em;
+	background-color: currentColor;
+	mask: url('./external-link.svg') center / contain no-repeat;
+}
+
+.cc-license {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25em;
+	white-space: nowrap;
+}
+
+.cc-license img {
+	width: 1.15em;
+	height: 1.15em;
+	margin: 0;
+}

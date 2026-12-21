@@ -106,8 +106,16 @@ export default defineConfig({
 				},
 				{ label: 'Copyright', translations: { nl: 'Gebruiksvoorwaarden' }, slug: 'copyright' },
 				{ label: 'Contact', slug: 'contact' },
-				{ label: 'Viewer', link: 'https://3dbag.nl/viewer', attrs: { target: '_blank', rel: 'noopener' } },
-				{ label: 'Downloads', link: 'https://3dbag.nl/download', attrs: { target: '_blank', rel: 'noopener' } },
+				{
+					label: '3DBAG viewer',
+					link: 'https://3dbag.nl/viewer',
+					attrs: { target: '_blank', rel: 'external noopener' },
+				},
+				{
+					label: '3DBAG downloads',
+					link: 'https://3dbag.nl/download',
+					attrs: { target: '_blank', rel: 'external noopener' },
+				},
 			],
 		}),
 	],

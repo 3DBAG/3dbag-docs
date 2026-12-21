@@ -1,56 +1,58 @@
 ---
-const base = import.meta.env.BASE_URL;
-const { siteTitleHref } = Astro.locals.starlightRoute;
+const { locale, siteTitleHref } = Astro.locals.starlightRoute;
+const label = locale === 'nl' ? 'Documentatie' : 'Documentation';
 ---
 
-<a href={siteTitleHref} class="site-title" translate="no" aria-label="3DBAG">
-	<span class="brand-name">3DBAG</span>
-	<span class="brand-sep">by</span>
-	<img class="brand-logo" src={`${base}assets/images/logo.svg`} alt="" width="28" height="28" />
-	<span class="brand-name">tudelft3d</span>
-	<span class="brand-sep">+</span>
-	<img class="brand-logo" src={`${base}assets/images/logo-3dgi.svg`} alt="" width="28" height="28" />
-	<span class="brand-name">3DGI</span>
+<a href={siteTitleHref} class="site-title">
+	<img src={`${import.meta.env.BASE_URL}assets/images/3dbag-icon.svg`} alt="" width="32" height="38" />
+	<span class="title-text">
+		<span class="brand-name" translate="no">3DBAG</span>
+		<span class="section-name">{label}</span>
+	</span>
 </a>
 
 <style>
-	@layer starlight.core {
-		.site-title {
-			align-items: center;
-			gap: var(--sl-nav-gap);
-			font-size: var(--sl-text-h4);
-			font-weight: 600;
-			color: var(--sl-color-text-accent);
-			text-decoration: none;
-			white-space: nowrap;
-			min-width: 0;
-		}
-		.brand-name {
-			font-family: 'Barlow', sans-serif;
-			font-weight: 700;
-			font-size: 0.9rem;
-			color: var(--sl-color-text);
-		}
-		.brand-sep {
-			font-family: 'Barlow', sans-serif;
-			font-weight: 300;
-			font-size: 0.9rem;
-			color: var(--sl-color-gray-4);
-		}
-		.brand-logo {
-			height: 28px;
-			width: 28px;
-			margin-left: 0.4em;
+	.site-title {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--sl-color-white);
+		text-decoration: none;
+		line-height: 1.2;
+	}
+
+	.title-text {
+		display: flex;
+		align-items: baseline;
+		gap: 0.45rem;
+		font-family: 'Barlow', sans-serif;
+	}
+
+	.brand-name {
+		font-size: 1.375rem;
+		font-weight: 700;
+		letter-spacing: -0.025em;
+	}
+
+	.section-name {
+		color: var(--sl-color-gray-3);
+		font-size: 1.125rem;
+		font-weight: 500;
+		letter-spacing: -0.015em;
+	}
+
+	.site-title:hover .section-name {
+		color: inherit;
+	}
+
+	@media (max-width: 26rem) {
+		.title-text {
+			flex-direction: column;
+			gap: 0;
 		}
 
-		@media only screen and (max-width: 76.1875em) {
-			.brand-name,
-			.brand-sep {
-				display: none;
-			}
-			.brand-logo {
-				margin-left: 1em;
-			}
+		.section-name {
+			font-size: 0.875rem;
 		}
 	}
 </style>
