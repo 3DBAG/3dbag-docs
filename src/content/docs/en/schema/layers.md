@@ -4,20 +4,19 @@ title: Data Layers
 
 ![3dbag_layers](../images/3d_bag_layers_en.png)
 
-The diagram above shows the relation between a building in the real world and how it is modelled in the 3DBAG.
-The BAG models buildings with their largest extent as viewed from above. In practice this means a single 2D polygon per building, as it is displayed by the black polygon in the figure. Therefore, the **BAG polygon** may also include parts of the building that are below terrain level.
+The diagram above shows the relation between a building in the real world and how it is modelled in the 3DBAG. The BAG models buildings with their largest extent as viewed from above, including underground structures, as shown in the diagram. Therefore, the **BAG polygon** may also include parts of the building that are below terrain level.
 
 In order to create an accurate model of the <span style="color:#24a1c8ff">**above terrain**</span> parts of a building, we cut off the <span style="color:#ff0000ff">**below terrain**</span> parts from the BAG polygon. We only consider the parts above the terrain, because we do not have data on the 3D extent of the parts below the terrain.
 
 From the parts above terrain we then generate the 3D models in LoD1.2, 1.3 and 2.2. In addition, the building footprint is provided as a LoD0 layer together with the building attributes.
 
 :::note[b3_kas_warenhuis]
-    In case of greenhouses and large warehouses we do not cut off any parts of the BAG model and take the polygon as is, and only generate an LoD1.1 blockmodel. Thus, such buildings only have an LoD1.1 model and are marked with the attribute value [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
+    In the case of greenhouses and large warehouses we do not cut off any parts of the BAG model; we take the polygon as is and only generate an LoD1.1 blockmodel. Thus, such buildings only have an LoD1.1 model (available in all LoD layers of 3DBAG) and are marked with the attribute value [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
 :::
 
 A BAG object (a *feature*) can have multiple geometry parts depending on the representation.
 
-Some buildings have multiple disjoint parts above the terrain, while they are connected with an underground garage for instance. In such cases, the [`b3_pand_deel_id`](../attributes/#b3_pand_deel_id) can identify these parts within the same feature.
+Some buildings have multiple disjoint parts above the terrain, while they are connected with an underground garage for instance. In such cases, the [`b3_pand_deel_id`](../attributes/#b3_pand_deel_id) attribute can identify these parts within the same feature.
 
 The figure below illustrates the relation between the **feature** and the various geometry parts <span style="color:#24a1c8ff">**above terrain**</span>.
 
