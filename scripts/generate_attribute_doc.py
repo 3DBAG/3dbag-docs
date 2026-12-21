@@ -12,6 +12,26 @@ from bag3d.specs.projections.ogc3dtiles import load_ogc3dtiles_projection
 TABLE_FORMAT = "github"
 DOUBLE_NEWLINE = "\n\n"
 
+# Human-readable labels for the type of location an attribute lives in, per format.
+LOCATION_TYPE_LABELS = {
+    DocumentationLanguage.EN: {
+        "cityobject": "CityObject",
+        "semantic_surface": "Semantic surface",
+        "layer": "Layer",
+        "table": "Table",
+        "property_set": "Property set",
+        "tileset": "Tileset",
+    },
+    DocumentationLanguage.NL: {
+        "cityobject": "CityObject",
+        "semantic_surface": "Semantisch oppervlak",
+        "layer": "Laag",
+        "table": "Tabel",
+        "property_set": "Eigenschappenset",
+        "tileset": "Tileset",
+    },
+}
+
 # Format projections (loaded once; used to build the availability table).
 CITYJSON_PROJECTION = load_cityjson_projection()
 GEOPACKAGE_PROJECTION = load_geopackage_projection()
@@ -83,39 +103,42 @@ def create_values_table(attribute: Attribute, lang: DocumentationLanguage) -> Op
     return tabulate(table_content, headers=table_values_headers, tablefmt=TABLE_FORMAT)
 
 
-def cityjson_entries(name: str) -> list[tuple[str, str]]:
-    """Return (location, type) entries for an attribute in CityJSON."""
+def cityjson_entries(name: str) -> list[tuple[str, str, str]]:
+    """Return (location type, location, type) entries for an attribute in CityJSON."""
     entries = []
     for location, container in CITYJSON_PROJECTION.objects.items():
         if name in container:
-            entries.append((location, container[name].type))
+            entries.append(("cityobject", location, container[name].type))
     for location, container in CITYJSON_PROJECTION.semantic_surfaces.items():
         if name in container:
-            entries.append((location, container[name].type))
+            entries.append(("semantic_surface", location, container[name].type))
     return entries
 
 
-def geopackage_entries(name: str) -> list[tuple[str, str]]:
-    """Return (location, type) entries for an attribute in GeoPackage."""
+def geopackage_entries(name: str) -> list[tuple[str, str, str]]:
+    """Return (location type, location, type) entries for an attribute in GeoPackage."""
     entries = []
     for container in GEOPACKAGE_PROJECTION.containers:
         if name in container.attributes:
             location = container.name or container.kind
-            entries.append((location, container.attributes[name].type))
+            location_type = "layer" if container.kind == "layer" else "table"
+            entries.append((location_type, location, container.attributes[name].type))
     return entries
 
 
-def ifc_entries(name: str) -> list[tuple[str, str]]:
-    """Return (location, type) entries for an attribute in IFC."""
+def ifc_entries(name: str) -> list[tuple[str, str, str]]:
+    """Return (location type, location, type) entries for an attribute in IFC."""
     entries = []
     for pset_name, pset in IFC_PROJECTION.property_sets.items():
         if name in pset.attributes:
-            entries.append((pset_name, pset.attributes[name].value_type))
+            entries.append(
+                ("property_set", pset_name, pset.attributes[name].value_type)
+            )
     return entries
 
 
-def tiles_entries(name: str) -> list[tuple[str, str]]:
-    """Return (location, type) entries for an attribute in 3D Tiles."""
+def tiles_entries(name: str) -> list[tuple[str, str, str]]:
+    """Return (location type, location, type) entries for an attribute in 3D Tiles."""
     lods, component_types = [], []
     for tileset in TILES_PROJECTION.tilesets:
         if name in tileset.properties:
@@ -125,7 +148,7 @@ def tiles_entries(name: str) -> list[tuple[str, str]]:
                 component_types.append(component_type)
     if not lods:
         return []
-    return [(", ".join(lods), ", ".join(component_types))]
+    return [("tileset", ", ".join(lods), ", ".join(component_types))]
 
 
 def create_formats_table(attribute_name: str, lang: DocumentationLanguage) -> Optional[str]:
@@ -137,23 +160,23 @@ def create_formats_table(attribute_name: str, lang: DocumentationLanguage) -> Op
         format_header, property_header, value_header = "Bestandsformaat", "Eigenschap", "Waarde"
         location_label, type_label = "Locaties", "Datatype"
 
+    location_type_labels = LOCATION_TYPE_LABELS[lang]
     table_content = []
 
-    for location, data_type in cityjson_entries(attribute_name):
-        table_content.append(["CityJSON", location_label, location])
-        table_content.append(["CityJSON", type_label, data_type])
+    format_entries = [
+        ("CityJSON", cityjson_entries(attribute_name)),
+        ("GeoPackage", geopackage_entries(attribute_name)),
+        ("IFC", ifc_entries(attribute_name)),
+        ("3D Tiles", tiles_entries(attribute_name)),
+    ]
 
-    for location, data_type in geopackage_entries(attribute_name):
-        table_content.append(["GeoPackage", location_label, location])
-        table_content.append(["GeoPackage", type_label, data_type])
-
-    for location, data_type in ifc_entries(attribute_name):
-        table_content.append(["IFC", location_label, location])
-        table_content.append(["IFC", type_label, data_type])
-
-    for location, data_type in tiles_entries(attribute_name):
-        table_content.append(["3D Tiles", location_label, location])
-        table_content.append(["3D Tiles", type_label, data_type])
+    for format_name, entries in format_entries:
+        for location_type, location, data_type in entries:
+            location_type_label = location_type_labels[location_type]
+            table_content.append(
+                [format_name, location_label, f"{location_type_label}: {location}"]
+            )
+            table_content.append([format_name, type_label, data_type])
 
     if not table_content:
         return None
