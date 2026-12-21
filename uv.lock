@@ -13,7 +13,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bag3d-specs", git = "https://github.com/3DBAG/3dbag-specs.git?rev=59c68e9374222d15ab9d32b0ddd342f0538a3298" },
+    { name = "bag3d-specs", git = "https://github.com/3DBAG/3dbag-specs.git?rev=fb4c66a93b8b4f210efdd6a3946d1cf94b26c51e" },
     { name = "tabulate", specifier = ">=0.9.0" },
 ]
 
@@ -29,7 +29,7 @@ wheels = [
 [[package]]
 name = "bag3d-specs"
 version = "2026.12.9"
-source = { git = "https://github.com/3DBAG/3dbag-specs.git?rev=59c68e9374222d15ab9d32b0ddd342f0538a3298#59c68e9374222d15ab9d32b0ddd342f0538a3298" }
+source = { git = "https://github.com/3DBAG/3dbag-specs.git?rev=fb4c66a93b8b4f210efdd6a3946d1cf94b26c51e#fb4c66a93b8b4f210efdd6a3946d1cf94b26c51e" }
 dependencies = [
     { name = "jsonschema" },
 ]

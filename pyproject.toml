@@ -17,4 +17,4 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-bag3d-specs = { git = "https://github.com/3DBAG/3dbag-specs.git", rev = "59c68e9374222d15ab9d32b0ddd342f0538a3298" }
+bag3d-specs = { git = "https://github.com/3DBAG/3dbag-specs.git", rev = "fb4c66a93b8b4f210efdd6a3946d1cf94b26c51e" }
