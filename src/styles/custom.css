@@ -9,6 +9,9 @@
 	--sl-font: 'Inter', system-ui, sans-serif;
 	/* Monospaced text (IDs, hashes) */
 	--sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	/* Let the main content column scale with the viewport instead of staying
+	   at Starlight's fixed 45rem width on large screens. */
+	--sl-content-width: clamp(45rem, 65vw, 67.5rem);
 }
 
 /* Display headings */
