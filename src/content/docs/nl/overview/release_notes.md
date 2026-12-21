@@ -12,7 +12,7 @@ Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dank
 
 Van overbouw is sprake wanneer een deel van een gebouw boven de open ruimte op maaiveldniveau uitsteekt, bijvoorbeeld bij een onderdoorgang. We gebruiken de 2D BAG als bron data en daarmee ook hoe de BAG deze overbouw-situaties definieert: Dakoverstekken worden alleen meegenomen wanneer zij onderdeel zijn van het gebouw en daadwerkelijk een omsloten en bruikbare binnenruimte creëren. Dit betekent dat elementen zoals dakoverstekken, dakgoten, uitstekende dakranden, luifels boven entrees en vergelijkbare overkappingen niet worden opgenomen in de BAG-geometrie. Deze vallen daarmee buiten de scope van de 3DBAG-overbouw.
 
-De 2D-geometrie van overbouw bepalen we aan de hand van het verschil tussen de dakomtrek uit de BAG en de voetafdruk op maaiveldniveau uit de BGT. Voor het bepalen van de overbouwhoogte in de gemeente Amsterdam gebruiken we straatlidardata (mobile mapping vanuit een auto). Deze gegevens zijn beschikbaar gesteld door de gemeente Amsterdam, een van de partners van het 3DBAG-innovatieplatform. Voor de rest van Nederland hanteren we een conservatieve schatting van 2,4 meter op basis van een analyse op overbouw-situaties in Amsterdam, waarbij we aannemen dat de overbouw ten minste deze hoogte heeft. De bron van de overbouwhoogte (straatlidar of aanname) is als attribuut beschikbaar.
+De 2D-geometrie van overbouw bepalen we aan de hand van het verschil tussen de dakomtrek uit de BAG en de voetafdruk op maaiveldniveau uit de BGT. Alleen in LoD 2.2 modelleren we overbouw. Voor het bepalen van de overbouwhoogte in de gemeente Amsterdam gebruiken we straatlidardata (mobile mapping vanuit een auto). Deze gegevens zijn beschikbaar gesteld door de gemeente Amsterdam, een van de partners van het 3DBAG-innovatieplatform. Voor de rest van Nederland hanteren we een conservatieve schatting van 2,4 meter op basis van een analyse op overbouw-situaties in Amsterdam, waarbij we aannemen dat de overbouw ten minste deze hoogte heeft. De bron van de overbouwhoogte (straatlidar of aanname) is als attribuut beschikbaar.
 
 We nodigen bronhouders van straatlidardata uit om hun gegevens beschikbaar te stellen voor toekomstige versies van de 3DBAG. Zo kunnen we ook in andere delen van Nederland de overbouwhoogtes realistischer modelleren. Ben je bronhouder en heb je hier interesse in? Laat het ons weten via info@3dbag.nl.
 
@@ -41,6 +41,7 @@ We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor
 + `b3_h_*` heet nu `b3_z_*` om duidelijk te maken dat het om hoogteliggingen gaat en niet om de hoogte van het gebouw zelf.
 + `on_footprint_edge` heet nu `b3_op_bag_lijnstuk` en is in de documentatie opgenomen.
 + De waarde `_LATEST_BUT_OUTDATED` van `b3_pw_selectie_reden` heet nu `_LATEST`.
++ De attributen `b3_dd_id`, `b3_pand_deel_id` en `labels`, die alleen in de GeoPackage-bestanden voorkwamen, zijn verwijderd.
 
 #### Toegevoegd
 + De gebouwmodellen zijn actueler dankzij het gebruik van AHN6 waar dat beschikbaar is (grofweg ten noorden van de Waal en Nijmegen).
@@ -50,7 +51,7 @@ We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor
 + We filteren ondergrondse BAG-objecten uit de gegevens als er geen noemenswaardige overlap is met de bijbehorende BGT-geometrie.
 + Objecten waarvoor de puntenwolk onvoldoende gegevens bevat voor een 3D-reconstructie, zijn nu ook opgenomen. Ze bevatten alleen de LoD 0-grondvlakgeometrie.
 + Verbeteringen aan de viewer
-    + De vernieuwde, eenvoudigere gebruikersinterface laat meer schermruimte over voor de 3D-viewer.
+    + De modernere, eenvoudigere gebruikersinterface laat meer schermruimte over voor de 3D-viewer.
     + Je kunt nu rechtstreeks in de 3D-viewer tegels selecteren om te downloaden.
     + Nieuwe adreszoekfunctie (geocoder)
         + De zoekfunctie gebruikt de PDOK Locatieserver.
@@ -69,7 +70,7 @@ We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor
 #### Bekende problemen
 + De OBJ-bestanden bevatten geen materiaalkleuren.
 + `b3_aantal_vbo` telt alleen verblijfsobjecten met een woonfunctie.
-+ `b3_overbouw_is_doorgang` geeft niet altijd de juiste waarde.
++ `b3_overbouw_is_doorgang` is nog experimenteel en geeft niet altijd de juiste waarde.
 
 ## 2025.09.03
 
