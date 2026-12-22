@@ -21,7 +21,7 @@ De [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is een standaa
 
 De 3DBAG WFS implementeert **WFS 2.0.0**. Features worden teruggeleverd in **EPSG:28992 (RD New / Amersfoort)**, standaard als GML 3.2, of als **GeoJSON** op verzoek (`outputFormat=application/json`). De service ondersteunt ruimtelijk filteren (`bbox`) en het beperken of pagineren van resultaten (`count`).
 
-Het endpoint vind je op onze [Downloads-pagina](https://3dbag.nl/nl/download).
+Het endpoint vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
 
 Beschikbare lagen (met hun technische typenamen):
 
@@ -42,7 +42,7 @@ De [Web Map Service](https://www.ogc.org/standards/wms) (WMS) is een standaard v
 
 De 3DBAG WMS implementeert **WMS 1.3.0** en biedt dezelfde lagen als de WFS (`BAG3D:lod12`, `BAG3D:lod13`, `BAG3D:lod22`, `BAG3D:multisurface`, `BAG3D:tiles`), weergegeven als afbeeldingen in EPSG:28992.
 
-Het endpoint vind je op onze [Downloads-pagina](https://3dbag.nl/nl/download).
+Het endpoint vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
 
 ### 2D webservices in QGIS
 
@@ -86,7 +86,7 @@ Let op: voor verzoeken die meer dan 10 gebouwen retourneren, pagineert de 3DBAG 
 
 De 3DBAG API is momenteel niet OGC-compliant, maar het is ons doel om in een latere release volledig compliant te zijn met de [OGC API Features-specificatie](https://ogcapi.ogc.org/features/). Op dit moment is het enige ondersteunde CRS Amersfoort / RD New + NAP-hoogte (EPSG:7415).
 
-Het endpoint van de 3DBAG API vind je op onze [Downloads-pagina](https://3dbag.nl/nl/download). Meer informatie over de beschikbare API-endpoints staat op de [ingebedde documentatiepagina](https://api.3dbag.nl/api.html).
+Het endpoint van de 3DBAG API vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Meer informatie over de beschikbare API-endpoints staat op de [ingebedde documentatiepagina](https://api.3dbag.nl/api.html).
 
 ### 3D Tiles
 
@@ -94,7 +94,7 @@ Het endpoint van de 3DBAG API vind je op onze [Downloads-pagina](https://3dbag.n
 We gebruiken 3D Tiles om de gebouwmodellen naar onze 3D Viewer te streamen en stellen dezelfde set 3D Tiles ook beschikbaar voor extern gebruik.
 
 De drie LoDs (LoD1.2, LoD1.3, LoD2.2) worden als aparte tegelsets aangeboden.
-De tegelsets zijn beschikbaar op `https://data.3dbag.nl/<version>/cesium3dtiles/<lod>/tileset.json`, waarbij `<version>` de releaseversie is die in de download-URL's gebruikt wordt (bijv. `v20250903`) en `<lod>` `lod12`, `lod13` of `lod22` is. De link naar de tegelsets vind je ook op onze [Downloads-pagina](https://3dbag.nl/nl/download).
+De tegelsets zijn beschikbaar op `https://data.3dbag.nl/<version>/cesium3dtiles/<lod>/tileset.json`, waarbij `<version>` de releaseversie is die in de download-URL's gebruikt wordt (bijv. `v20250903`) en `<lod>` `lod12`, `lod13` of `lod22` is. De link naar de tegelsets vind je ook op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
 
 Het gebruik is momenteel niet beperkt, maar dit kan in de toekomst veranderen.
 De [Copyright notice](../../copyright/) is verplicht.

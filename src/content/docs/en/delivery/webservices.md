@@ -2,7 +2,7 @@
 title: Webservices
 ---
 
-Webservices make it possible to specify via a URL exactly which models to download from the 3DBAG. We offer traditional 2D webservices (WFS and WMS) and two 3D web-service; the 3DBAG API and 3D Tiles.
+Webservices make it possible to specify via a URL exactly which models to download from the 3DBAG. We offer traditional 2D webservices (WFS and WMS) and two 3D web-services; the 3DBAG API and 3D Tiles.
 
 The 2D webservices are supported by all major GIS software packages. They directly serve the [2D layers](../../schema/layers/) of the 3DBAG - the 2D projections of the roof surfaces with their height attributes - and a tile index that corresponds to the 3DBAG tiles that are available for download in various formats. The 2D layers are only available through these webservices.
 
@@ -21,7 +21,7 @@ The [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is an Open Ge
 
 The 3DBAG WFS implements **WFS 2.0.0**. Features are returned in **EPSG:28992 (RD New / Amersfoort)**, as GML 3.2 by default, or as **GeoJSON** on request (`outputFormat=application/json`). The service supports spatial filtering (`bbox`) and limiting/paging results (`count`).
 
-The endpoint can be found on our [Downloads page](https://3dbag.nl/en/download).
+The endpoint can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 Available layers (with their technical type names):
 
@@ -42,7 +42,7 @@ The [Web Map Service](https://www.ogc.org/standards/wms) (WMS) is an Open Geospa
 
 The 3DBAG WMS implements **WMS 1.3.0** and offers the same layers as the WFS (`BAG3D:lod12`, `BAG3D:lod13`, `BAG3D:lod22`, `BAG3D:multisurface`, `BAG3D:tiles`), rendered as images in EPSG:28992.
 
-The endpoint can be found on our [Downloads page](https://3dbag.nl/en/download).
+The endpoint can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 ### 2D webservices in QGIS
 
@@ -86,7 +86,7 @@ Note: For requests that return more than 10 buildings, the 3DBAG API paginates t
 
 The 3DBAG API is currently not OGC-compliant, but we aim for full compliance with the [OGC API Features specification](https://ogcapi.ogc.org/features/) in a later release. At the moment the only supported CRS is Amersfoort / RD New + NAP height (EPSG:7415). 
 
-The end point for the 3DBAG API can be found on our [Downloads page](https://3dbag.nl/en/download). More information about the available api endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/api.html). 
+The endpoint for the 3DBAG API can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices). More information about the available API endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/api.html). 
 
 ### 3D Tiles
 
@@ -94,7 +94,7 @@ The end point for the 3DBAG API can be found on our [Downloads page](https://3db
 We use 3D Tiles for streaming the building models into our 3D Viewer and we make the same set of 3D Tiles available for external use too.
 
 The three LoDs (LoD1.2, LoD1.3, LoD2.2) are served as separate tilesets.
-The link to the tilesets can be found on our [Downloads page](https://3dbag.nl/en/download).
+The link to the tilesets can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 The volume of usage is not limited, but this may change in the future.
 The [Copyright notice](../../copyright/) is required.
