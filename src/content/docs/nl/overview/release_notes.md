@@ -2,9 +2,9 @@
 title: Release-opmerkingen
 ---
 
-## 2026.12.xx
+## 2026.12.22
 
-*Publicatiedatum: xx december 2026*
+*Publicatiedatum: 22 december 2026*
 
 Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dankzij het gebruik van de nieuwe AHN6-puntenwolk zijn de gebouwmodellen actueler. Daarnaast wordt overbouw nu gemodelleerd in de LoD2.2-geometrieën en is de website 3dbag.nl volledig vernieuwd. Ook is de geometrische validiteit sterk verbeterd en is het detailniveau verhoogd, waardoor onder andere dakkapellen beter worden weergegeven. Verder zijn er nieuwe attributen toegevoegd, zoals `b3_gebouwpositie`, waarmee onder meer onderscheid kan worden gemaakt tussen hoek- en tussenwoningen, en `b3_h_gebouw`, de hoogte van het gebouw, berekend door de maaiveldhoogte af te trekken van de maximale dakhoogte.
 

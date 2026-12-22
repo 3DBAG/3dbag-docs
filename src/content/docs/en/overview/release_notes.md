@@ -2,9 +2,9 @@
 title: Release Notes
 ---
 
-## 2026.12.xx
+## 2026.12.22
 
-*Release date: xx December 2026*
+*Release date: 22 December 2026*
 
 This release brings several major improvements to 3DBAG. The new AHN6 point cloud gives us more up-to-date building models. We now model building overhangs in LoD2.2, and we’ve completely redesigned the 3dbag.nl website. We’ve also substantially improved the geometric validity of the models and increased the level of detail, so features such as dormers are more clearly defined. New attributes include `b3_gebouwpositie`, which lets you distinguish, for example, between end-of-terrace and mid-terrace houses, and `b3_h_gebouw`, which is the height of the building calculated by subtracting the ground elevation from the maximum roof elevation.
 
