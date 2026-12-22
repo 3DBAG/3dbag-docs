@@ -19,7 +19,7 @@ Buildings for which no 3D model could be generated (`b3_extrusie` = `skip`) are 
 
 A BAG object (a *feature*) can have multiple geometry parts depending on the representation. 
 
-Some buildings have multiple disjoint parts above the terrain, while they are connected with an underground garage for instance. In 3DBAG each part is modelled as a separate `BuildingPart` with its own `cityobject_id`, linked to the `Building` that it belongs to. The `cityobject_id` is based on the pand id from BAG with the suffix `-<int>` giving the number of the `BuildingPart`. The each geometry that belong to the `BuildingPart` has its own `geometry_id`.
+Some buildings have multiple disjoint parts above the terrain, while they are connected with an underground garage for instance. In 3DBAG each part is modelled as a separate `BuildingPart` with its own `cityobject_id`, linked to the `Building` that it belongs to. The `cityobject_id` is based on the pand id from BAG with the suffix `-<int>` giving the number of the `BuildingPart`. Each geometry that belong to the `BuildingPart` has its own `geometry_id`.
 
 The figure below illustrates the relation between the **feature** and the various geometry parts <span style="color:#24a1c8ff">**above terrain**</span>.
 
