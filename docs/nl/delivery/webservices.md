@@ -6,6 +6,18 @@ Daarnaast is er ook een 3DBAG 3D API beschikbaar. Hiermee kunnen alle 3DBAG gebo
 
 De links naar de webservices staan op de 3DBAG [Downloads](https://3dbag.nl/nl/download) pagina.
 
+## Nieuwe URL’s voor de webservices
+
+| Webservice | Huidige versie |
+| --- | --- |
+| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+Gebruik deze URL’s in QGIS of in je toepassing om steeds de nieuwste versie te gebruiken. Geef de volledige laagnaam op, bijvoorbeeld `typeNames=BAG3D:lod12` of `layers=BAG3D:lod12`. In het antwoord op GetCapabilities staat de huidige versie. Je kunt `latest` vervangen door het versienummer, bijvoorbeeld `v20261215`. Alleen de huidige versie is via deze webservices beschikbaar.
+
+**Overgangsperiode.** De oude WFS- en WMS-adressen op `data.3dbag.nl/api/` verwijzen tijdelijk door naar de huidige versie. Vervang `/ows` door de juiste URL uit de tabel. Pas de URL voor POST-verzoeken direct aan omdat sommige programma’s een HTTP 307-doorverwijzing niet volgen. Verzoeken aan de Features API zonder versienummer op `api.3dbag.nl` verwijzen tijdelijk door naar de gearchiveerde versie **v20250903**. Gebruik `/latest/features` voor actuele gegevens. Na de overgangsperiode geven de oude adressen HTTP 410 terug.
+
 ## 2D webservices
 
 ### WFS (2D)
@@ -14,10 +26,10 @@ De links naar de webservices staan op de 3DBAG [Downloads](https://3dbag.nl/nl/d
 
 Beschikbare lagen:
 
-- lod12
-- lod13
-- lod22
-- tiles
+- `BAG3D:lod12`
+- `BAG3D:lod13`
+- `BAG3D:lod22`
+- `BAG3D:tiles`
 
 <figure>
   <a href="../../../images_common/wfs.png">
@@ -49,7 +61,7 @@ In die video wordt eveneens de [PDOK services plugin](https://plugins.qgis.org/p
 ## 3D webservices 
 ### 3DBAG API
 
-De 3DBAG API is beschikbaar via [api.3dbag.nl](https://api.3dbag.nl). Gedetailleerde informatie over de werking kan gevonden worden op de [ingebedde documentatie pagina](https://api.3dbag.nl/api.html). In tegenstelling tot de 2D webservices hierboven, wordt er 3D geometrie geleverd. De 3DBAG API kan gebruikt worden om een enkel gebouw binnen te halen (op basis van de BAG `identificatie` code) of om alle gebouwen binnen een bounding box binnen te halen. De 3DBAG objecten worden teruggegeven in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
+De 3DBAG API is beschikbaar via [api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features). Gedetailleerde informatie over de werking kan gevonden worden op de [ingebedde documentatie pagina](https://api.3dbag.nl/latest/features/api.html). In tegenstelling tot de 2D webservices hierboven, wordt er 3D geometrie geleverd. De 3DBAG API kan gebruikt worden om een enkel gebouw binnen te halen (op basis van de BAG `identificatie` code) of om alle gebouwen binnen een bounding box binnen te halen. De 3DBAG objecten worden teruggegeven in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
 
 Hieronder staat een korte python code die laat zijn hoe je een [`.city.jsonl` bestand](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) kan maken van een  verzoek aan de 3DBAG API:
 
@@ -57,7 +69,7 @@ Hieronder staat een korte python code die laat zijn hoe je een [`.city.jsonl` be
 import urllib.request
 import json
 
-myurl = "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568"
+myurl = "https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568"
 with urllib.request.urlopen(myurl) as response:
 
     j = json.loads(response.read().decode('utf-8'))

@@ -7,6 +7,18 @@ Additionally, the 3D API can be used to retrieve 3DBAG buildings with their 3D g
 You can find the webservice links on the 3DBAG [Downloads](https://3dbag.nl/en/download) page.
 
 
+## New service URLs
+
+| Service | Current edition |
+| --- | --- |
+| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+Use these URLs in QGIS or your application to follow new releases. Use qualified names such as `typeNames=BAG3D:lod12` and `layers=BAG3D:lod12`. The capabilities document lists the active edition. To select it explicitly, replace `latest` with its identifier, for example `v20261215`. Only the active edition is available through these live services.
+
+**Migration period.** Old WFS and WMS addresses on `data.3dbag.nl/api/` temporarily redirect to the current edition. Replace `/ows` with the appropriate service URL above. Update POST clients directly because some do not follow HTTP 307 redirects. Unversioned Features requests on `api.3dbag.nl` temporarily redirect to the archived **v20250903** API. Switch to `/latest/features` for current data. After the grace period the old addresses will return HTTP 410.
+
 ## 2D webservices
 
 ### WFS (2D)
@@ -15,10 +27,10 @@ The [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is an Open Ge
 
 Available layers:
 
-- lod12
-- lod13
-- lod22
-- tiles
+- `BAG3D:lod12`
+- `BAG3D:lod13`
+- `BAG3D:lod22`
+- `BAG3D:tiles`
 
 <figure>
   <a href="../../../images_common/wfs.png">
@@ -50,7 +62,7 @@ The video also refers to the [PDOK services plugin](https://plugins.qgis.org/plu
 ## 3D services
 ### 3DBAG API 
 
-The base URL of the 3DBAG API is [api.3dbag.nl](https://api.3dbag.nl) and more information about the available endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/api.html). As opposed to the 2D webservices described above, the 3DBAG API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nl//collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
+The base URL of the 3DBAG API is [api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) and more information about the available endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/latest/features/api.html). As opposed to the 2D webservices described above, the 3DBAG API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nl/latest/features/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
 
  The 3D API returns a sequence of CityJSONFeature objects which can be saved in a [CityJSONSeq](https://www.cityjson.org/cityjsonseq/) file with the `city.jsonl` extension, using the Python snippet below:
 
@@ -58,7 +70,7 @@ The base URL of the 3DBAG API is [api.3dbag.nl](https://api.3dbag.nl) and more i
 import urllib.request
 import json
 
-myurl = "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568"
+myurl = "https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568"
 with urllib.request.urlopen(myurl) as response:
 
     j = json.loads(response.read().decode('utf-8'))
