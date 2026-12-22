@@ -37,7 +37,7 @@ In 3D GIS, the geometric primitives and their rules need to be extended to the t
 For the 3DBAG the most relevant primitive is the [Solid](https://val3dity.readthedocs.io/2.6.0/definitions/#solid), as we treat the building models as Solids in our process. This distinction is important, because of the (stricter) rules that apply to Solids, compared to other 3D primitives.
 
 :::note[3D primitives and data formats]
-    Not every data format supports the 3D primitives mentioned above. In fact, this applies to all our export formats except CityJSON. Therefore, in such formats we use the geometry types that are the closest equivalent to Solids. In the GeoPackage, for example, the LoD0 footprints are stored as 3D MultiPolygons (MultiPolygonZ), and the surfaces of the 3D models as 3D Polygons (PolygonZ) in the `semantics` layer.
+Not every data format supports the 3D primitives mentioned above. In fact, this applies to all our export formats except CityJSON. Therefore, in such formats we use the geometry types that are the closest equivalent to Solids. In the GeoPackage, for example, the LoD0 footprints are stored as 3D MultiPolygons (MultiPolygonZ), and the surfaces of the 3D models as 3D Polygons (PolygonZ) in the `semantics` layer.
 :::
 
 ## Valid 3D geometries
@@ -47,7 +47,7 @@ Having valid geometries is important for using the data in various applications.
 We integrated val3dity into our process, and so we validate each reconstructed 3D model. However, the building models are validated independently during the reconstruction process. Therefore, we cannot detect errors in the interaction of multiple models (error codes above 500).
 
 :::note[b3_val3dity_lod12, b3_val3dity_lod13, b3_val3dity_lod22]
-    The attributes starting with [`b3_val3dity_`](../attributes/#b3_val3dity_lod12) store the error codes from val3dity (if any) for a model.
+The attributes starting with [`b3_val3dity_`](../attributes/#b3_val3dity_lod12) store the error codes from val3dity (if any) for a model.
 :::
 
 <figure>

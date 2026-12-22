@@ -11,7 +11,7 @@ Om een nauwkeurig model te maken van de <span style="color:#24a1c8ff">**bovengro
 Van de bovengrondse delen genereren we vervolgens de 3D-modellen in LoD1.2, 1.3 en 2.2. De gebouwvoetafdrukken worden in de meeste formaten als een LoD0-laag aangeboden, of in de `building_multisurface_lod0`-laag in het GeoPackage. Door dit afsnijden van ondergrondse delen zijn de 3DBAG-voetafdrukken niet identiek aan de BAG-polygonen.
 
 :::note[b3_kas_warenhuis]
-    In het geval van kassen en grote magazijnen snijden we geen delen van het BAG-model af en nemen we de polygoon zoals die is, en genereren we alleen een LoD1.1-blokmodel (`b3_extrusie` = `lod11_fallback`). Zulke gebouwen hebben dus alleen een LoD1.1-model. Dit model is beschikbaar in alle LoD-lagen van 3DBAG en het gebouw is gemarkeerd met de attribuutwaarde [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
+In het geval van kassen en grote magazijnen snijden we geen delen van het BAG-model af en nemen we de polygoon zoals die is, en genereren we alleen een LoD1.1-blokmodel (`b3_extrusie` = `lod11_fallback`). Zulke gebouwen hebben dus alleen een LoD1.1-model. Dit model is beschikbaar in alle LoD-lagen van 3DBAG en het gebouw is gemarkeerd met de attribuutwaarde [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
 :::
 
 Gebouwen waarvoor geen 3D-model kon worden gegenereerd (`b3_extrusie` = `skip`) zijn toch opgenomen in de LoD0-laag, met alleen hun voetafdruk en attributen. Het attribuut [`b3_extrusie`](../attributes/#b3_extrusie) legt vast welke methode voor elk gebouw is gebruikt.
@@ -47,5 +47,5 @@ De maaiveldhoogte wordt bepaald als het 5e hoogtepercentiel van alle AHN-maaivel
 De dakhoogtes ([`b3_z_dak_*`](../attributes/#b3_z_dak_50p)) van een gebouw zijn gebaseerd op het meest gedetailleerde gereconstrueerde 3D-model (LoD2.2). Per dakvlak berekenen we altijd het 0e (minimum), 50e (mediaan), 70e en 100e (maximum) percentiel. [`b3_z_dak_50p`](../attributes/#b3_z_dak_50p) betekent bijvoorbeeld de mediaanhoogte van het dakvlak.
 
 :::note[Hoogte aflezen in de 3D webviewer]
-    Als je op een gebouw in onze 3D webviewer klikt, zie je linksonder in het scherm een hoogtewaarde. Dit is de hoogte van het gebouw op de geklikte locatie, gemeten vanaf de basis van het gebouw, dus `b3_z_maaiveld` is hier al van afgetrokken.
+Als je op een gebouw in onze 3D webviewer klikt, zie je linksonder in het scherm een hoogtewaarde. Dit is de hoogte van het gebouw op de geklikte locatie, gemeten vanaf de basis van het gebouw, dus `b3_z_maaiveld` is hier al van afgetrokken.
 :::

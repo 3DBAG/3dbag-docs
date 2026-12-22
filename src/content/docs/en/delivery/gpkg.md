@@ -38,6 +38,7 @@ In the 3D models, every surface carries a semantic label such as `RoofSurface`, 
 
 | Column | Meaning |
 | --- | --- |
+| `id` | The GeoPackage row ID (primary key). |
 | `cityobject_id` | The ID of the building part that the surface belongs to. |
 | `geometry_id` | Links the surface to its building part row in the `buildingpart_solid_*` layers. |
 | `semantic_id` | The ID of the semantic surface. Rows that share it belong to the same semantic surface and share its attributes; `semantic_hierarchy` references these IDs. |

@@ -39,7 +39,7 @@ Voor 3D GIS moeten deze geometrische primitieven en de bijbehorende regels uitge
 Voor de 3DBAG is de meest relevante primitief de [Solid](https://val3dity.readthedocs.io/2.6.0/definitions/#solid), aangezien we gebouwmodellen als zodanig beschouwen. Dit onderscheid is belangrijk omdat er andere (striktere) regels voor Solids gelden, ten opzichte van andere 3D primitieven.
 
 :::note[3D primitieven en dataformaten]
-    Niet ieder dataformaat ondersteunt de bovengenoemde 3D primitieven. Dat geldt eigenlijk voor al onze exportformaten, behalve CityJSON. Daarom gebruiken we in deze andere formaten de geometrietypes die het meest gelijkwaardig zijn aan Solids. Het GeoPackage heeft bijvoorbeeld geen Solid-type: de LoD0-voetafdrukken worden opgeslagen als 3D MultiPolygons in `building_multisurface_lod0`, terwijl de 3D-modellen worden opgedeeld in hun oppervlakken - elk dak-, muur-, grond- of buitenplafondoppervlak is een 3D Polygon-rij in de `semantics`-laag, met het type in `semantic_type` en de oppervlakattributen. Daar koppelt `geometry_id` een oppervlak aan zijn gebouwdeel en bepalen `primitive_ix`, `shell_ix` en `surface_ix` de positie binnen het solid, zodat het Solid uit zijn oppervlakken kan worden samengesteld. Alle geometrieën zijn in EPSG:7415, met de Z-waarden als NAP-hoogtes.
+Niet ieder dataformaat ondersteunt de bovengenoemde 3D primitieven. Dat geldt eigenlijk voor al onze exportformaten, behalve CityJSON. Daarom gebruiken we in deze andere formaten de geometrietypes die het meest gelijkwaardig zijn aan Solids. Het GeoPackage heeft bijvoorbeeld geen Solid-type: de LoD0-voetafdrukken worden opgeslagen als 3D MultiPolygons in `building_multisurface_lod0`, terwijl de 3D-modellen worden opgedeeld in hun oppervlakken - elk dak-, muur-, grond- of buitenplafondoppervlak is een 3D Polygon-rij in de `semantics`-laag, met het type in `semantic_type` en de oppervlakattributen. Daar koppelt `geometry_id` een oppervlak aan zijn gebouwdeel en bepalen `primitive_ix`, `shell_ix` en `surface_ix` de positie binnen het solid, zodat het Solid uit zijn oppervlakken kan worden samengesteld. Alle geometrieën zijn in EPSG:7415, met de Z-waarden als NAP-hoogtes.
 :::
 
 ## Valide 3D geometrieën
@@ -49,7 +49,7 @@ De validiteit van geometrieën is belangrijk voor het gebruik van de data in toe
 We hebben val3dity in ons proces geïntegreerd, zodat we elk gereconstrueerd 3D-model valideren. De gebouwmodellen worden echter onafhankelijk van elkaar gevalideerd tijdens het reconstructieproces. Daardoor kunnen we geen fouten detecteren in de interactie tussen meerdere modellen (foutcodes boven de 500).
 
 :::note[b3_val3dity_lod12, b3_val3dity_lod13, b3_val3dity_lod22]
-    De attributen die beginnen met [`b3_val3dity_`](../attributes/#b3_val3dity_lod12) geven de val3dity foutcodes van een model aan als die er zijn.
+De attributen die beginnen met [`b3_val3dity_`](../attributes/#b3_val3dity_lod12) geven de val3dity foutcodes van een model aan als die er zijn.
 :::
 
 <figure>
