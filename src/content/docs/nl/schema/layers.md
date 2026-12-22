@@ -11,14 +11,14 @@ Om een nauwkeurig model te maken van de <span style="color:#24a1c8ff">**bovengro
 Van de bovengrondse delen genereren we vervolgens de 3D-modellen in LoD1.2, 1.3 en 2.2. De gebouwvoetafdrukken worden in de meeste formaten als een LoD0-laag aangeboden, of in de `building_multisurface_lod0`-laag in het GeoPackage. Door dit afsnijden van ondergrondse delen zijn de 3DBAG-voetafdrukken niet identiek aan de BAG-polygonen.
 
 :::note[b3_kas_warenhuis]
-In het geval van kassen en grote magazijnen snijden we geen delen van het BAG-model af en nemen we de polygoon zoals die is, en genereren we alleen een LoD1.1-blokmodel (`b3_extrusie` = `lod11_fallback`). Zulke gebouwen hebben dus alleen een LoD1.1-model. Dit model is beschikbaar in alle LoD-lagen van 3DBAG en het gebouw is gemarkeerd met de attribuutwaarde [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
+In het geval van kassen en grote magazijnen snijden we geen delen van het BAG-model af en nemen we de polygoon zoals die is, en genereren we alleen een LoD1.1-blokmodel. Zulke gebouwen hebben dus alleen een LoD1.1-model. Dit model is beschikbaar in alle LoD-lagen van 3DBAG en het gebouw is gemarkeerd met de attribuutwaarde [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
 :::
 
 Gebouwen waarvoor geen 3D-model kon worden gegenereerd (`b3_extrusie` = `skip`) zijn toch opgenomen in de LoD0-laag, met alleen hun voetafdruk en attributen. Het attribuut [`b3_extrusie`](../attributes/#b3_extrusie) legt vast welke methode voor elk gebouw is gebruikt.
 
 Een BAG-object (een *feature*) kan afhankelijk van de representatie meerdere geometrie-delen hebben.
 
-Sommige gebouwen hebben meerdere niet-verbonden bovengrondse delen, terwijl ze bijvoorbeeld via een ondergrondse garage aan elkaar verbonden zijn. Elk deel wordt gemodelleerd als een apart `BuildingPart` met een eigen `cityobject_id`, gekoppeld aan het `Building` waar het bij hoort.
+Sommige gebouwen hebben meerdere niet-verbonden bovengrondse delen, terwijl ze bijvoorbeeld via een ondergrondse garage aan elkaar verbonden zijn. In 3DBAG wordt elk deel gemodelleerd als een apart `BuildingPart` met een eigen `cityobject_id`, gekoppeld aan het `Building` waar het bij hoort. Het `cityobject_id` is gebaseerd op de pand-id uit de BAG, met het suffix `-<int>` dat het nummer van het `BuildingPart` aangeeft. Elke geometrie die bij het `BuildingPart` hoort, heeft een eigen `geometry_id`.
 
 De onderstaande figuur illustreert de relatie tussen de **feature** en de verschillende bovengrondse geometrie-delen.
 
