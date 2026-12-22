@@ -5,7 +5,7 @@
    viewBox="0 0 145.3539 105.54348"
    version="1.1"
    id="svg8"
-   inkscape:version="1.2.2 (1:1.2.2+202305151915+b0a8486541)"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25)"
    sodipodi:docname="3d_bag_layers_reference.svg"
    inkscape:export-filename="3d_bag_layers_reference.png"
    inkscape:export-xdpi="300"
@@ -163,17 +163,17 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.8031272"
-     inkscape:cx="221.28222"
-     inkscape:cy="133.37938"
+     inkscape:zoom="1.3041189"
+     inkscape:cx="291.00108"
+     inkscape:cy="212.40395"
      inkscape:document-units="mm"
      inkscape:current-layer="layer5"
      inkscape:document-rotation="0"
      showgrid="false"
-     inkscape:window-width="2488"
-     inkscape:window-height="1376"
-     inkscape:window-x="72"
-     inkscape:window-y="27"
+     inkscape:window-width="1512"
+     inkscape:window-height="865"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
      inkscape:window-maximized="1"
      showguides="false"
      inkscape:guide-bbox="true"
@@ -188,7 +188,12 @@
        type="axonomgrid"
        id="grid1028"
        originx="-13.115058"
-       originy="-8.4566967" />
+       originy="-8.4566967"
+       spacingy="1"
+       gridanglex="30"
+       gridanglez="30"
+       units="mm"
+       visible="false" />
     <sodipodi:guide
        position="162.0638,128.21957"
        orientation="1,0"
@@ -416,7 +421,7 @@
          style="stroke-width:0.264583">2D</tspan></text>
     <path
        style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-       d="m 34.641016,35.999999 v 10"
+       d="M 34.641016,31.536577 V 45.999999"
        id="path3804"
        sodipodi:nodetypes="cc" />
     <g
@@ -466,50 +471,6 @@
          d="m 110.85125,73.999999 -8.66025,-5"
          id="path1720-5" />
     </g>
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:end;text-anchor:end;stroke-width:0.264583"
-       x="63.540787"
-       y="81.250908"
-       id="text3770-3"><tspan
-         sodipodi:role="line"
-         id="tspan957"
-         x="63.540787"
-         y="81.250908" /><tspan
-         sodipodi:role="line"
-         id="tspan959"
-         x="63.540787"
-         y="85.660622">fid = 3000</tspan><tspan
-         sodipodi:role="line"
-         id="tspan961"
-         x="63.540787"
-         y="90.070335">pand_deel_id = 0</tspan><tspan
-         sodipodi:role="line"
-         id="tspan963"
-         x="63.540787"
-         y="94.480049">dd_id = 1</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:end;text-anchor:end;stroke-width:0.264583"
-       x="77.209229"
-       y="100.38798"
-       id="text3770-3-0"><tspan
-         sodipodi:role="line"
-         id="tspan992"
-         x="77.209229"
-         y="100.38798" /><tspan
-         sodipodi:role="line"
-         id="tspan994"
-         x="77.209229"
-         y="104.79769">fid = 3000</tspan><tspan
-         sodipodi:role="line"
-         id="tspan996"
-         x="77.209229"
-         y="109.20741">pand_deel_id = 1</tspan><tspan
-         sodipodi:role="line"
-         id="tspan998"
-         x="77.209229"
-         y="113.61712">dd_id = 5</tspan></text>
     <path
        style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        d="M 64.08588,95 V 76"
@@ -560,80 +521,115 @@
        sodipodi:nodetypes="cc" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
-       x="84.834892"
-       y="95.829491"
-       id="text3770-3-0-7"><tspan
-         sodipodi:role="line"
-         id="tspan1172"
-         x="84.834892"
-         y="95.829491" /><tspan
-         sodipodi:role="line"
-         id="tspan1174"
-         x="84.834892"
-         y="100.2392">fid = 3000</tspan><tspan
-         sodipodi:role="line"
-         id="tspan1176"
-         x="84.834892"
-         y="104.64892">pand_deel_id = 1</tspan><tspan
-         sodipodi:role="line"
-         id="tspan1178"
-         x="84.834892"
-         y="109.05863">dd_id = 8</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:end;text-anchor:end;stroke-width:0.264583;"
-       x="34.03191"
-       y="38.386505"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:end;text-anchor:end;stroke-width:0.264583"
+       x="42.147221"
+       y="29.053894"
        id="text3770-3-9"><tspan
          sodipodi:role="line"
          id="tspan1207"
-         x="34.03191"
-         y="38.386505">fid = 3000</tspan></text>
+         x="42.147221"
+         y="29.053894"
+         style="font-size:2.82222px">fid = 3000</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
-       x="125.35822"
-       y="27.399179"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
+       x="114.60543"
+       y="23.950172"
        id="text3770-3-7"><tspan
          sodipodi:role="line"
-         id="tspan1284"
-         x="125.35822"
-         y="27.399179" /><tspan
-         sodipodi:role="line"
          id="tspan1286"
-         x="125.35822"
-         y="31.808891">fid = 3000</tspan><tspan
+         x="114.60543"
+         y="23.950172"
+         style="font-size:2.82222px">fid = 3000</tspan><tspan
          sodipodi:role="line"
          id="tspan1288"
-         x="125.35822"
-         y="36.218605">pand_deel_id = 1</tspan></text>
+         x="114.60543"
+         y="27.477947"
+         style="font-size:2.82222px">cityobject_id  = &lt;pand-id&gt;-1</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
+       x="85.081001"
+       y="102.67745"
+       id="text3770-3-7-0"><tspan
+         sodipodi:role="line"
+         id="tspan1286-4"
+         x="85.081001"
+         y="102.67745"
+         style="font-size:2.82222px">fid = 3000</tspan><tspan
+         sodipodi:role="line"
+         id="tspan1288-2"
+         x="85.081001"
+         y="106.20523"
+         style="font-size:2.82222px">cityobject_id  = &lt;pand-id&gt;-1</tspan><tspan
+         sodipodi:role="line"
+         x="85.081001"
+         y="109.733"
+         style="font-size:2.82222px"
+         id="tspan3">geometry_id = 8</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
+       x="35.662415"
+       y="101.92209"
+       id="text3770-3-7-0-7"><tspan
+         sodipodi:role="line"
+         id="tspan1286-4-0"
+         x="35.662415"
+         y="101.92209"
+         style="font-size:2.82222px">fid = 3000</tspan><tspan
+         sodipodi:role="line"
+         id="tspan1288-2-0"
+         x="35.662415"
+         y="105.44987"
+         style="font-size:2.82222px">cityobject_id  = &lt;pand-id&gt;-1</tspan><tspan
+         sodipodi:role="line"
+         x="35.662415"
+         y="108.97764"
+         style="font-size:2.82222px"
+         id="tspan4">geometry_id = 6</tspan></text>
     <path
        style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-       d="m 124.70766,28.999999 v 20"
+       d="m 121.8673,28.391351 v 20"
        id="path3804-68"
        sodipodi:nodetypes="cc" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
        x="106.30566"
        y="12.399187"
        id="text3770-3-7-5"><tspan
          sodipodi:role="line"
-         id="tspan1236-6"
-         x="106.30566"
-         y="12.399187"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583" /><tspan
-         sodipodi:role="line"
          id="tspan1238-0"
          x="106.30566"
-         y="16.808899"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583">fid = 3000</tspan><tspan
+         y="12.399187"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"> fid = 3000</tspan><tspan
          sodipodi:role="line"
          id="tspan1240-4"
          x="106.30566"
-         y="21.218611"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583">pand_deel_id = 0</tspan></text>
+         y="15.926962"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"> cityobject_id  = &lt;pand-id&gt;-0</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;text-anchor:start;stroke-width:0.264583"
+       x="20.403883"
+       y="86.713547"
+       id="text3770-3-7-5-3"><tspan
+         sodipodi:role="line"
+         id="tspan1238-0-0"
+         x="20.403883"
+         y="86.713547"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"> fid = 3000</tspan><tspan
+         sodipodi:role="line"
+         id="tspan1240-4-0"
+         x="20.403883"
+         y="90.241325"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"> cityobject_id  = &lt;pand-id&gt;-0</tspan><tspan
+         sodipodi:role="line"
+         x="20.403883"
+         y="93.769096"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:'Roboto Mono';-inkscape-font-specification:'Roboto Mono, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         id="tspan5">geometry_id = 4</tspan></text>
     <path
        style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        d="m 105.6551,13.999999 v 24"
