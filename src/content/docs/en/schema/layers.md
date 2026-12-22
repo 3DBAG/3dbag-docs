@@ -4,11 +4,11 @@ title: Data Layers
 
 ![3dbag_layers](../images/3d_bag_layers_en.png)
 
-The diagram above shows the relation between a building in the real world and how it is modelled in the 3DBAG. The BAG models buildings with their largest extent as viewed from above, including underground structures, as shown in the diagram. Therefore, the **BAG polygon** may also include parts of the building that are below terrain level.
+The diagram above shows the relation between a building in the real world and how it is modelled in the 3DBAG. The [BAG](../../overview/sources/#bag) models buildings based on their largest extent as viewed from above, including underground structures. Therefore, the **BAG polygon** may also include parts of the building that are below terrain level, as shown above.
 
-In order to create an accurate model of the <span style="color:#24a1c8ff">**above terrain**</span> parts of a building, we cut off the <span style="color:#ff0000ff">**below terrain**</span> parts from the BAG polygon. We only consider the parts above the terrain, because we do not have data on the 3D extent of the parts below the terrain.
+In order to create an accurate model of the <span style="color:#24a1c8ff">**above terrain**</span> parts of a building, we cut off the <span style="color:#ff0000ff">**below terrain**</span> parts from the BAG polygon, based on the [AHN data](../overview/sources.md#ahn); if the BAG polygon overlaps with the AHN pointcloud data that is classified as "terrain" then the overlapping part it considered "below terrain" and it is cut off from the polygon.  
 
-From the parts above terrain we then generate the 3D models in LoD1.2, 1.3 and 2.2. In addition, the building footprint is provided as a LoD0 layer together with the building attributes.
+From the parts above terrain we then generate the 3D models in LoD1.2, 1.3 and 2.2. The building footprints are provided as a LoD0 layer in most formats or  in building_multisurface_lod0 layer in gpkg. Because of this cropping of below terrain areas the 3dbag footpring are no identical to the BAG polygons. 
 
 :::note[b3_kas_warenhuis]
     In the case of greenhouses and large warehouses we do not cut off any parts of the BAG model; we take the polygon as is and only generate an LoD1.1 blockmodel (`b3_extrusie` = `lod11_fallback`). Thus, such buildings only have an LoD1.1 model. This model is available in all LoD layers of 3DBAG and is marked with the attribute value [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
