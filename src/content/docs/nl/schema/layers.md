@@ -4,12 +4,11 @@ title: Datalagen
 
 ![3dbag_layers](../images/3d_bag_layers_nl.png)
 
-De bovenstaande figuur laat het verband zien tussen een gebouw in het echt en hoe het in de 3DBAG gemodelleerd is.
-De BAG modelleert gebouwen in 2D als de grootste omtrek, gezien vanaf boven. Dat komt neer op een enkele 2D-polygoon per gebouw, zoals de zwarte polygoon in de figuur. Daarom kan het **BAG-polygoon** ook delen van het gebouw bevatten die onder het maaiveld liggen.
+De bovenstaande figuur laat het verband zien tussen een gebouw in het echt en hoe het in de 3DBAG gemodelleerd is. De [BAG](../../overview/sources/#bag) modelleert gebouwen op basis van hun grootste omtrek, gezien vanaf boven, inclusief ondergrondse structuren. Daarom kan het **BAG-polygoon** ook delen van het gebouw bevatten die onder het maaiveld liggen, zoals in de figuur te zien is.
 
-Om een nauwkeurig model te maken van de <span style="color:#24a1c8ff">**bovengrondse**</span> delen van een gebouw, snijden we de <span style="color:#ff0000ff">**ondergrondse**</span> delen van het BAG-polygoon af. We beschouwen alleen de delen boven het maaiveld, omdat we geen gegevens hebben over de 3D-omvang van de delen onder het maaiveld.
+Om een nauwkeurig model te maken van de <span style="color:#24a1c8ff">**bovengrondse**</span> delen van een gebouw, snijden we de <span style="color:#ff0000ff">**ondergrondse**</span> delen van het BAG-polygoon af. Dat baseren we op de [AHN-data](../../overview/sources/#ahn): waar het BAG-polygoon overlapt met AHN-punten die als grond geclassificeerd zijn, wordt het overlappende deel als ondergronds beschouwd en afgesneden.
 
-Van de bovengrondse delen genereren we vervolgens de 3D-modellen in LoD1.2, 1.3 en 2.2. Daarnaast wordt de gebouwvoetafdruk als LoD0-laag aangeboden, samen met de gebouwattributen.
+Van de bovengrondse delen genereren we vervolgens de 3D-modellen in LoD1.2, 1.3 en 2.2. De gebouwvoetafdrukken worden in de meeste formaten als een LoD0-laag aangeboden, of in de `building_multisurface_lod0`-laag in het GeoPackage. Door dit afsnijden van ondergrondse delen zijn de 3DBAG-voetafdrukken niet identiek aan de BAG-polygonen.
 
 :::note[b3_kas_warenhuis]
     In het geval van kassen en grote magazijnen snijden we geen delen van het BAG-model af en nemen we de polygoon zoals die is, en genereren we alleen een LoD1.1-blokmodel (`b3_extrusie` = `lod11_fallback`). Zulke gebouwen hebben dus alleen een LoD1.1-model. Dit model is beschikbaar in alle LoD-lagen van 3DBAG en het gebouw is gemarkeerd met de attribuutwaarde [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
