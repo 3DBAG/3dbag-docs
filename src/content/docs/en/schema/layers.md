@@ -10,8 +10,8 @@ To create an accurate model of the <span style="color:#24a1c8ff">**above terrain
 
 From the parts above terrain we then generate the 3D models in LoD1.2, 1.3 and 2.2. The building footprints are provided as a LoD0 layer in most formats, or in the `pand` layer in the GeoPackage. Because of this cropping of below-terrain areas, the 3DBAG footprints are not identical to the BAG polygons.
 
-:::note[b3_extrusie=lod11_fallback]
-In the case of greenhouses and large warehouses we do not cut off any parts of the BAG model; we take the polygon as is and only generate an LoD1.1 blockmodel. Thus, such buildings only have an LoD1.1 model. This model is available in all LoD layers of 3DBAG and is marked with the attribute value [`b3_extrusie`](../attributes/#b3_extrusie)` = lod11_fallback`.
+:::note[lod11_fallback]
+In the case of eg. greenhouses and large warehouses we do not cut off any parts of the BAG model; we take the polygon as is and only generate an LoD1.1 blockmodel. Thus, such buildings only have an LoD1.1 model. This model is available in all LoD layers of 3DBAG and is marked with the attribute value [`b3_extrusie`](../attributes/#b3_extrusie)`= lod11_fallback`.
 :::
 
 Buildings for which no 3D model could be generated (`b3_extrusie` = `skip`) are still included in the LoD0 layer, with only their footprint and attributes. The [`b3_extrusie`](../attributes/#b3_extrusie) attribute records which method was used for each building.
