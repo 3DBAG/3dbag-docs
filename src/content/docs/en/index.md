@@ -26,7 +26,7 @@ The 3DBAG is also a place for experiments. It is a medium for testing ideas as w
 - **Three [levels of detail](schema/concepts/#level-of-detail-lod)**.
     Pick the most suitable LoD for your application from the available LoD1.2, LoD1.3 and LoD2.2.
 - **Both 2D and 3D**.
-    The downloadable files (CityJSON, GeoPackage, OBJ, IFC) contain the 3D models. In addition, the 2D webservices (WFS and WMS) offer the 2D projections of the roof surfaces with associated height references.
+    The downloadable files (CityJSON, GeoPackage, OBJ, IFC) and 3D Features webservice contain the 3D models. In addition, the 2D webservices (WFS and WMS) offer the 2D projections of the roof surfaces with associated height references.
 - **Underground and overlapping buildings and building parts removed**.
     The completely underground and overlapping buildings (e.g. one building "floating" above another) are excluded from the reconstruction. Buildings with parts under the terrain have their underground parts cut off.
 - **Fall back to a simple model for problematic input**.
