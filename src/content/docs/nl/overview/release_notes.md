@@ -14,7 +14,7 @@ Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dank
 
 Vanaf deze release veranderen de endpoints van al onze services. De oude endpoints blijven beschikbaar tot <strong style="color:var(--sl-color-red)">31 januari 2027</strong>; daarna retourneren ze HTTP 410.
 
-| Service | Oude endpoints (`v20250903`, <span style="color:var(--sl-color-red); font-size: smaller; font-style: italic;">vervalt na 31 januari 2027</span>) | Nieuwe endpoints (`latest` = `v20261215`) |
+| Service | Oude endpoints (`v20250903`, <span style="color:var(--sl-color-red); font-size: smaller; font-style: italic;">vervalt na 31.01.27</span>) | Nieuwe endpoints (`latest` = `v20261215`) |
 | --- | --- | --- |
 | WFS | [~~https://data.3dbag.nl/api/BAG3D/wfs~~](https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
 | WMS | [~~https://data.3dbag.nl/api/BAG3D/wms~~](https://data.3dbag.nl/api/BAG3D/wms?service=WMS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
