@@ -30,6 +30,20 @@ The City of Amsterdam purchased street-level lidar data on the condition that it
 
 This release contains 11 284 925 BAG objects, of which 11 044 912 have a 3D model. Of the LoD2.2 geometries, 99.96% are geometrically valid.
 
+### New Service Endpoints
+
+From this release onwards, the endpoints of all our services change significantly:
+
+| Service | Current edition |
+| --- | --- |
+| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+These endpoints always serve the latest release. Use them in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability until your application is ready for the latest one, replace `latest` with that edition's identifier, for example `v20261215`.
+
+After each release, the endpoints of the previous release will remain available for a grace period of about one month, so that applications can be updated in time. For version `v20250903`, the grace period lasts until **the end of January 2027**.
+
 ### Closing notes
 
 We generate 3DBAG entirely with [open source software](https://github.com/3DBAG). For this release, we used version 1.1.0-beta-2 of our building reconstruction software [*roofer*](https://innovation.3dbag.nl/roofer/). If you’d like to use the 3DBAG software or contribute to 3DBAG, join us on [Zulip](https://3dbag.zulipchat.com).
