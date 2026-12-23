@@ -6,7 +6,7 @@ title: Release-opmerkingen
 
 *Publicatiedatum: 23 december 2026*
 
-🎄 Fijne feestdagen van het 3DBAG-team - en een klein cadeautje: de nieuwe `v20261215`-release!
+🎄 Fijne feestdagen namens het 3DBAG-team! Onze nieuwste versie, v20261215, is nu beschikbaar.
 
 Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dankzij het gebruik van de nieuwe AHN6-puntenwolk zijn de gebouwmodellen actueler. Daarnaast wordt overbouw nu gemodelleerd in de LoD2.2-geometrieën en is de website 3dbag.nl volledig vernieuwd. Ook is de geometrische validiteit sterk verbeterd en is het detailniveau verhoogd, waardoor onder andere dakkapellen beter worden weergegeven. Verder zijn er nieuwe attributen toegevoegd, zoals `b3_gebouwpositie`, waarmee onder meer onderscheid kan worden gemaakt tussen hoek- en tussenwoningen, en `b3_h_gebouw`, de hoogte van het gebouw, berekend door de maaiveldhoogte af te trekken van de maximale dakhoogte.
 
@@ -14,22 +14,19 @@ Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dank
 
 Van overbouw is sprake wanneer een deel van een gebouw boven de open ruimte op maaiveldniveau uitsteekt, bijvoorbeeld bij een onderdoorgang. We gebruiken de 2D BAG als bron data en daarmee ook hoe de BAG deze overbouw-situaties definieert: Dakoverstekken worden alleen meegenomen wanneer zij onderdeel zijn van het gebouw en daadwerkelijk een omsloten en bruikbare binnenruimte creëren. Dit betekent dat elementen zoals dakoverstekken, dakgoten, uitstekende dakranden, luifels boven entrees en vergelijkbare overkappingen niet worden opgenomen in de BAG-geometrie. Deze vallen daarmee buiten de scope van de 3DBAG-overbouw.
 
-De 2D-geometrie van overbouw bepalen we aan de hand van het verschil tussen de dakomtrek uit de BAG en de voetafdruk op maaiveldniveau uit de BGT. Alleen in LoD 2.2 modelleren we overbouw. Voor het bepalen van de overbouwhoogte in de gemeente Amsterdam gebruiken we straatlidardata (mobile mapping vanuit een auto). Deze gegevens zijn beschikbaar gesteld door de gemeente Amsterdam, een van de partners van het 3DBAG-innovatieplatform. Voor de rest van Nederland hanteren we een conservatieve schatting van 2,4 meter op basis van een analyse op overbouw-situaties in Amsterdam, waarbij we aannemen dat de overbouw ten minste deze hoogte heeft. De bron van de overbouwhoogte (straatlidar of aanname) is als attribuut beschikbaar.
+De 2D-geometrie van overbouw bepalen we aan de hand van het verschil tussen de dakomtrek uit de BAG en de voetafdruk op maaiveldniveau uit de BGT. Alleen in LoD 2.2 modelleren we overbouw. 
+
+Voor het bepalen van de overbouwhoogte in de Amsterdam gebruiken we straatlidardata (mobile mapping vanuit een auto). Deze gegevens zijn beschikbaar gesteld door de gemeente Amsterdam, een van de partners van het 3DBAG-innovatieplatform. Voor de rest van Nederland hanteren we een conservatieve schatting van 2,4 meter op basis van een analyse op overbouw-situaties in Amsterdam, waarbij we aannemen dat de overbouw ten minste deze hoogte heeft. De bron van de overbouwhoogte (straatlidar of aanname) is als attribuut beschikbaar.
 
 We nodigen bronhouders van straatlidardata uit om hun gegevens beschikbaar te stellen voor toekomstige versies van de 3DBAG. Zo kunnen we ook in andere delen van Nederland de overbouwhoogtes realistischer modelleren. Ben je bronhouder en heb je hier interesse in? Laat het ons weten via info@3dbag.nl.
 
 
-### Financiële support
-Financiering door RVO, RIVM, Geonovum en het Kadaster heeft deze nieuwe 3DBAG release mogelijk gemaakt als onderdeel van het [3DBAG-innovatieplatform](https://innovation.3dbag.nl). 
-De functionaliteit voor de modellering van overbouw en de verbeteringen in de geometrische validiteit zijn mogelijk gemaakt door het Innovatiebudget Digitale Overheid 2025 en gerealiseerd in samenwerking met de partners van het 3DBAG-innovatieplatform.
-De gemeente Amsterdam (ook partner van het 3DBAG-innovatieplatform) heeft straatniveau-lidardata ingekocht onder de voorwaarde dat het eigendom van deze data bij de gemeente blijft. Hierdoor kon de data worden ingezet voor dit innovatieproject. Dankzij aanvullende financiering door de gemeente Amsterdam kan het gebruik van straatlidar-data voor het modelleren van onderdoorgangen als standaardfunctionaliteit worden opgenomen in de 3DBAG-reconstructiepijplijn. Dit maakt het mogelijk dat in de toekomst ook andere organisaties straatniveau-lidardata kunnen gebruiken als invoer voor de reconstructie van onderdoorgangen.
-
 ### Compleetheid en Geometrische validiteit
-Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96%.
+Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96% (CityJSON).
 
 ### Nieuwe service-endpoints
 
-Vanaf deze release veranderen de endpoints van al onze services aanzienlijk:
+Vanaf deze release veranderen de endpoints van al onze services:
 
 | Service | Huidige editie |
 | --- | --- |
@@ -40,6 +37,11 @@ Vanaf deze release veranderen de endpoints van al onze services aanzienlijk:
 Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
 
 Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/). Voor versie `v20250903` duurt de overgangsperiode tot **eind januari 2027**.
+
+### Financiële support
+Financiering door RVO, RIVM, Geonovum en het Kadaster heeft deze nieuwe 3DBAG release mogelijk gemaakt als onderdeel van het [3DBAG-innovatieplatform](https://innovation.3dbag.nl).
+De functionaliteit voor de modellering van overbouw en de verbeteringen in de geometrische validiteit zijn mogelijk gemaakt door het Innovatiebudget Digitale Overheid 2025 en gerealiseerd in samenwerking met de partners van het 3DBAG-innovatieplatform.
+De gemeente Amsterdam (ook partner van het 3DBAG-innovatieplatform) heeft straatniveau-lidardata ingekocht onder de voorwaarde dat het eigendom van deze data bij de gemeente blijft. Hierdoor kon de data worden ingezet voor dit innovatieproject. Dankzij aanvullende financiering door de gemeente Amsterdam kan het gebruik van straatlidar-data voor het modelleren van onderdoorgangen als standaardfunctionaliteit worden opgenomen in de 3DBAG-reconstructiepijplijn. Dit maakt het mogelijk dat in de toekomst ook andere organisaties straatniveau-lidardata kunnen gebruiken als invoer voor de reconstructie van onderdoorgangen.
 
 ### Tot slot
 
@@ -58,6 +60,7 @@ We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor
 + `on_footprint_edge` heet nu `b3_op_bag_lijnstuk` en is in de documentatie opgenomen.
 + De waarde `_LATEST_BUT_OUTDATED` van `b3_pw_selectie_reden` heet nu `_LATEST`.
 + De attributen `b3_dd_id`, `b3_pand_deel_id` en `labels`, die alleen in de GeoPackage-bestanden voorkwamen, zijn verwijderd.
++ Vorige releases zijn nu beschikbar via het domein archive.3dbag.nl in plaats van data.3dbag.nl. Zie de [donwload pagina](https://3bag.nl/nl/viewer?&download=archive). Oude links werken ook momenteel ook nog.
 
 #### Toegevoegd
 + De gebouwmodellen zijn actueler dankzij het gebruik van AHN6 waar dat beschikbaar is (grofweg ten noorden van de Waal en Nijmegen).

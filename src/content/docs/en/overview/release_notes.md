@@ -6,7 +6,7 @@ title: Release Notes
 
 *Release date: 23 December 2026*
 
-🎄 Season's greetings from the 3DBAG team - and a little gift: the new `v20261215` release!
+🎄 Season’s greetings from the 3DBAG team! Our latest release, v20261215, is now available.
 
 This release brings several major improvements to 3DBAG. The new AHN6 point cloud gives us more up-to-date building models. We now model building overhangs in LoD2.2, and we’ve completely redesigned the 3dbag.nl website. We’ve also substantially improved the geometric validity of the models and increased the level of detail, so features such as dormers are more clearly defined. New attributes include `b3_gebouwpositie`, which lets you distinguish, for example, between end-of-terrace and mid-terrace houses, and `b3_h_gebouw`, which is the height of the building calculated by subtracting the ground elevation from the maximum roof elevation.
 
@@ -20,19 +20,13 @@ Within the municipality of Amsterdam, we determine the clearance beneath overhan
 
 We invite organisations that manage street-level lidar data to share their data with us for future releases of 3DBAG. This will help us model clearances more accurately elsewhere in the Netherlands. If you manage such data and would like to contribute, please contact us at info@3dbag.nl.
 
-### Funding
-
-RVO, RIVM, Geonovum and Kadaster funded this release through the [3DBAG Innovation Platform](https://innovation.3dbag.nl). The Innovatiebudget Digitale Overheid 2025 funded our work on modelling overhangs and improving geometric validity. We carried out this work together with the partners in the 3DBAG Innovation Platform.
-
-The City of Amsterdam purchased street-level lidar data on the condition that it would retain ownership of the data. This allowed us to use the data for this project. Additional funding from the city enables us to make street-level lidar a standard input for modelling underpasses in the 3DBAG reconstruction pipeline. In future, other organisations will also be able to use their own street-level lidar data to reconstruct underpasses.
-
 ### Completeness and geometric validity
 
-This release contains 11 284 925 BAG objects, of which 11 044 912 have a 3D model. Of the LoD2.2 geometries, 99.96% are geometrically valid.
+This release contains 11 284 925 BAG objects, of which 11 044 912 have a 3D model. Of the LoD2.2 geometries, 99.96% are geometrically valid (CityJSON).
 
 ### New Service Endpoints
 
-From this release onwards, the endpoints of all our services change significantly:
+From this release onwards, the endpoints of all our services change:
 
 | Service | Current edition |
 | --- | --- |
@@ -43,6 +37,12 @@ From this release onwards, the endpoints of all our services change significantl
 These endpoints always serve the latest release. Use them in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability until your application is ready for the latest one, replace `latest` with that edition's identifier, for example `v20261215`. 
 
 After each release, the endpoints of the previous release will remain available for a grace period of about one month, so that applications can be updated in time. If you would like to be informed in time about new releases and the grace period, please subscribe to our [newsletter](../../contact/). For version `v20250903`, the grace period lasts until **the end of January 2027**.
+
+### Funding
+
+RVO, RIVM, Geonovum and Kadaster funded this release through the [3DBAG Innovation Platform](https://innovation.3dbag.nl). The Innovatiebudget Digitale Overheid 2025 funded our work on modelling overhangs and improving geometric validity. We carried out this work together with the partners in the 3DBAG Innovation Platform.
+
+The City of Amsterdam purchased street-level lidar data on the condition that it would retain ownership of the data. This allowed us to use the data for this project. Additional funding from the city enables us to make street-level lidar a standard input for modelling underpasses in the 3DBAG reconstruction pipeline. In future, other organisations will also be able to use their own street-level lidar data to reconstruct underpasses.
 
 ### Closing notes
 
@@ -60,7 +60,8 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + Renamed `on_footprint_edge` to `b3_op_bag_lijnstuk` and added it to the documentation.
 + Renamed the `b3_pw_selectie_reden` enum value `_LATEST_BUT_OUTDATED` to `_LATEST`.
 + Removed the GeoPackage-only attributes `b3_dd_id`, `b3_pand_deel_id` and `labels`.
-
++ Previous releases have moved from `data.3dbag.nl` to `archive.3dbag.nl`. You can find them on the [downloads page](https://3dbag.nl/en/viewer?download=archive). Old links still work for now as well.
++ 
 #### Added
 + More up-to-date buildings by using AHN6 data where it is available (roughly north of the river Waal).
   + New attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6` and `b3_puntdichtheid_ahn6`.
