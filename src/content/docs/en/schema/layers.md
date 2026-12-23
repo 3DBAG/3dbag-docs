@@ -41,7 +41,7 @@ Overhangs are modelled in LoD2.2: the underside of an overhang is a semantic sur
 
 Each building in the 3DBAG has one ground elevation (`b3_z_maaiveld`) and one or more roof elevations (`b3_z_dak_*`). All elevations are given in RD/NAP (EPSG:7408, part of EPSG:7415).
 
-The ground elevation is determined as the 5th elevation percentile of all the AHN ground points that were found in a 4 meter radius around the BAG polygon of a building.
+The ground elevation is determined as the 5th elevation percentile of all the AHN ground points that were found in a 4 metre radius around the BAG polygon of a building.
 
 The roof elevations ([`b3_z_dak_*`](../attributes/#b3_z_dak_50p)) of a building are based on the most detailed reconstructed 3D model (LoD2.2). Per roof surface we always compute the 0th (minimum), 50th (median), 70th and 100th (maximum) percentiles. For instance [`b3_z_dak_50p`](../attributes/#b3_z_dak_50p) means the median elevation of the roof surface.
 

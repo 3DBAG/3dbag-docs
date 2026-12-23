@@ -2,7 +2,7 @@
 title: Webservices
 ---
 
-Webservices make it possible to specify via a URL exactly which models to download from the 3DBAG. We offer traditional 2D webservices (WFS and WMS) and two 3D web-services; the 3D Features API and 3D Tiles.
+Webservices make it possible to specify via a URL exactly which models to download from the 3DBAG. We offer traditional 2D webservices (WFS and WMS) and two 3D webservices; the 3D Features API and 3D Tiles.
 
 The 2D webservices are supported by all major GIS software packages. They directly serve the [2D layers](../../schema/layers/) of the 3DBAG - the 2D projections of the roof surfaces with their height attributes - and a tile index that corresponds to the 3DBAG tiles that are available for download in various formats. The 2D layers are only available through these webservices.
 
@@ -110,7 +110,7 @@ Details of the 3D Tiles:
 - Tileset and content CRS is EPSG:4978.
 - The tileset content is binary glTF (.glb).
 - The glTF assets contain feature metadata (per Building), using the [EXT_mesh_features](https://github.com/CesiumGS/glTF/tree/3d-tiles-next/extensions/2.0/Vendor/EXT_mesh_features) and [EXT_structural_metadata](https://github.com/CesiumGS/glTF/tree/3d-tiles-next/extensions/2.0/Vendor/EXT_structural_metadata) extensions.
-- The buildings are colored to a uniform color.
+- The buildings are coloured to a uniform colour.
 - The glTF files are compressed, using the [KHR_mesh_quantization](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_mesh_quantization) and [EXT_meshopt_compression](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_meshopt_compression) extensions.
 - The main tileset is using explicit tiling and it is split into several [External tilesets](https://docs.ogc.org/cs/22-025r4/22-025r4.html#core-external-tilesets).
 

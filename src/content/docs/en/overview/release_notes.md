@@ -86,7 +86,7 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + The new attribute `b3_aantal_vbo` gives the number of units (`vbo`) registered for residential use in each BAG building.
 
 #### Known issues
-+ The OBJ output does not have material colors.
++ The OBJ output does not have material colours.
 + `b3_aantal_vbo` only counts units registered for residential use.
 + `b3_overbouw_is_doorgang` is still experimental and not always accurate.
 
@@ -112,7 +112,7 @@ Special thanks to Amir Hakim for his work on the IFC export functionality.
 + Fixed extremely low and negative roof elevation values for some buildings
 + Fixed in tile download map:
     + [Transparency reduces after map move](https://github.com/3DBAG/3dbag-viewer/issues/95)
-    + Map start point is now set to the center of the country.
+    + Map start point is now set to the centre of the country.
 + New attribute schema page in [documentation](../../schema/attributes/)
 
 #### Added
@@ -145,7 +145,7 @@ This release counts 10 796 210 BAG objects with a 3D building model and was fund
 + Fixed: attributes `b3_azimut`, `b3_hellingshoek` are null for many buildings.
 + Removed attribute `b3_reconstructie_onvolledig`, replaced by `b3_extrusie` and `b3_pw_onvoldoende`.
 + The computation of the `b3_rmse_*` attributes is now calculated using all the AHN building points, instead of only roofplane points.
-+ Buildings with a footprint area above 30 000 square meters and very complex buildings with more than 900 roofplanes are now only reconstructed in LoD1.1.
++ Buildings with a footprint area above 30 000 square metres and very complex buildings with more than 900 roofplanes are now only reconstructed in LoD1.1.
 
 
 #### Added
@@ -256,10 +256,10 @@ A number of bug fixes is also included in this release. See below for the full d
 
 __Patch release of 2023.06.22__
 
-With this release we fix an error with the attributes `h_dak_min `, `h_dak_50p`, `h_dak_70p`, `h_dak_max` in the GPKG and WFS formats. In 3DBAG version 2023.06.22 the values of these attributes were off by 15 meters. This is fixed in this release.
+With this release we fix an error with the attributes `h_dak_min `, `h_dak_50p`, `h_dak_70p`, `h_dak_max` in the GPKG and WFS formats. In 3DBAG version 2023.06.22 the values of these attributes were off by 15 metres. This is fixed in this release.
 
 #### Changed / Fixed
-+ Fix 15 meter offset in `h_dak_min `, `h_dak_50p`, `h_dak_70p`, `h_dak_max` attributes on roofparts in GPKG and WFS formats.
++ Fix 15 metre offset in `h_dak_min `, `h_dak_50p`, `h_dak_70p`, `h_dak_max` attributes on roofparts in GPKG and WFS formats.
 
 ## 2023.06.22 – beta
 
@@ -282,7 +282,7 @@ Thank you for using the 3DBAG! As always our [feedback forms](https://forms.gle/
 -- The 3DBAG Team
 
 #### Update 11-07-2023
-* Regenerated 3D tiles to fix a number of display issues in the 3D BAG viewer, including incorrect placement of search result marker.
+* Regenerated 3D tiles to fix a number of display issues in the 3DBAG viewer, including incorrect placement of search result marker.
 
 #### Added
 
@@ -314,7 +314,7 @@ Thank you for using the 3DBAG! As always our [feedback forms](https://forms.gle/
 + New file naming.
 + 3DBAG version number is now a full date instead of a mix between date and minor version number.
 + All 3DBAG specific attributes are now preceded by the `b3_` prefix.
-+ The postgres database dump was replaced by one big gpkg file zipped into a [seek-optimized ZIP (SOZip)](https://gdal.org/programs/sozip.html#sozip) file.
++ The PostgreSQL database dump was replaced by one big gpkg file zipped into a [seek-optimized ZIP (SOZip)](https://gdal.org/programs/sozip.html#sozip) file.
 + Improvements in the reconstruction algorithm
     + new procedure for overlap detection between buildings. In this procedure it is guaranteed that points on areas of overlap are only assigned to one of the overlapping buildings.
     + fine tuning of snapping thresholds to achieve better geometric validity
@@ -401,7 +401,7 @@ Thank you for using 3DBAG!
     - CityObject ID's are now based on the BAG `identificatie` attribute
 + Improvements in the reconstruction algorithm
     + Added new triangulation-based snapping node. The goal of this node is to remove (near) duplicate vertices in the 2D roof partition without introducing topological problems. This fixes problems with e.g. spikes (due to vertices with invalid coordinates) and missing faces in the final 3D models. With this improvement we have >98% valid geometries, up from 89% in the previous version. We checked this with [val3dity](https://github.com/tudelft3d/val3dity).
-    + Added a nearest neighbor interpolation for no-data pixels in the heightfield that is used during optimisation. This interpolation picks the lowest value in the neighborhood (with radius of 10 cm at the moment) of the nodata pixel of interest. This should reduce the occurrence of erroneous thin vertical 'screens' in building models (several still remain however).
+    + Added a nearest neighbour interpolation for no-data pixels in the heightfield that is used during optimisation. This interpolation picks the lowest value in the neighbourhood (with radius of 10 cm at the moment) of the nodata pixel of interest. This should reduce the occurrence of erroneous thin vertical 'screens' in building models (several still remain however).
     + Several other smaller bugfixes and improvements.
 
 + The object ID in the OBJ files is now the BAG ID (`identificatie`) instead of an integer sequence.

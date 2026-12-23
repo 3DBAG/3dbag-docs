@@ -18,7 +18,7 @@ De 3DBAG is open data. Dit geldt ook voor alle downloadbare databestanden en dat
 
 We vereisen dat je de regel “© 3DBAG door tudelft3d en 3DGI” gebruikt bij je toepassing.
 
-In digitale media moet je eveneens een link naar [deze copyright-pagina](https://docs.3dbag.nl/en/copyright) bijvoegen. In geprinte media, of waar links niet mogelijk zijn, is de beste manier om de regel "3DBAG door de 3D geoinformation onderzoeksgroep (TU Delft) en 3DGI" bij te voegen, en de lezers te verwijzen naar "3dbag.nl".
+In digitale media moet je eveneens een link naar [deze copyright-pagina](https://docs.3dbag.nl/nl/copyright) bijvoegen. In geprinte media, of waar links niet mogelijk zijn, is de beste manier om de regel "3DBAG door de 3D geoinformation onderzoeksgroep (TU Delft) en 3DGI" bij te voegen, en de lezers te verwijzen naar "3dbag.nl".
 
 De naam *tudelft3d* is een korte alias voor de volledige naam *3D geoinformation research group*.
 
