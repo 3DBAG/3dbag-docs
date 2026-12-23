@@ -8,7 +8,7 @@ De 2D webservices worden ondersteund door alle grote GIS-softwarepakketten. Ze l
 
 Daarnaast kan de 3D API gebruikt worden om 3DBAG-gebouwen met hun 3D-geometrie en alle beschikbare attributen op te halen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
 
-De links naar de webservices vind je op de 3DBAG [Downloads](https://3dbag.nl/nl/download)-pagina.
+De links naar de webservices vind je op de 3DBAG [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
 
 
 ## 2D webservices
