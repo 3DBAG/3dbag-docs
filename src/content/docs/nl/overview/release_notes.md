@@ -26,6 +26,10 @@ We raden je aan de `latest`-endpoints in je toepassing alleen te gebruiken als j
 
 Werk je toepassing bij voordat de transitieperiode voorbij is. Wil je op de hoogte blijven van nieuwe releases, het uitfaseren van oudere releases en de bijbehorende transitieperiodes, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
 
+### 3DBAG Status
+
+De [status.3dbag.nl](https://status.3dbag.nl) pagina geeft de huidige status van alle diensten weer en biedt aanvullende informatie over lopende incidenten.
+
 ### Overbouw
 
 Van overbouw is sprake wanneer een deel van een gebouw boven de open ruimte op maaiveldniveau uitsteekt, bijvoorbeeld bij een onderdoorgang. We gebruiken de 2D BAG als bron data en daarmee ook hoe de BAG deze overbouw-situaties definieert: Dakoverstekken worden alleen meegenomen wanneer zij onderdeel zijn van het gebouw en daadwerkelijk een omsloten en bruikbare binnenruimte creëren. Dit betekent dat elementen zoals dakoverstekken, dakgoten, uitstekende dakranden, luifels boven entrees en vergelijkbare overkappingen niet worden opgenomen in de BAG-geometrie. Deze vallen daarmee buiten de scope van de 3DBAG-overbouw.
