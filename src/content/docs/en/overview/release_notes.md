@@ -62,6 +62,7 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + Renamed `on_footprint_edge` to `b3_op_bag_lijnstuk` and added it to the documentation.
 + Renamed the `b3_pw_selectie_reden` enum value `_LATEST_BUT_OUTDATED` to `_LATEST`.
 + Removed the GeoPackage-only attributes `b3_dd_id`, `b3_pand_deel_id` and `labels`.
++ New service-endpoints: api.3dbag.nl/latest/wfs, https://api.3dbag.nl/latest/wms, and https://api.3dbag.nl/latest/features
 + Previous releases have moved from `data.3dbag.nl` to `archive.3dbag.nl`. You can find them on the [downloads page](https://3dbag.nl/en/viewer?download=archive). Old links still work for now as well.
 + 
 #### Added
