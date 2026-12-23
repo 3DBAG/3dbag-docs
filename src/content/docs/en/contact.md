@@ -4,7 +4,7 @@ title: Contact
 
 ## Help
 
-If you have questions or need help with the data, go to [https://geoforum.nl/](https://geoforum.nl/). When posting questions on the forum, please use the tag `3DBAG`. Although the forum is mainly in Dutch, you are free to use English, of course.
+If you have questions or need help with the data, go to [https://geoforum.nl/](https://geoforum.nl/). When posting questions on the forum, please use the tag `3DBAG`. Although the forum is mainly in Dutch, you are free to use English, of course. You can also join the 3DBAG community on [Zulip](https://3dbag.zulipchat.com) and ask your questions there.
 
 ## Feedback
 
@@ -21,6 +21,6 @@ Bugs that are specific to the viewer can be reported in its [GitHub repository](
 
 Special thanks to Garret Johnson for [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS), which is used for visualising the buildings, and to 3DGI for [tyler](https://github.com/3DGI/tyler/), used to export our data to 3D Tiles and other formats.
 
-## Mail
+## Mail & Newsletter
 
-Finally, you can also contact us directly at <a href="mailto:info@3dbag.nl">info@3dbag.nl</a>.
+Finally, you can also contact us directly at <a href="mailto:info@3dbag.nl">info@3dbag.nl</a>, or [join our newsletter](https://8a0ef1e2.sibforms.com/serve/MUIFAKaeXWVX5WiFknBQX3n7l9RhjJRqPdmyWzw6YHUiLAqSTaDr3Bp-KTghAx838Bp83U100BK3o6o1KGTScUeWzdWAZArhhTmffZebRdJPhocGUbSY0fuM0U3kSdfR9GGuyBG7gEwwRaW6zNZfxkM_hDvYvnN6i0TvTGenoJ1YIj0QR3GL59zX-Z0Hcur8OQ5ImyTuEnuTBHos).
