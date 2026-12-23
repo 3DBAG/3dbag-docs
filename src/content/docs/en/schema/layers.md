@@ -8,7 +8,7 @@ The diagram above shows the relation between a building in the real world and ho
 
 To create an accurate model of the <span style="color:#24a1c8ff">**above terrain**</span> parts of a building, we cut off the <span style="color:#ff0000ff">**below terrain**</span> parts from the BAG polygon. We base this on the [AHN data](../../overview/sources/#ahn): where the BAG polygon overlaps with AHN points classified as ground, the overlapping part is considered below terrain and is cut off.
 
-From the parts above terrain we then generate the 3D models in LoD1.2, 1.3 and 2.2. The building footprints are provided as a LoD0 layer in most formats, or in the `building_multisurface_lod0` layer in the GeoPackage. Because of this cropping of below-terrain areas, the 3DBAG footprints are not identical to the BAG polygons.
+From the parts above terrain we then generate the 3D models in LoD1.2, 1.3 and 2.2. The building footprints are provided as a LoD0 layer in most formats, or in the `pand` layer in the GeoPackage. Because of this cropping of below-terrain areas, the 3DBAG footprints are not identical to the BAG polygons.
 
 :::note[b3_kas_warenhuis]
 In the case of greenhouses and large warehouses we do not cut off any parts of the BAG model; we take the polygon as is and only generate an LoD1.1 blockmodel. Thus, such buildings only have an LoD1.1 model. This model is available in all LoD layers of 3DBAG and is marked with the attribute value [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
