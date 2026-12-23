@@ -39,9 +39,6 @@ We invite organisations that manage street-level lidar data to share their data 
 ### Completeness and geometric validity
 
 This release contains 11 284 925 BAG objects, of which 11 044 912 have a 3D model. Of the LoD2.2 geometries, 99.96% are geometrically valid (CityJSON).
-### 3DBAG Status
-
-This release also introduces [status.3dbag.nl](https://status.3dbag.nl), a status page that reports the current state of all our services and provides additional information about ongoing incidents.
 
 ### Funding
 
@@ -91,6 +88,7 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + New object-level attribute `b3_h_gebouw`, computed as `b3_z_max - b3_z_maaiveld`, where `b3_z_max` is the highest roof elevation across all roof surfaces.
 + New attribute `b3_gebouwpositie` indicating the position of a building relative to its neighbours.
 + The new attribute `b3_aantal_vbo` gives the number of units (`vbo`) registered for residential use in each BAG building.
++ A nieuw webpage [status.3dbag.nl](https://status.3dbag.nl) that reports the current state of all our services and provides additional information about ongoing incidents.
 
 #### Known issues
 + The OBJ output does not have material colours.

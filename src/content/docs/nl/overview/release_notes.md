@@ -36,10 +36,6 @@ Voor het bepalen van de overbouwhoogte in de Amsterdam gebruiken we straatlidard
 
 We nodigen bronhouders van straatlidardata uit om hun gegevens beschikbaar te stellen voor toekomstige versies van de 3DBAG. Zo kunnen we ook in andere delen van Nederland de overbouwhoogtes realistischer modelleren. Ben je bronhouder en heb je hier interesse in? Laat het ons weten via info@3dbag.nl.
 
-### 3DBAG Status
-
-In deze release introduceren we ook [status.3dbag.nl](https://status.3dbag.nl), een statuspagina die de huidige status van al onze diensten weergeeft en aanvullende informatie biedt over lopende incidenten.
-
 ### Compleetheid en Geometrische validiteit
 Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96% (CityJSON).
 
@@ -91,6 +87,7 @@ We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor
 + Het nieuwe objectattribuut `b3_h_gebouw` wordt berekend als `b3_z_max - b3_z_maaiveld`. Hierbij is `b3_z_max` de hoogste waarde over alle dakvlakken.
 + Het nieuwe attribuut `b3_gebouwpositie` geeft aan hoe een gebouw ten opzichte van de omliggende gebouwen staat.
 + Het nieuwe attribuut `b3_aantal_vbo` geeft het aantal verblijfsobjecten (`vbo`) met een woonfunctie per BAG-pand.
++ Een nieuwe webpagina [status.3dbag.nl](https://status.3dbag.nl) die de huidige status van al onze diensten weergeeft en aanvullende informatie biedt over lopende incidenten.
 
 #### Bekende problemen
 + De OBJ-bestanden bevatten geen materiaalkleuren.
