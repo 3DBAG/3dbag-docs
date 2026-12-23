@@ -69,18 +69,18 @@ Als alternatief kun je de lagen met QGIS importeren: open `Database` -> `DB Mana
 
 ## GeoPackage data dump bestand
 Bij het werken met de gecomprimeerde GeoPackage-bestanden is het niet strikt nodig ze uit te pakken.
-GDAL ondersteunt [virtuele bestandssystemen](https://gdal.org/en/stable/user/virtual_file_systems.html#vsigzip-gzipped-file), waarmee de inhoud van de gecomprimeerde .gpkg benaderd kan worden zonder het bestand eerst uit te pakken.
-Het GeoPackage met de volledige 3DBAG (het data dump bestand) is gecomprimeerd met gzip (`.gpkg.gz`), wat GDAL leest via het `/vsigzip/` virtuele bestandssysteem.
-Let op: gzip ondersteunt geen random access, dus bewerkingen die door het bestand moeten zoeken kunnen langzamer zijn dan op een uitgepakt bestand.
+GDAL ondersteunt [virtuele bestandssystemen](https://gdal.org/en/stable/user/virtual_file_systems.html#vsizip-zip-archives), waarmee je de inhoud van de gecomprimeerde .gpkg kunt benaderen zonder het bestand eerst uit te pakken.
+Het GeoPackage met de volledige 3DBAG (het data dump bestand) is gecomprimeerd als een [Seek-Optimized ZIP (SOZip)](https://gdal.org/en/stable/user/virtual_file_systems.html#sozip-intro)-bestand (`.gpkg.zip`), dat GDAL leest via het `/vsizip/` virtuele bestandssysteem.
+SOZip ondersteunt willekeurige toegang tot het archief, zodat je het bestand direct kunt doorzoeken. Hiervoor is GDAL 3.7 of nieuwer nodig.
 
 Een voorbeeld van een GDAL-commando om het gecomprimeerde Nederlandse GeoPackage te benaderen:
 
-`ogrinfo -so -al /vsigzip/3dbag_nl.gpkg.gz`
+`ogrinfo -so -al /vsizip/3dbag_nl.gpkg.zip`
 
 De gecomprimeerde GeoPackage-bestanden kunnen direct in een PostgreSQL-database geïmporteerd worden met [GDAL](https://gdal.org) en meer specifiek de [ogr2ogr](https://gdal.org/programs/ogr2ogr.html)-tool. Hier is een voorbeeld:
 
 ```sh
-PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsigzip/3dbag_nl.gpkg.gz"
+PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsizip/3dbag_nl.gpkg.zip"
 ```
 
 ## GeoPackage in 3D in QGIS

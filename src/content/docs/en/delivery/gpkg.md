@@ -70,18 +70,18 @@ Alternatively, you can import the layers with QGIS: open `Database` -> `DB Manag
 
 ## GeoPackage data dump file
 When working with the compressed GeoPackage files, it is not strictly necessary to decompress them.
-GDAL supports [virtual file systems](https://gdal.org/en/stable/user/virtual_file_systems.html#vsigzip-gzipped-file), which allows to access the contents of the compressed .gpkg without decompressing the file first.
-The GeoPackage that contains the entire 3DBAG (the data dump file) is compressed with gzip (`.gpkg.gz`), which GDAL reads through the `/vsigzip/` virtual file system.
-Note that gzip does not support random access, so operations that need to seek through the file can be slower than on a decompressed file.
+GDAL supports [virtual file systems](https://gdal.org/en/stable/user/virtual_file_systems.html#vsizip-zip-archives), which allows access to the contents of the compressed .gpkg without decompressing the file first.
+The GeoPackage that contains the entire 3DBAG (the data dump file) is compressed as a [Seek-Optimized ZIP (SOZip)](https://gdal.org/en/stable/user/virtual_file_systems.html#sozip-intro) file (`.gpkg.zip`), which GDAL reads through the `/vsizip/` virtual file system.
+SOZip supports random access to the archive, so you can query the file directly. This requires GDAL 3.7 or newer.
 
 An example GDAL command for accessing the compressed Netherlands GeoPackage:
 
-`ogrinfo -so -al /vsigzip/3dbag_nl.gpkg.gz`
+`ogrinfo -so -al /vsizip/3dbag_nl.gpkg.zip`
 
 The compressed GeoPackage files can be imported directly to a PostgreSQL database using [GDAL](https://gdal.org) and more specifically the [ogr2ogr](https://gdal.org/programs/ogr2ogr.html) tool. Here is an example:
 
 ```sh
-PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsigzip/3dbag_nl.gpkg.gz"
+PG_USE_COPY=YES OGR_TRUNCATE=YES ogr2ogr -gt 65536 -lco SPATIAL_INDEX=NONE -f PostgreSQL PG:"dbname=<DATABASE> port=<PORT> host=<HOST> user=<USER> active_schema=<SCHEMA> password=<PASSWORD>" "/vsizip/3dbag_nl.gpkg.zip"
 ```
 
 ## GeoPackage in 3D in QGIS
