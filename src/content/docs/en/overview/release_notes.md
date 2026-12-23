@@ -64,7 +64,7 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + Removed the GeoPackage-only attributes `b3_dd_id`, `b3_pand_deel_id` and `labels`.
 + New service-endpoints: api.3dbag.nl/latest/wfs, https://api.3dbag.nl/latest/wms, and https://api.3dbag.nl/latest/features
 + Previous releases have moved from `data.3dbag.nl` to `archive.3dbag.nl`. You can find them on the [downloads page](https://3dbag.nl/en/viewer?download=archive). Old links still work for now as well.
-+ 
+
 #### Added
 + More up-to-date buildings by using AHN6 data where it is available (roughly north of the river Waal).
   + New attributes: `b3_mutatie_ahn5_ahn6`, `b3_nodata_fractie_ahn6`, `b3_nodata_radius_ahn6` and `b3_puntdichtheid_ahn6`.
@@ -88,7 +88,7 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + New object-level attribute `b3_h_gebouw`, computed as `b3_z_max - b3_z_maaiveld`, where `b3_z_max` is the highest roof elevation across all roof surfaces.
 + New attribute `b3_gebouwpositie` indicating the position of a building relative to its neighbours.
 + The new attribute `b3_aantal_vbo` gives the number of units (`vbo`) registered for residential use in each BAG building.
-+ A nieuw webpage [status.3dbag.nl](https://status.3dbag.nl) that reports the current state of all our services and provides additional information about ongoing incidents.
++ A new webpage [status.3dbag.nl](https://status.3dbag.nl) that reports the current state of all our services and provides additional information about ongoing incidents.
 
 #### Known issues
 + The OBJ output does not have material colours.
