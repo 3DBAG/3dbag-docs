@@ -1,5 +1,5 @@
 ---
-title: Datalagen
+title: Datamodellering
 ---
 
 ![3dbag_layers](../images/3d_bag_layers_nl.png)

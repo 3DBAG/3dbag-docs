@@ -88,7 +88,7 @@ export default defineConfig({
 					translations: { nl: 'Dataschema' },
 					items: [
 						{ label: 'General Concepts', translations: { nl: 'Algemene concepten' }, slug: 'schema/concepts' },
-						{ label: 'Data Layers', translations: { nl: 'Datalagen' }, slug: 'schema/layers' },
+						{ label: 'Data Modelling', translations: { nl: 'Datamodellering' }, slug: 'schema/layers' },
 						{ label: 'Data Attributes', translations: { nl: 'Data-attributen' }, slug: 'schema/attributes' },
 					],
 				},
