@@ -6,9 +6,22 @@ Webservices maken het mogelijk om via een URL precies te specificeren welke mode
 
 De 2D webservices worden ondersteund door alle grote GIS-softwarepakketten. Ze leveren direct de [2D lagen](../../schema/layers/) van de 3DBAG - de 2D-projecties van de dakvlakken met hun hoogte-attributen - en een tegelindex die overeenkomt met de 3DBAG-tegels die in verschillende formaten gedownload kunnen worden. De 2D lagen zijn alleen via deze webservices beschikbaar.
 
-Daarnaast kan de 3D API gebruikt worden om 3DBAG-gebouwen met hun 3D-geometrie en alle beschikbare attributen op te halen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
+Daarnaast kan de 3D Features API gebruikt worden om 3DBAG-gebouwen met hun 3D-geometrie en alle beschikbare attributen op te halen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
 
 De links naar de webservices vind je op de 3DBAG [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
+
+
+## Nieuwe service-URL's
+
+| Service | Huidige editie |
+| --- | --- |
+| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+Gebruik deze URL's in QGIS of je applicatie om nieuwe releases te volgen. Gebruik gekwalificeerde namen zoals `typeNames=BAG3D:lod12` en `layers=BAG3D:lod12`. Het capabilities-document vermeldt de actieve editie. Om die expliciet te selecteren, vervang je `latest` door de identificatie ervan, bijvoorbeeld `v20261215`. Alleen de actieve editie is via deze live services beschikbaar.
+
+**Migratieperiode.** Oude WFS- en WMS-adressen op `data.3dbag.nl/api/` verwijzen tijdelijk door naar de huidige editie. Vervang `/ows` door de juiste service-URL hierboven. Werk POST-clients direct bij, omdat sommige geen HTTP 307-redirects volgen. Niet-geversioneerde Features-verzoeken op `api.3dbag.nl` verwijzen tijdelijk door naar de gearchiveerde **v20250903**-API. Schakel over naar `/latest/features` voor actuele data. Na de overgangsperiode retourneren de oude adressen HTTP 410.
 
 
 ## 2D webservices
@@ -55,15 +68,15 @@ De video verwijst ook naar de [PDOK services plugin](https://plugins.qgis.org/pl
 ## 3D webservices
 ### 3D Features API
 
-In tegenstelling tot de 2D webservices hierboven levert de 3D Features API 3D-geometrieën. Je kunt er [een enkel gebouw](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) mee ophalen (met de BAG `identificatie`-code) of [alle gebouwen binnen een bepaalde bounding box](https://api.3dbag.nl/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) met alle beschikbare attributen in [CityJSONFeature-objecten](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
+In tegenstelling tot de 2D webservices hierboven levert de 3D Features API 3D-geometrieën. Je kunt er [een enkel gebouw](https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568) mee ophalen (met de BAG `identificatie`-code) of [alle gebouwen binnen een bepaalde bounding box](https://api.3dbag.nl/latest/features/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) met alle beschikbare attributen in [CityJSONFeature-objecten](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
 
- De 3D API retourneert een reeks CityJSONFeature-objecten die met het onderstaande Python-fragment in een [CityJSONSeq](https://www.cityjson.org/cityjsonseq/)-bestand met de extensie `city.jsonl` opgeslagen kunnen worden:
+ De 3D Features API retourneert een reeks CityJSONFeature-objecten die met het onderstaande Python-fragment in een [CityJSONSeq](https://www.cityjson.org/cityjsonseq/)-bestand met de extensie `city.jsonl` opgeslagen kunnen worden:
 
 ```python
 import urllib.request
 import json
 
-myurl = "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568"
+myurl = "https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568"
 with urllib.request.urlopen(myurl) as response:
 
     j = json.loads(response.read().decode('utf-8'))
@@ -86,7 +99,7 @@ Let op: voor verzoeken die meer dan 10 gebouwen retourneren, pagineert de 3D Fea
 
 De 3D Features API is momenteel niet OGC-compliant, maar het is ons doel om in een latere release volledig compliant te zijn met de [OGC API Features-specificatie](https://ogcapi.ogc.org/features/). Op dit moment is het enige ondersteunde CRS Amersfoort / RD New + NAP-hoogte (EPSG:7415).
 
-Het endpoint van de 3D Features API vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Meer informatie over de beschikbare API-endpoints staat op de [ingebedde documentatiepagina](https://api.3dbag.nl/api.html).
+Het endpoint van de 3D Features API vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Meer informatie over de beschikbare API-endpoints staat op de [ingebedde documentatiepagina](https://api.3dbag.nl/latest/features/api.html).
 
 ### 3D Tiles
 

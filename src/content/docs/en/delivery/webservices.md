@@ -6,7 +6,7 @@ Webservices make it possible to specify via a URL exactly which models to downlo
 
 The 2D webservices are supported by all major GIS software packages. They directly serve the [2D layers](../../schema/layers/) of the 3DBAG - the 2D projections of the roof surfaces with their height attributes - and a tile index that corresponds to the 3DBAG tiles that are available for download in various formats. The 2D layers are only available through these webservices.
 
-Additionally, the 3D API can be used to retrieve 3DBAG buildings with their 3D geometry and all the available attributes in the [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) format.
+Additionally, the 3D Features API can be used to retrieve 3DBAG buildings with their 3D geometry and all the available attributes in the [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) format.
 
 You can find the webservice links on the 3DBAG [downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
@@ -67,7 +67,7 @@ The video also refers to the [PDOK services plugin](https://plugins.qgis.org/plu
 ## 3D services
 ### 3D Features API
 
-As opposed to the 2D webservices described above, the 3D Features API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nllatest/features/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
+As opposed to the 2D webservices described above, the 3D Features API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nl/latest/features/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
 
  The 3D Features API returns a sequence of CityJSONFeature objects which can be saved in a [CityJSONSeq](https://www.cityjson.org/cityjsonseq/) file with the `city.jsonl` extension, using the Python snippet below:
 
