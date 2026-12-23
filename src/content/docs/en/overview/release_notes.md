@@ -14,7 +14,8 @@ This release brings several major improvements to 3DBAG. The new AHN6 point clou
 
 From this release onwards, the endpoints of all our services change. The old endpoints will remain available until <strong style="color:var(--sl-color-red)">31 January 2027</strong>; after that date they will return HTTP 410.
 
-| Service | Old endpoints (`v20250903`, <span style="color:var(--sl-color-red); font-size: smaller; font-style: italic;">deprecated after 31.01.27</span>) | New endpoints (`latest` = `v20261215`) |
+| | Old endpoints <span style="color:var(--sl-color-red); font-size: smaller; font-style: italic;">deprecated after 31.01.27</span> | New endpoints |
+| Release | `v20250903` | `latest` = `v20261215` |
 | --- | --- | --- |
 | WFS | [~~https://data.3dbag.nl/api/BAG3D/wfs~~](https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
 | WMS | [~~https://data.3dbag.nl/api/BAG3D/wms~~](https://data.3dbag.nl/api/BAG3D/wms?service=WMS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
