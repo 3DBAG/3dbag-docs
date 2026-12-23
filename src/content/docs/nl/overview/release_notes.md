@@ -48,6 +48,9 @@ Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. 
 Financiering door RVO, RIVM, Geonovum en het Kadaster heeft deze nieuwe 3DBAG release mogelijk gemaakt als onderdeel van het [3DBAG-innovatieplatform](https://innovation.3dbag.nl).
 De functionaliteit voor de modellering van overbouw en de verbeteringen in de geometrische validiteit zijn mogelijk gemaakt door het Innovatiebudget Digitale Overheid 2025 en gerealiseerd in samenwerking met de partners van het 3DBAG-innovatieplatform.
 De gemeente Amsterdam (ook partner van het 3DBAG-innovatieplatform) heeft straatniveau-lidardata ingekocht onder de voorwaarde dat het eigendom van deze data bij de gemeente blijft. Hierdoor kon de data worden ingezet voor dit innovatieproject. Dankzij aanvullende financiering door de gemeente Amsterdam kan het gebruik van straatlidar-data voor het modelleren van onderdoorgangen als standaardfunctionaliteit worden opgenomen in de 3DBAG-reconstructiepijplijn. Dit maakt het mogelijk dat in de toekomst ook andere organisaties straatniveau-lidardata kunnen gebruiken als invoer voor de reconstructie van onderdoorgangen.
+### 3DBAG Status
+
+In deze release introduceren we ook [status.3dbag.nl](https://status.3dbag.nl), een statuspagina die de huidige status van al onze diensten weergeeft en aanvullende informatie biedt over lopende incidenten.
 
 ### Tot slot
 

@@ -50,6 +50,10 @@ RVO, RIVM, Geonovum and Kadaster funded this release through the [3DBAG Innovati
 
 The City of Amsterdam purchased street-level lidar data on the condition that it would retain ownership of the data. This allowed us to use the data for this project. Additional funding from the city enables us to make street-level lidar a standard input for modelling underpasses in the 3DBAG reconstruction pipeline. In future, other organisations will also be able to use their own street-level lidar data to reconstruct underpasses.
 
+### 3DBAG Status
+
+This release also introduces [status.3dbag.nl](https://status.3dbag.nl), a status page that reports the current state of all our services and provides additional information about ongoing incidents.
+
 ### Closing notes
 
 We generate 3DBAG entirely with [open source software](https://github.com/3DBAG). For this release, we used version 1.1.0-beta-2 of our building reconstruction software [*roofer*](https://innovation.3dbag.nl/roofer/). If you’d like to use the 3DBAG software or contribute to 3DBAG, join us on [Zulip](https://3dbag.zulipchat.com).
