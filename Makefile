@@ -1,31 +1,25 @@
-.PHONY: help venv install clean build serve_en serve_nl deploy-dev
+.PHONY: help setup gen build serve preview clean
 
 setup: ## Install the dependencies
 	uv sync
+	npm install
 
-clean: ## Clean generated files
-	rm -rf generated
+PYTHON ?= uv run
 
-build: ## Build documentation
-	uv run scripts/generate_layers_docs.py . "nl"
-	uv run scripts/generate_layers_docs.py . "en"
-	uv run scripts/generate_attribute_doc.py --lang "nl" --root .
-	uv run scripts/generate_attribute_doc.py --lang "en" --root .
-	uv run mkdocs build -f config/en/mkdocs.yml
-	uv run mkdocs build -f config/nl/mkdocs.yml
-	rm -rf generated/images_common
-	mkdir generated/images_common
-	cp images_common/* generated/images_common/
-	mkdir -p generated
-	cp includes/CNAME generated/ 2>/dev/null || true
-	cp includes/index.html generated/ 2>/dev/null || true
+gen: ## Generate the attribute and layer documentation pages
+	$(PYTHON) scripts/generate_layers_docs.py . "nl"
+	$(PYTHON) scripts/generate_layers_docs.py . "en"
+	$(PYTHON) scripts/generate_attribute_doc.py --lang "nl" --root .
+	$(PYTHON) scripts/generate_attribute_doc.py --lang "en" --root .
 
-serve_en: ## Serve documentation locally
-	uv run mkdocs serve -f config/en/mkdocs.yml
+build: gen ## Build the static site into ./dist
+	npm run build
 
-serve_nl: ## Serve documentation locally
-	uv run mkdocs serve -f config/nl/mkdocs.yml
+serve: gen ## Serve the site locally (live-reloaded) at http://localhost:4321
+	npm run dev
 
-deploy-dev: build ## Build and prepare for deployment
-	@echo "Documentation built in ./generated directory"
-	@echo "Ready for deployment to gh-pages"
+preview: build ## Build and serve the built site (needed to test search)
+	npm run preview
+
+clean: ## Remove the build output
+	rm -rf dist
