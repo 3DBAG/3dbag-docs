@@ -2,9 +2,11 @@
 title: Release Notes
 ---
 
-## 2026.12.22
+## 2026.12.15
 
-*Release date: 22 December 2026*
+*Release date: 23 December 2026*
+
+🎄 Season's greetings from the 3DBAG team - and a little gift: the new `v20261215` release!
 
 This release brings several major improvements to 3DBAG. The new AHN6 point cloud gives us more up-to-date building models. We now model building overhangs in LoD2.2, and we’ve completely redesigned the 3dbag.nl website. We’ve also substantially improved the geometric validity of the models and increased the level of detail, so features such as dormers are more clearly defined. New attributes include `b3_gebouwpositie`, which lets you distinguish, for example, between end-of-terrace and mid-terrace houses, and `b3_h_gebouw`, which is the height of the building calculated by subtracting the ground elevation from the maximum roof elevation.
 
@@ -28,6 +30,20 @@ The City of Amsterdam purchased street-level lidar data on the condition that it
 
 This release contains 11 284 925 BAG objects, of which 11 044 912 have a 3D model. Of the LoD2.2 geometries, 99.96% are geometrically valid.
 
+### New Service Endpoints
+
+From this release onwards, the endpoints of all our services change significantly:
+
+| Service | Current edition |
+| --- | --- |
+| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+These endpoints always serve the latest release. Use them in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability until your application is ready for the latest one, replace `latest` with that edition's identifier, for example `v20261215`. 
+
+After each release, the endpoints of the previous release will remain available for a grace period of about one month, so that applications can be updated in time. If you would like to be informed in time about new releases and the grace period, please subscribe to our [newsletter](../../contact/). For version `v20250903`, the grace period lasts until **the end of January 2027**.
+
 ### Closing notes
 
 We generate 3DBAG entirely with [open source software](https://github.com/3DBAG). For this release, we used version 1.1.0-beta-2 of our building reconstruction software [*roofer*](https://innovation.3dbag.nl/roofer/). If you’d like to use the 3DBAG software or contribute to 3DBAG, join us on [Zulip](https://3dbag.zulipchat.com).
@@ -38,7 +54,7 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + Fixed bugs that could assign a wrong elevation to a roof part (this sometimes led to extreme heights in the past).
 + Updated the model for estimating the number of floors (`b3_bouwlagen`).
 + Changed the [structure of the GPKG files](../../delivery/gpkg/).
-+ Improved performance of the 3DBAG API.
++ Improved performance of the 3D Features API.
 + Fixed incorrect area attributes for roof surfaces with holes.
 + Renamed `b3_h_*` to `b3_z_*` to clarify that these are elevations and not heights.
 + Renamed `on_footprint_edge` to `b3_op_bag_lijnstuk` and added it to the documentation.
@@ -73,6 +89,7 @@ We generate 3DBAG entirely with [open source software](https://github.com/3DBAG)
 + The OBJ output does not have material colors.
 + `b3_aantal_vbo` only counts units registered for residential use.
 + `b3_overbouw_is_doorgang` is still experimental and not always accurate.
+
 
 ## 2025.09.03
 

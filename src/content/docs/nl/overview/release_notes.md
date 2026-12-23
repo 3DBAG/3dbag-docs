@@ -2,9 +2,11 @@
 title: Release-opmerkingen
 ---
 
-## 2026.12.22
+## 2026.12.15
 
-*Publicatiedatum: 22 december 2026*
+*Publicatiedatum: 23 december 2026*
+
+🎄 Fijne feestdagen van het 3DBAG-team - en een klein cadeautje: de nieuwe `v20261215`-release!
 
 Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dankzij het gebruik van de nieuwe AHN6-puntenwolk zijn de gebouwmodellen actueler. Daarnaast wordt overbouw nu gemodelleerd in de LoD2.2-geometrieën en is de website 3dbag.nl volledig vernieuwd. Ook is de geometrische validiteit sterk verbeterd en is het detailniveau verhoogd, waardoor onder andere dakkapellen beter worden weergegeven. Verder zijn er nieuwe attributen toegevoegd, zoals `b3_gebouwpositie`, waarmee onder meer onderscheid kan worden gemaakt tussen hoek- en tussenwoningen, en `b3_h_gebouw`, de hoogte van het gebouw, berekend door de maaiveldhoogte af te trekken van de maximale dakhoogte.
 
@@ -24,6 +26,20 @@ De gemeente Amsterdam (ook partner van het 3DBAG-innovatieplatform) heeft straat
 
 ### Compleetheid en Geometrische validiteit
 Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96%.
+
+### Nieuwe service-endpoints
+
+Vanaf deze release veranderen de endpoints van al onze services aanzienlijk:
+
+| Service | Huidige editie |
+| --- | --- |
+| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
+
+Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/). Voor versie `v20250903` duurt de overgangsperiode tot **eind januari 2027**.
 
 ### Tot slot
 
