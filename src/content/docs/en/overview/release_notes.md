@@ -12,19 +12,19 @@ This release brings several major improvements to 3DBAG. The new AHN6 point clou
 
 ### New Service Endpoints
 
-From this release onwards, the endpoints of all our services change. The old addresses keep serving the previous edition until the end of the grace period:
+From this release onwards, the endpoints of all our services change. The old endpoints will remain available until <strong style="color:var(--sl-color-red)">31 January 2027</strong>; after that date they will return HTTP 410.
 
-| Service | Old Endpoints (`v20250903`,  <strong style="color:var(--sl-color-red)">available until 31.01.2027</strong>) | New Endpoints (`latest` = `v20261215`) |
+| Service | Old endpoints (`v20250903`) | New endpoints (`latest` = `v20261215`) |
 | --- | --- | --- |
 | WFS | [https://data.3dbag.nl/api/BAG3D/wfs](https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
 | WMS | [https://data.3dbag.nl/api/BAG3D/wms](https://data.3dbag.nl/api/BAG3D/wms?service=WMS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
 | 3D Features API | [https://api.3dbag.nl/collections/pand/items](https://api.3dbag.nl/collections/pand/items) | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
 
-The grace period is the period after a release during which the previous edition remains available, normally about one month. For `v20250903` it ends on <strong style="color:var(--sl-color-red)">31 January 2027</strong>; after that date the old addresses return HTTP 410. The old addresses redirect to the archive of `v20250903`, while the `latest` endpoints always serve the most recent edition (`v20261215` as of this release).
+The grace period of about one month applies to every release. During that period both editions remain available: the `latest` endpoints always serve the most recent edition (`v20261215` as of this release), while the previous edition (`v20250903`) can still be reached through the old endpoints above, which redirect to its archive.
 
-Use the `latest` endpoints in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability, replace `latest` with an edition identifier, for example `v20261215`.
+We recommend using the `latest` endpoints in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability, replace `latest` with an edition identifier, for example `v20261215`.
 
-Please update your application before the end of the grace period. If you would like to be informed about new releases and the grace period, subscribe to our [newsletter](../../contact/#mail--newsletter).
+Please update your application before the end of the grace period. If you would like to be informed about new releases, the deprecation of older releases and their grace periods, subscribe to our [newsletter](../../contact/#mail--newsletter).
 
 ### Building overhangs
 

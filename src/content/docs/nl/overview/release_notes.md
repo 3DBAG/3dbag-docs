@@ -12,19 +12,19 @@ Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dank
 
 ### Nieuwe service-endpoints
 
-Vanaf deze release veranderen de endpoints van al onze services. De oude adressen leveren de vorige editie tot het einde van de overgangsperiode:
+Vanaf deze release veranderen de endpoints van al onze services. De oude endpoints blijven beschikbaar tot <strong style="color:var(--sl-color-red)">31 januari 2027</strong>; daarna retourneren ze HTTP 410.
 
-| Service | Oude endpoints (`v20250903`, <strong style="color:var(--sl-color-red)">beschikbaar tot 31.01.2027</strong>) | Nieuwe endpoints (`latest` = `v20261215`) |
+| Service | Oude endpoints (`v20250903`) | Nieuwe endpoints (`latest` = `v20261215`) |
 | --- | --- | --- |
 | WFS | [https://data.3dbag.nl/api/BAG3D/wfs](https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
 | WMS | [https://data.3dbag.nl/api/BAG3D/wms](https://data.3dbag.nl/api/BAG3D/wms?service=WMS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
 | 3D Features API | [https://api.3dbag.nl/collections/pand/items](https://api.3dbag.nl/collections/pand/items) | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
 
-De overgangsperiode is de periode na een release waarin de vorige editie beschikbaar blijft, normaal ongeveer een maand. Voor `v20250903` eindigt die op <strong style="color:var(--sl-color-red)">31 januari 2027</strong>; daarna retourneren de oude adressen HTTP 410. De oude adressen verwijzen door naar het archief van `v20250903`, terwijl de `latest`-endpoints altijd de meest recente editie leveren (vanaf deze release `v20261215`).
+De overgangsperiode van ongeveer een maand geldt voor elke release. In die periode blijven beide edities beschikbaar: de `latest`-endpoints leveren altijd de meest recente editie (`v20261215` vanaf deze release), terwijl de vorige editie (`v20250903`) bereikbaar blijft via de oude endpoints hierboven, die doorverwijzen naar het archief ervan.
 
-Gebruik de `latest`-endpoints in je toepassing alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit, vervang dan `latest` door een editie-identificatie, bijvoorbeeld `v20261215`.
+We raden je aan de `latest`-endpoints in je toepassing alleen te gebruiken als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit, vervang dan `latest` door een editie-identificatie, bijvoorbeeld `v20261215`.
 
-Werk je toepassing bij voordat de overgangsperiode voorbij is. Wil je op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
+Werk je toepassing bij voordat de overgangsperiode voorbij is. Wil je op de hoogte blijven van nieuwe releases, het uitfaseren van oudere releases en de bijbehorende overgangsperiodes, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
 
 ### Overbouw
 
