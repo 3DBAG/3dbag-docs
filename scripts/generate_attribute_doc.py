@@ -154,11 +154,9 @@ def tiles_entries(name: str) -> list[tuple[str, str, str]]:
 def create_formats_table(attribute_name: str, lang: DocumentationLanguage) -> Optional[str]:
     """Create the data format availability table for an attribute."""
     if lang == DocumentationLanguage.EN:
-        format_header, property_header, value_header = "Data Format", "Property", "Value"
-        location_label, type_label = "Locations", "Data Type"
+        headers = ["Data Format", "Locations", "Data Type"]
     else:
-        format_header, property_header, value_header = "Bestandsformaat", "Eigenschap", "Waarde"
-        location_label, type_label = "Locaties", "Datatype"
+        headers = ["Bestandsformaat", "Locaties", "Datatype"]
 
     location_type_labels = LOCATION_TYPE_LABELS[lang]
     table_content = []
@@ -171,19 +169,23 @@ def create_formats_table(attribute_name: str, lang: DocumentationLanguage) -> Op
     ]
 
     for format_name, entries in format_entries:
+        # Group locations that share a location type and data type, so each
+        # format gets one row per combination instead of two rows per entry.
+        grouped: dict[tuple[str, str], list[str]] = {}
         for location_type, location, data_type in entries:
-            location_type_label = location_type_labels[location_type]
+            label = location_type_labels[location_type]
+            grouped.setdefault((label, data_type), []).append(location)
+        for (label, data_type), locations in grouped.items():
             table_content.append(
-                [format_name, location_label, f"{location_type_label}: {location}"]
+                [format_name, f"{label}: {', '.join(locations)}", data_type]
             )
-            table_content.append([format_name, type_label, data_type])
 
     if not table_content:
         return None
 
     return tabulate(
         table_content,
-        headers=[format_header, property_header, value_header],
+        headers=headers,
         tablefmt=TABLE_FORMAT,
     )
 
@@ -219,10 +221,14 @@ def write_header(lang: DocumentationLanguage) -> str:
     """Generate the document header."""
     if lang == DocumentationLanguage.EN:
         title = "Data Attributes"
-        schema_text = "This is a list of all 3DBAG attributes"
+        schema_text = ("This is a list of all 3DBAG attributes. Attributes prefixed with `b3_` "
+                       "are specific to the 3DBAG. For each attribute, the tables below list "
+                       "its properties and the formats in which it is available")
     else:
         title = "Data Attributen"
-        schema_text = "Dit is een lijst van alle 3DBAG attributen"
+        schema_text = ("Dit is een lijst van alle 3DBAG-attributen. Attributen met het voorvoegsel "
+                       "`b3_` zijn specifiek voor de 3DBAG. Per attribuut geven de tabellen hieronder "
+                       "de eigenschappen en de formaten waarin het beschikbaar is")
     return (
             f"---" + DOUBLE_NEWLINE +
             f"title: {title}" + DOUBLE_NEWLINE +
