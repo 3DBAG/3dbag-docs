@@ -8,20 +8,12 @@ The 2D webservices are supported by all major GIS software packages. They direct
 
 Additionally, the 3D Features API can be used to retrieve 3DBAG buildings with their 3D geometry and all the available attributes in the [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) format.
 
-You can find the webservice links on the 3DBAG [downloads page](https://3dbag.nl/en/viewer?download=webservices).
+:::note[New service endpoints and migration period]
 
+From release `v20261215` the endpoints of our services have changed significantly. You can see the new endpoints in our [downloads page](https://3dbag.nl/en/viewer?download=webservices). These endpoints always serve the latest release. Use them in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability until your application is ready for the latest one, replace `latest` with that edition's identifier, for example `v20261215`. 
 
-## New service URLs
-
-| Service | Current edition |
-| --- | --- |
-| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
-| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
-| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
-
-Use these URLs in QGIS or your application to follow new releases. Use qualified names such as `typeNames=BAG3D:lod12` and `layers=BAG3D:lod12`. The capabilities document lists the active edition. To select it explicitly, replace `latest` with its identifier, for example `v20261215`. Only the active edition is available through these live services.
-
-**Migration period.** Old WFS and WMS addresses on `data.3dbag.nl/api/` temporarily redirect to the current edition. Replace `/ows` with the appropriate service URL above. Update POST clients directly because some do not follow HTTP 307 redirects. Unversioned Features requests on `api.3dbag.nl` temporarily redirect to the archived **v20250903** API. Switch to `/latest/features` for current data. After the grace period the old addresses will return HTTP 410.
+After each release, the endpoints of the previous release will remain available for a grace period of about one month, so that applications can be updated in time. If you would like to be informed in time about new releases and the grace period, please subscribe to our [newsletter](../../contact/).
+:::
 
 ## 2D webservices
 
@@ -54,7 +46,7 @@ The [Web Map Service](https://www.ogc.org/standards/wms) (WMS) is an Open Geospa
 
 The 3DBAG WMS implements **WMS 1.3.0** and offers the same layers as the WFS (`BAG3D:lod12`, `BAG3D:lod13`, `BAG3D:lod22`, `BAG3D:multisurface`, `BAG3D:tiles`), rendered as images in EPSG:28992.
 
-The endpoint can be found on our [sownloads page](https://3dbag.nl/en/viewer?download=webservices).
+The endpoint can be found on our [downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 ### 2D webservices in QGIS
 
@@ -63,6 +55,7 @@ The endpoint can be found on our [sownloads page](https://3dbag.nl/en/viewer?dow
 Both services can be added via **Layer → Add Layer → Add WFS Layer** and **Add WMS/WMTS Layer**. The data is in EPSG:28992; if your project uses another CRS, make sure on-the-fly reprojection is enabled.
 
 The video also refers to the [PDOK services plugin](https://plugins.qgis.org/plugins/pdokservicesplugin/), which is very handy for loading base layers.
+
 
 ## 3D services
 ### 3D Features API

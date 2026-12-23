@@ -8,20 +8,12 @@ De 2D webservices worden ondersteund door alle grote GIS-softwarepakketten. Ze l
 
 Daarnaast kan de 3D Features API gebruikt worden om 3DBAG-gebouwen met hun 3D-geometrie en alle beschikbare attributen op te halen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
 
-De links naar de webservices vind je op de 3DBAG [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
 
+:::note[Nieuwe service-endpoints en migratieperiode]
+Vanaf release `v20261215` zijn de endpoints van onze services aanzienlijk veranderd. De nieuwe endpoints vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing daarom alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
 
-## Nieuwe service-URL's
-
-| Service | Huidige editie |
-| --- | --- |
-| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
-| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
-| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
-
-Gebruik deze URL's in QGIS of je applicatie om nieuwe releases te volgen. Gebruik gekwalificeerde namen zoals `typeNames=BAG3D:lod12` en `layers=BAG3D:lod12`. Het capabilities-document vermeldt de actieve editie. Om die expliciet te selecteren, vervang je `latest` door de identificatie ervan, bijvoorbeeld `v20261215`. Alleen de actieve editie is via deze live services beschikbaar.
-
-**Migratieperiode.** Oude WFS- en WMS-adressen op `data.3dbag.nl/api/` verwijzen tijdelijk door naar de huidige editie. Vervang `/ows` door de juiste service-URL hierboven. Werk POST-clients direct bij, omdat sommige geen HTTP 307-redirects volgen. Niet-geversioneerde Features-verzoeken op `api.3dbag.nl` verwijzen tijdelijk door naar de gearchiveerde **v20250903**-API. Schakel over naar `/latest/features` voor actuele data. Na de overgangsperiode retourneren de oude adressen HTTP 410.
+Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/).
+:::
 
 
 ## 2D webservices
@@ -107,7 +99,7 @@ Het endpoint van de 3D Features API vind je op onze [Downloads-pagina](https://3
 We gebruiken 3D Tiles om de gebouwmodellen naar onze 3D Viewer te streamen en stellen dezelfde set 3D Tiles ook beschikbaar voor extern gebruik.
 
 De drie LoDs (LoD1.2, LoD1.3, LoD2.2) worden als aparte tegelsets aangeboden.
-De tegelsets zijn beschikbaar op `https://data.3dbag.nl/<version>/cesium3dtiles/<lod>/tileset.json`, waarbij `<version>` de releaseversie is die in de download-URL's gebruikt wordt (bijv. `v20250903`) en `<lod>` `lod12`, `lod13` of `lod22` is. De link naar de tegelsets vind je ook op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
+De link naar de tegelsets vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices).
 
 Het gebruik is momenteel niet beperkt, maar dit kan in de toekomst veranderen.
 De [Copyright notice](../../copyright/) is verplicht.
