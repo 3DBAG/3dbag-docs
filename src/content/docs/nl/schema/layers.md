@@ -10,8 +10,8 @@ Om een nauwkeurig model te maken van de <span style="color:#24a1c8ff">**bovengro
 
 Van de bovengrondse delen genereren we vervolgens de 3D-modellen in LoD1.2, 1.3 en 2.2. De gebouwvoetafdrukken worden in de meeste formaten als een LoD0-laag aangeboden, of in de `pand`-laag in het GeoPackage. Door dit afsnijden van ondergrondse delen zijn de 3DBAG-voetafdrukken niet identiek aan de BAG-polygonen.
 
-:::note[b3_kas_warenhuis]
-In het geval van kassen en grote magazijnen snijden we geen delen van het BAG-model af en nemen we de polygoon zoals die is, en genereren we alleen een LoD1.1-blokmodel. Zulke gebouwen hebben dus alleen een LoD1.1-model. Dit model is beschikbaar in alle LoD-lagen van 3DBAG en het gebouw is gemarkeerd met de attribuutwaarde [`b3_kas_warenhuis`](../attributes/#b3_kas_warenhuis)` = true`.
+:::note[b3_extrusie=lod11_fallback]
+In het geval van kassen en grote magazijnen snijden we geen delen van het BAG-model af en nemen we de polygoon zoals die is, en genereren we alleen een LoD1.1-blokmodel. Zulke gebouwen hebben dus alleen een LoD1.1-model. Dit model is beschikbaar in alle LoD-lagen van 3DBAG en het gebouw is gemarkeerd met de attribuutwaarde [`b3_extrusie`](../attributes/#b3_extrusie)` = lod11_fallback`.
 :::
 
 Gebouwen waarvoor geen 3D-model kon worden gegenereerd (`b3_extrusie` = `skip`) zijn toch opgenomen in de LoD0-laag, met alleen hun voetafdruk en attributen. Het attribuut [`b3_extrusie`](../attributes/#b3_extrusie) legt vast welke methode voor elk gebouw is gebruikt.
