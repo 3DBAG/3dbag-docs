@@ -2,13 +2,13 @@
 title: Webservices
 ---
 
-Webservices make it possible to specify via a URL exactly which models to download from the 3DBAG. We offer traditional 2D webservices (WFS and WMS) and two 3D web-services; the 3DBAG API and 3D Tiles.
+Webservices make it possible to specify via a URL exactly which models to download from the 3DBAG. We offer traditional 2D webservices (WFS and WMS) and two 3D web-services; the 3D Features API and 3D Tiles.
 
 The 2D webservices are supported by all major GIS software packages. They directly serve the [2D layers](../../schema/layers/) of the 3DBAG - the 2D projections of the roof surfaces with their height attributes - and a tile index that corresponds to the 3DBAG tiles that are available for download in various formats. The 2D layers are only available through these webservices.
 
 Additionally, the 3D API can be used to retrieve 3DBAG buildings with their 3D geometry and all the available attributes in the [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) format.
 
-You can find the webservice links on the 3DBAG [Downloads](https://3dbag.nl/en/download) page.
+You can find the webservice links on the 3DBAG [downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 
 ## New service URLs
@@ -26,7 +26,6 @@ Use these URLs in QGIS or your application to follow new releases. Use qualified
 ## 2D webservices
 
 
-
 ### WFS (2D)
 
 The [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is an Open Geospatial Consortium standard, and it describes how to query, create and modify geospatial data through the internet.
@@ -34,7 +33,7 @@ The [Web Feature Service](https://www.ogc.org/standards/wfs) (WFS) is an Open Ge
 The 3DBAG WFS implements **WFS 2.0.0**. Features are returned in **EPSG:28992 (RD New / Amersfoort)**, as GML 3.2 by default, or as **GeoJSON** on request (`outputFormat=application/json`). The service supports spatial filtering (`bbox`) and limiting/paging results (`count`).
 
 
-The endpoint can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices).
+The endpoint can be found on our [downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 Available layers (with their technical type names):
 
@@ -55,7 +54,7 @@ The [Web Map Service](https://www.ogc.org/standards/wms) (WMS) is an Open Geospa
 
 The 3DBAG WMS implements **WMS 1.3.0** and offers the same layers as the WFS (`BAG3D:lod12`, `BAG3D:lod13`, `BAG3D:lod22`, `BAG3D:multisurface`, `BAG3D:tiles`), rendered as images in EPSG:28992.
 
-The endpoint can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices).
+The endpoint can be found on our [sownloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 ### 2D webservices in QGIS
 
@@ -66,11 +65,11 @@ Both services can be added via **Layer → Add Layer → Add WFS Layer** and **A
 The video also refers to the [PDOK services plugin](https://plugins.qgis.org/plugins/pdokservicesplugin/), which is very handy for loading base layers.
 
 ## 3D services
-### Features API 
+### 3D Features API
 
-As opposed to the 2D webservices described above, the Features API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nl/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
+As opposed to the 2D webservices described above, the 3D Features API returns 3D geometries. It can be used to retrieve [a single building](https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.1655100000500568) (using the BAG `identificatie` code) or [all buildings within a certain bounding box](https://api.3dbag.nllatest/features/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) with all the available attributes in [CityJSONFeature objects](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
 
- The 3D API returns a sequence of CityJSONFeature objects which can be saved in a [CityJSONSeq](https://www.cityjson.org/cityjsonseq/) file with the `city.jsonl` extension, using the Python snippet below:
+ The 3D Features API returns a sequence of CityJSONFeature objects which can be saved in a [CityJSONSeq](https://www.cityjson.org/cityjsonseq/) file with the `city.jsonl` extension, using the Python snippet below:
 
 ```python
 import urllib.request
@@ -95,11 +94,11 @@ If you need your data in CityJSON format, you can convert from CityJSONSeq to Ci
 cat <path-to>output.city.jsonl | cjio stdin save <path-to>output.city.json
 ```
 
-Note: For requests that return more than 10 buildings, the 3DBAG API paginates the results. We recommend using [our script to convert paginated responses into a single CityJSON file](https://github.com/3DBAG/3dbag-scripts/blob/main/api_to_cityjson.py).
+Note: For requests that return more than 10 buildings, the 3D Features API paginates the results. We recommend using [our script to convert paginated responses into a single CityJSON file](https://github.com/3DBAG/3dbag-scripts/blob/main/api_to_cityjson.py).
 
-The 3DBAG API is currently not OGC-compliant, but we aim for full compliance with the [OGC API Features specification](https://ogcapi.ogc.org/features/) in a later release. At the moment the only supported CRS is Amersfoort / RD New + NAP height (EPSG:7415). 
+The 3D Features API is currently not OGC-compliant, but we aim for full compliance with the [OGC API Features specification](https://ogcapi.ogc.org/features/) in a later release. At the moment the only supported CRS is Amersfoort / RD New + NAP height (EPSG:7415). 
 
-The endpoint for the 3DBAG API can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices). More information about the available API endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/api.html). 
+The endpoint for the 3D Features API can be found on our [downloads page](https://3dbag.nl/en/viewer?download=webservices). More information about the available API endpoints can be found on its [embedded documentation page](https://api.3dbag.nl/latest/features/api.html). 
 
 ### 3D Tiles
 
@@ -107,7 +106,7 @@ The endpoint for the 3DBAG API can be found on our [Downloads page](https://3dba
 We use 3D Tiles for streaming the building models into our 3D Viewer and we make the same set of 3D Tiles available for external use too.
 
 The three LoDs (LoD1.2, LoD1.3, LoD2.2) are served as separate tilesets.
-The link to the tilesets can be found on our [Downloads page](https://3dbag.nl/en/viewer?download=webservices).
+The link to the tilesets can be found on our [downloads page](https://3dbag.nl/en/viewer?download=webservices).
 
 The volume of usage is not limited, but this may change in the future.
 The [Copyright notice](../../copyright/) is required.

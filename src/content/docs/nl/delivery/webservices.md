@@ -2,7 +2,7 @@
 title: Webservices
 ---
 
-Webservices maken het mogelijk om via een URL precies te specificeren welke modellen je uit de 3DBAG wilt downloaden. We bieden traditionele 2D webservices (WFS en WMS) en twee 3D webservices: de 3DBAG API en 3D Tiles.
+Webservices maken het mogelijk om via een URL precies te specificeren welke modellen je uit de 3DBAG wilt downloaden. We bieden traditionele 2D webservices (WFS en WMS) en twee 3D webservices: de 3D Features API en 3D Tiles.
 
 De 2D webservices worden ondersteund door alle grote GIS-softwarepakketten. Ze leveren direct de [2D lagen](../../schema/layers/) van de 3DBAG - de 2D-projecties van de dakvlakken met hun hoogte-attributen - en een tegelindex die overeenkomt met de 3DBAG-tegels die in verschillende formaten gedownload kunnen worden. De 2D lagen zijn alleen via deze webservices beschikbaar.
 
@@ -53,9 +53,9 @@ Beide services kun je toevoegen via **Layer → Add Layer → Add WFS Layer** en
 De video verwijst ook naar de [PDOK services plugin](https://plugins.qgis.org/plugins/pdokservicesplugin/), die erg handig is voor het laden van achtergrondlagen.
 
 ## 3D webservices
-### 3DBAG API
+### 3D Features API
 
-In tegenstelling tot de 2D webservices hierboven levert de 3DBAG API 3D-geometrieën. Je kunt er [een enkel gebouw](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) mee ophalen (met de BAG `identificatie`-code) of [alle gebouwen binnen een bepaalde bounding box](https://api.3dbag.nl/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) met alle beschikbare attributen in [CityJSONFeature-objecten](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
+In tegenstelling tot de 2D webservices hierboven levert de 3D Features API 3D-geometrieën. Je kunt er [een enkel gebouw](https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.1655100000500568) mee ophalen (met de BAG `identificatie`-code) of [alle gebouwen binnen een bepaalde bounding box](https://api.3dbag.nl/collections/pand/items?bbox=75900.011,447000.034,76000.011,447200.034) met alle beschikbare attributen in [CityJSONFeature-objecten](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature).
 
  De 3D API retourneert een reeks CityJSONFeature-objecten die met het onderstaande Python-fragment in een [CityJSONSeq](https://www.cityjson.org/cityjsonseq/)-bestand met de extensie `city.jsonl` opgeslagen kunnen worden:
 
@@ -82,11 +82,11 @@ Als je je data in CityJSON-formaat nodig hebt, kun je CityJSONSeq naar CityJSON 
 cat <path-to>output.city.jsonl | cjio stdin save <path-to>output.city.json
 ```
 
-Let op: voor verzoeken die meer dan 10 gebouwen retourneren, pagineert de 3DBAG API de resultaten. We raden aan om [ons script te gebruiken om gepagineerde responses om te zetten naar één CityJSON-bestand](https://github.com/3DBAG/3dbag-scripts/blob/main/api_to_cityjson.py).
+Let op: voor verzoeken die meer dan 10 gebouwen retourneren, pagineert de 3D Features API de resultaten. We raden aan om [ons script te gebruiken om gepagineerde responses om te zetten naar één CityJSON-bestand](https://github.com/3DBAG/3dbag-scripts/blob/main/api_to_cityjson.py).
 
-De 3DBAG API is momenteel niet OGC-compliant, maar het is ons doel om in een latere release volledig compliant te zijn met de [OGC API Features-specificatie](https://ogcapi.ogc.org/features/). Op dit moment is het enige ondersteunde CRS Amersfoort / RD New + NAP-hoogte (EPSG:7415).
+De 3D Features API is momenteel niet OGC-compliant, maar het is ons doel om in een latere release volledig compliant te zijn met de [OGC API Features-specificatie](https://ogcapi.ogc.org/features/). Op dit moment is het enige ondersteunde CRS Amersfoort / RD New + NAP-hoogte (EPSG:7415).
 
-Het endpoint van de 3DBAG API vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Meer informatie over de beschikbare API-endpoints staat op de [ingebedde documentatiepagina](https://api.3dbag.nl/api.html).
+Het endpoint van de 3D Features API vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Meer informatie over de beschikbare API-endpoints staat op de [ingebedde documentatiepagina](https://api.3dbag.nl/api.html).
 
 ### 3D Tiles
 
