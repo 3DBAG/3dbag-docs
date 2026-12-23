@@ -26,10 +26,6 @@ We recommend using the `latest` endpoints in your application only if you want t
 
 Please update your application before the end of the migration period. If you would like to be informed about new releases, the deprecation of older releases and their migration periods, subscribe to our [newsletter](../../contact/#mail--newsletter).
 
-### 3DBAG Status
-
-The [status.3dbag.nl](https://status.3dbag.nl) page reports the current status of all services and additional information about ongoing incidents.
-
 ### Building overhangs
 
 An overhang (*overbouw* in Dutch) is a part of a building that extends over an open space at ground level, such as a passageway. We use the 2D building outlines from the BAG and follow its definition of an overhang. A projecting part of a building only counts if it encloses usable indoor space. The BAG geometry therefore excludes features such as projecting eaves, gutters, entrance canopies and similar coverings. These features also fall outside the scope of overhang modelling in 3DBAG.
