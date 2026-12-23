@@ -20,11 +20,11 @@ Vanaf deze release veranderen de endpoints van al onze services. De oude endpoin
 | WMS | [~~https://data.3dbag.nl/api/BAG3D/wms~~](https://data.3dbag.nl/api/BAG3D/wms?service=WMS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
 | 3D Features API | [~~https://api.3dbag.nl~~](https://api.3dbag.nl) | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
 
-De migratieperiode van ongeveer een maand geldt voor elke release. In die periode blijven beide edities beschikbaar: de `latest`-endpoints leveren altijd de meest recente editie (`v20261215` vanaf deze release), terwijl de vorige editie (`v20250903`) bereikbaar blijft via de oude endpoints hierboven, die doorverwijzen naar het archief ervan.
+De transitieperiode van ongeveer een maand geldt voor elke release. In die periode blijven beide edities beschikbaar: de `latest`-endpoints leveren altijd de meest recente editie (`v20261215` vanaf deze release), terwijl de vorige editie (`v20250903`) bereikbaar blijft via de oude endpoints hierboven, die doorverwijzen naar het archief ervan.
 
 We raden je aan de `latest`-endpoints in je toepassing alleen te gebruiken als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit, vervang dan `latest` door een editie-identificatie, bijvoorbeeld `v20261215`.
 
-Werk je toepassing bij voordat de migratieperiode voorbij is. Wil je op de hoogte blijven van nieuwe releases, het uitfaseren van oudere releases en de bijbehorende migratieperiodes, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
+Werk je toepassing bij voordat de transitieperiode voorbij is. Wil je op de hoogte blijven van nieuwe releases, het uitfaseren van oudere releases en de bijbehorende transitieperiodes, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
 
 ### Overbouw
 

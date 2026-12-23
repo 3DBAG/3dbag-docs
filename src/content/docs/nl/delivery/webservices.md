@@ -9,10 +9,10 @@ De 2D webservices worden ondersteund door alle grote GIS-softwarepakketten. Ze l
 Daarnaast kan de 3D Features API gebruikt worden om 3DBAG-gebouwen met hun 3D-geometrie en alle beschikbare attributen op te halen in het [CityJSONFeatures](https://www.cityjson.org/specs/2.0.0/#text-sequences-and-streaming-with-cityjsonfeature) formaat.
 
 
-:::note[Nieuwe service-endpoints en migratieperiode]
+:::note[Nieuwe service-endpoints en transitieperiode]
 Vanaf release `v20261215` zijn de endpoints van onze services aanzienlijk veranderd. De nieuwe endpoints vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing daarom alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
 
-Na elke release blijven de endpoints van de vorige release gedurende een migratieperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de migratieperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
+Na elke release blijven de endpoints van de vorige release gedurende een transitieperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de transitieperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
 :::
 
 
