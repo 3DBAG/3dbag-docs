@@ -32,7 +32,7 @@ Beschikbare lagen (met hun technische typenamen):
 
 | Laag | Typenaam |
 | --- | --- |
-| building_multisurface_lod0 | `BAG3D:multisurface` |
+| pand | `BAG3D:multisurface` |
 | lod12_2d | `BAG3D:lod12` |
 | lod13_2d | `BAG3D:lod13` |
 | lod22_2d | `BAG3D:lod22` |
