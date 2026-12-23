@@ -36,7 +36,7 @@ Vanaf deze release veranderen de endpoints van al onze services:
 
 Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
 
-Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/). Voor versie `v20250903` duurt de overgangsperiode tot **eind januari 2027**.
+Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--newsletter). Voor versie `v20250903` duurt de overgangsperiode tot **eind januari 2027**.
 
 ### Financiële support
 Financiering door RVO, RIVM, Geonovum en het Kadaster heeft deze nieuwe 3DBAG release mogelijk gemaakt als onderdeel van het [3DBAG-innovatieplatform](https://innovation.3dbag.nl).
