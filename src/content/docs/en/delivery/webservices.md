@@ -12,7 +12,7 @@ Additionally, the 3D Features API can be used to retrieve 3DBAG buildings with t
 
 From release `v20261215` the endpoints of our services have changed significantly. You can see the new endpoints in our [downloads page](https://3dbag.nl/en/viewer?download=webservices). These endpoints always serve the latest release. Use them in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability until your application is ready for the latest one, replace `latest` with that edition's identifier, for example `v20261215`. 
 
-After each release, the endpoints of the previous release will remain available for a grace period of about one month, so that applications can be updated in time. If you would like to be informed in time about new releases and the grace period, please subscribe to our [newsletter](../../contact/#mail--newsletter).
+After each release, the endpoints of the previous release will remain available for a migration period of about one month, so that applications can be updated in time. If you would like to be informed in time about new releases and the migration period, please subscribe to our [newsletter](../../contact/#mail--newsletter).
 :::
 
 ## 2D webservices

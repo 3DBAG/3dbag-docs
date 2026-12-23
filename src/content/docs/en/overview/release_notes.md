@@ -18,13 +18,13 @@ From this release onwards, the endpoints of all our services change. The old end
 | --- | --- | --- |
 | WFS | [~~https://data.3dbag.nl/api/BAG3D/wfs~~](https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
 | WMS | [~~https://data.3dbag.nl/api/BAG3D/wms~~](https://data.3dbag.nl/api/BAG3D/wms?service=WMS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
-| 3D Features API | [~~https://api.3dbag.nl/collections/pand/items~~](https://api.3dbag.nl/collections/pand/items) | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+| 3D Features API | [~~https://api.3dbag.nl/~~](https://api.3dbag.nl/) | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
 
-The grace period of about one month applies to every release. During that period both editions remain available: the `latest` endpoints always serve the most recent edition (`v20261215` as of this release), while the previous edition (`v20250903`) can still be reached through the old endpoints above, which redirect to its archive.
+The migration period of about one month applies to every release. During that period both editions remain available: the `latest` endpoints always serve the most recent edition (`v20261215` as of this release), while the previous edition (`v20250903`) can still be reached through the old endpoints above, which redirect to its archive.
 
 We recommend using the `latest` endpoints in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability, replace `latest` with an edition identifier, for example `v20261215`.
 
-Please update your application before the end of the grace period. If you would like to be informed about new releases, the deprecation of older releases and their grace periods, subscribe to our [newsletter](../../contact/#mail--newsletter).
+Please update your application before the end of the migration period. If you would like to be informed about new releases, the deprecation of older releases and their migration periods, subscribe to our [newsletter](../../contact/#mail--newsletter).
 
 ### Building overhangs
 
