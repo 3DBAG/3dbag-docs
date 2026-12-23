@@ -40,9 +40,9 @@ From this release onwards, the endpoints of all our services change significantl
 | WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
 | 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
 
-These endpoints always serve the latest release. Use them in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability until your application is ready for the latest one, replace `latest` with that edition's identifier, for example `v20261215`.
+These endpoints always serve the latest release. Use them in your application only if you want to follow new releases, including when these contain breaking changes. If you prefer a fixed version for stability until your application is ready for the latest one, replace `latest` with that edition's identifier, for example `v20261215`. 
 
-After each release, the endpoints of the previous release will remain available for a grace period of about one month, so that applications can be updated in time. For version `v20250903`, the grace period lasts until **the end of January 2027**.
+After each release, the endpoints of the previous release will remain available for a grace period of about one month, so that applications can be updated in time. If you would like to be informed in time about new releases and the grace period, please subscribe to our [newsletter](../../contact/). For version `v20250903`, the grace period lasts until **the end of January 2027**.
 
 ### Closing notes
 

@@ -27,6 +27,20 @@ De gemeente Amsterdam (ook partner van het 3DBAG-innovatieplatform) heeft straat
 ### Compleetheid en Geometrische validiteit
 Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96%.
 
+### Nieuwe service-endpoints
+
+Vanaf deze release veranderen de endpoints van al onze services aanzienlijk:
+
+| Service | Huidige editie |
+| --- | --- |
+| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
+
+Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/). Voor versie `v20250903` duurt de overgangsperiode tot **eind januari 2027**.
+
 ### Tot slot
 
 We maken 3DBAG volledig met [opensourcesoftware](https://github.com/3DBAG). Voor deze versie gebruikten we versie 1.1.0-beta-2 van onze software voor gebouwreconstructie [*roofer*](https://innovation.3dbag.nl/roofer/). Wil je de software van 3DBAG gebruiken of bijdragen aan 3DBAG? Je bent welkom in onze [Zulip-chat](https://3dbag.zulipchat.com).
