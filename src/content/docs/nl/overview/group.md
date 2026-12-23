@@ -20,3 +20,4 @@ De volgende personen hebben in het verleden ook bijgedragen aan de 3DBAG:
 - Jordi van Liempt
 - Stelios Vitalis
 - Teng Wu
+- Juan Garcia Mezo

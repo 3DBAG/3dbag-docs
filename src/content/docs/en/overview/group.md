@@ -20,3 +20,4 @@ The following people have also contributed to the 3DBAG in the past:
 - Jordi van Liempt
 - Stelios Vitalis
 - Teng Wu
+- Juan Garcia Mezo
