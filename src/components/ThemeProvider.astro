@@ -1,0 +1,12 @@
+<script is:inline>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		// Default to light on first visit instead of following the system preference.
+		if (storedTheme === null) localStorage.setItem('starlight-theme', 'light');
+		const theme =
+			(typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme')) ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>

@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+:root {
+	/* Body & UI */
+	--sl-font: 'Inter', system-ui, sans-serif;
+	/* Monospaced text (IDs, hashes) */
+	--sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Display headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: 'Barlow', 'Inter', sans-serif;
+}
+
+/* ==========================================================================
+   Brand colors — dark theme (derived from the slate palette)
+   ========================================================================== */
+
+:root {
+	--sl-color-white: #f1f5f9;
+	--sl-color-gray-1: #f1f5f9;
+	--sl-color-gray-2: #cbd5e1;
+	--sl-color-gray-3: #94a3b8;
+	--sl-color-gray-4: #64748b;
+	--sl-color-gray-5: #475569;
+	--sl-color-gray-6: #1e293b;
+	--sl-color-black: #0f172a;
+
+	--sl-color-accent-low: #1e3a8a;
+	--sl-color-accent: #60a5fa;
+	--sl-color-accent-high: #93c5fd;
+
+	--sl-color-text: #cbd5e1;
+	--sl-color-text-accent: #93c5fd;
+	--sl-color-text-invert: #0f172a;
+	--sl-color-bg: #0f172a;
+	--sl-color-bg-nav: #1e293b;
+	--sl-color-bg-sidebar: #1e293b;
+	--sl-color-bg-inline-code: #1e293b;
+	--sl-color-bg-accent: #60a5fa;
+	--sl-color-hairline-light: #1e293b;
+	--sl-color-hairline: #334155;
+	--sl-color-hairline-shade: #0f172a;
+
+	--sl-color-red-low: #7f1d1d;
+	--sl-color-red: #f87171;
+	--sl-color-red-high: #fecaca;
+	--sl-color-green-low: #14532d;
+	--sl-color-green: #4ade80;
+	--sl-color-green-high: #bbf7d0;
+	--sl-color-blue-low: #1e3a8a;
+	--sl-color-blue: #60a5fa;
+	--sl-color-blue-high: #bfdbfe;
+}
+
+/* ==========================================================================
+   Brand colors — light theme (the website palette)
+   ========================================================================== */
+
+:root[data-theme='light'] {
+	--sl-color-white: #0f172a; /* headings */
+	--sl-color-gray-1: #0f172a; /* main text */
+	--sl-color-gray-2: #0f172a; /* body text */
+	--sl-color-gray-3: #475569; /* secondary text & labels */
+	--sl-color-gray-4: #64748b; /* muted text / input borders */
+	--sl-color-gray-5: #cbd5e1; /* borders & dividers */
+	--sl-color-gray-6: #f1f5f9; /* muted surfaces */
+	--sl-color-gray-7: #f8fafc; /* subtle surfaces */
+	--sl-color-black: #ffffff; /* page background */
+
+	--sl-color-accent-low: #dbeafe; /* tinted backgrounds */
+	--sl-color-accent: #1d4ed8; /* links & focus */
+	--sl-color-accent-high: #1e40af; /* hover */
+
+	--sl-color-text: #0f172a;
+	--sl-color-text-accent: #1d4ed8;
+	--sl-color-text-invert: #ffffff;
+	--sl-color-bg: #ffffff;
+	--sl-color-bg-nav: #f8fafc;
+	--sl-color-bg-sidebar: #ffffff;
+	--sl-color-bg-inline-code: #f1f5f9;
+	--sl-color-bg-accent: #1d4ed8;
+	--sl-color-hairline-light: #e2e8f0;
+	--sl-color-hairline: #cbd5e1;
+	--sl-color-hairline-shade: #cbd5e1;
+
+	--sl-color-red-high: #991b1b;
+	--sl-color-red: #b91c1c; /* errors & destructive controls */
+	--sl-color-red-low: #fee2e2;
+	--sl-color-green-high: #166534;
+	--sl-color-green: #15803d; /* copy confirmation */
+	--sl-color-green-low: #dcfce7;
+	--sl-color-blue-high: #1e40af;
+	--sl-color-blue: #1d4ed8; /* note asides */
+	--sl-color-blue-low: #dbeafe;
+}
+
+/* ==========================================================================
+   Embedded media (restore the 16:9 aspect ratio Starlight removes)
+   ========================================================================== */
+
+.sl-markdown-content iframe {
+	width: 100%;
+	max-width: 560px;
+	height: auto;
+	aspect-ratio: 16 / 9;
+}
+
+/* Figure captions: smaller and muted so they read as captions, not body text */
+.sl-markdown-content figcaption {
+	margin-top: 0.5rem;
+	font-size: var(--sl-text-sm);
+	font-style: italic;
+	line-height: var(--sl-line-height);
+	color: var(--sl-color-gray-3);
+}
+
+a[rel~='external']::after {
+	content: '';
+	display: inline-block;
+	width: 0.9em;
+	height: 0.9em;
+	margin-inline-start: 0.35em;
+	vertical-align: -0.05em;
+	background-color: currentColor;
+	mask: url('./external-link.svg') center / contain no-repeat;
+}
+
+.cc-license {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25em;
+	white-space: nowrap;
+}
+
+.cc-license img {
+	width: 1.15em;
+	height: 1.15em;
+	margin: 0;
+}
