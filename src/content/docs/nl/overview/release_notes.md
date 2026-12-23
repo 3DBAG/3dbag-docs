@@ -10,6 +10,22 @@ title: Release-opmerkingen
 
 Deze nieuwe versie van de 3DBAG bevat een aantal belangrijke verbeteringen. Dankzij het gebruik van de nieuwe AHN6-puntenwolk zijn de gebouwmodellen actueler. Daarnaast wordt overbouw nu gemodelleerd in de LoD2.2-geometrieën en is de website 3dbag.nl volledig vernieuwd. Ook is de geometrische validiteit sterk verbeterd en is het detailniveau verhoogd, waardoor onder andere dakkapellen beter worden weergegeven. Verder zijn er nieuwe attributen toegevoegd, zoals `b3_gebouwpositie`, waarmee onder meer onderscheid kan worden gemaakt tussen hoek- en tussenwoningen, en `b3_h_gebouw`, de hoogte van het gebouw, berekend door de maaiveldhoogte af te trekken van de maximale dakhoogte.
 
+### Nieuwe service-endpoints
+
+Vanaf deze release veranderen de endpoints van al onze services. De oude adressen leveren de vorige editie tot het einde van de overgangsperiode:
+
+| Service | Oude endpoints (`v20250903`, <strong style="color:var(--sl-color-red)">beschikbaar tot 31.01.2027</strong>) | Nieuwe endpoints (`latest` = `v20261215`) |
+| --- | --- | --- |
+| WFS | [https://data.3dbag.nl/api/BAG3D/wfs](https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
+| WMS | [https://data.3dbag.nl/api/BAG3D/wms](https://data.3dbag.nl/api/BAG3D/wms?service=WMS&request=GetCapabilities) | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
+| 3D Features API | [https://api.3dbag.nl/collections/pand/items](https://api.3dbag.nl/collections/pand/items) | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
+
+De overgangsperiode is de periode na een release waarin de vorige editie beschikbaar blijft, normaal ongeveer een maand. Voor `v20250903` eindigt die op <strong style="color:var(--sl-color-red)">31 januari 2027</strong>; daarna retourneren de oude adressen HTTP 410. De oude adressen verwijzen door naar het archief van `v20250903`, terwijl de `latest`-endpoints altijd de meest recente editie leveren (vanaf deze release `v20261215`).
+
+Gebruik de `latest`-endpoints in je toepassing alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit, vervang dan `latest` door een editie-identificatie, bijvoorbeeld `v20261215`.
+
+Werk je toepassing bij voordat de overgangsperiode voorbij is. Wil je op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
+
 ### Overbouw
 
 Van overbouw is sprake wanneer een deel van een gebouw boven de open ruimte op maaiveldniveau uitsteekt, bijvoorbeeld bij een onderdoorgang. We gebruiken de 2D BAG als bron data en daarmee ook hoe de BAG deze overbouw-situaties definieert: Dakoverstekken worden alleen meegenomen wanneer zij onderdeel zijn van het gebouw en daadwerkelijk een omsloten en bruikbare binnenruimte creëren. Dit betekent dat elementen zoals dakoverstekken, dakgoten, uitstekende dakranden, luifels boven entrees en vergelijkbare overkappingen niet worden opgenomen in de BAG-geometrie. Deze vallen daarmee buiten de scope van de 3DBAG-overbouw.
@@ -23,20 +39,6 @@ We nodigen bronhouders van straatlidardata uit om hun gegevens beschikbaar te st
 
 ### Compleetheid en Geometrische validiteit
 Deze versie bevat 11 284 925 BAG-objecten, waarvan 11 044 912 met een 3D-model. De geometrische validiteit van de LoD2.2-geometrieën bedraagt 99,96% (CityJSON).
-
-### Nieuwe service-endpoints
-
-Vanaf deze release veranderen de endpoints van al onze services:
-
-| Service | Huidige editie |
-| --- | --- |
-| WFS | [https://api.3dbag.nl/latest/wfs](https://api.3dbag.nl/latest/wfs?service=WFS&request=GetCapabilities) |
-| WMS | [https://api.3dbag.nl/latest/wms](https://api.3dbag.nl/latest/wms?service=WMS&request=GetCapabilities) |
-| 3D Features API | [https://api.3dbag.nl/latest/features](https://api.3dbag.nl/latest/features) |
-
-Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
-
-Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--newsletter). Voor versie `v20250903` duurt de overgangsperiode tot **eind januari 2027**.
 
 ### Financiële support
 Financiering door RVO, RIVM, Geonovum en het Kadaster heeft deze nieuwe 3DBAG release mogelijk gemaakt als onderdeel van het [3DBAG-innovatieplatform](https://innovation.3dbag.nl).

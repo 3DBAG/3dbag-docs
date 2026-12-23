@@ -12,7 +12,7 @@ Daarnaast kan de 3D Features API gebruikt worden om 3DBAG-gebouwen met hun 3D-ge
 :::note[Nieuwe service-endpoints en migratieperiode]
 Vanaf release `v20261215` zijn de endpoints van onze services aanzienlijk veranderd. De nieuwe endpoints vind je op onze [Downloads-pagina](https://3dbag.nl/nl/viewer?download=webservices). Deze endpoints leveren altijd de meest recente release. Gebruik ze in je toepassing daarom alleen als je nieuwe releases wilt volgen, ook wanneer die breaking changes bevatten. Geef je de voorkeur aan een vaste versie voor stabiliteit tot je toepassing klaar is voor de nieuwste, vervang dan `latest` door de identificatie van die editie, bijvoorbeeld `v20261215`.
 
-Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--newsletter).
+Na elke release blijven de endpoints van de vorige release gedurende een overgangsperiode van ongeveer een maand beschikbaar, zodat toepassingen tijdig bijgewerkt kunnen worden. Wil je tijdig op de hoogte blijven van nieuwe releases en de overgangsperiode, abonneer je dan op onze [nieuwsbrief](../../contact/#mail--nieuwsbrief).
 :::
 
 

@@ -2,7 +2,7 @@
 title: In de media
 ---
 
-Hieronder vind je een lijst met noemenswaardige artikelen, posts, tweets en video's over de 3DBAG. Mis je iets? [Stuur ons dan een mail](../../contact/#mail--newsletter).
+Hieronder vind je een lijst met noemenswaardige artikelen, posts, tweets en video's over de 3DBAG. Mis je iets? [Stuur ons dan een mail](../../contact/#mail--nieuwsbrief).
 
 ## Toepassingen van 3DBAG
 + 3D-printen
