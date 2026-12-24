@@ -1,4 +1,20 @@
-/venv/
-.idea
+# Python
+.venv/
+venv
+__pycache__/
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
 generated/
+
+# Generated documentation (produced by scripts/generate_attribute_doc.py)
+src/content/docs/*/schema/attributes.md
+
+# IDE
+.idea
 .run
+
+# Nix build output
+/result

@@ -1,78 +1,69 @@
 # 3DBAG documentation
 
+## Building with Nix
+
+With flakes enabled, run `nix build` from the repository root to generate the static site in `result/`. This includes the generated documentation and search index. No separate setup is needed.
+
 ## Contributing
 
-The documentation is made with [MkDocs](https://www.mkdocs.org/), read its documentation for the details.
+The documentation is built with [Starlight](https://starlight.astro.build/) (the documentation theme for [Astro](https://astro.build/)), with full-text search powered by [Pagefind](https://pagefind.app/). Read their documentation for the details.
 
 1) Clone the repo.
-2) Install [uv](https://docs.astral.sh/uv/) if you don't have it.
+2) With Nix flakes enabled, run `nix develop` from the repository root. Otherwise, install GNU Make, [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) 24.
 3) Set up the project
 
     `make setup`
 
-4) Edit the pages in `docs/`.
+4) Edit the pages in `src/content/docs/`.
 
-5) Build the pages locally to generate the attribute and layer pages.
-   
+5) Build the pages locally to generate the attribute and layer pages and the static site.
+
    `make build`
 
-5) Serve the pages locally (live-reloaded) to see your changes. You need to serve the Dutch and English versions separately. Go to http://127.0.0.1:8000/en/ or http://127.0.0.1:8000/nl/.
+6) Serve the pages locally (live-reloaded) to see your changes. Both the Dutch and English versions are served from a single server. Go to http://localhost:4321/en/ or http://localhost:4321/nl/.
 
-   `make serve_en` or `make serve_nl`
+   `make serve`
+
+   Note: search only works on a built site. Use `make preview` to build and serve the site with working search.
 
 ### Theme
 
-The documentation uses the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme, read its documentation for the details.
+The documentation uses the [Starlight](https://starlight.astro.build/) theme. Site configuration (locales, sidebar, branding) lives in `astro.config.mjs`; custom styling in `src/styles/custom.css`; and the header branding in `src/components/SiteTitle.astro`.
 
 ### Project layout
 
-The multi-language project layout follows the proposal as described in [https://github.com/squidfunk/mkdocs-material/discussions/2346](https://github.com/squidfunk/mkdocs-material/discussions/2346).
-
 ```
-    config/                # MkDocs project configuration files per language
-         en/
-            mkdocs.yml
-         nl/
-            mkdocs.yml
-    docs/                  # Documentation content per language. Language-specific figures also go here.
-         en/
-            index.md
-            ...
-         nl/
-            index.md
-            ...
-   images_common           # Contains the images that are common to both languages
-   scripts/                # Utility scripts
-   overrides/              # Template overrides, e.g. favicon, logo
+    astro.config.mjs       # Starlight configuration (locales, sidebar, search)
+    src/
+      content/
+        docs/              # Documentation content per language
+             en/
+                index.md
+                ...
+             nl/
+                index.md
+                ...
+      components/          # Component overrides, e.g. the header branding
+      styles/              # Custom CSS
+    public/                # Static assets copied verbatim to the site root
+         images_common/    # Images shared by both languages
+         CNAME             # Custom domain
+    scripts/               # Utility scripts that generate the attribute/layer pages
 ```
-
 
 ### Documenting the data attributes
 
-The attribute catalogue is a `.json` file in `docs/attributes.json`. The attribute documentation that is displayed in the website is auto-generated from the attribute catalogue, thus the attribute markdown files are completely overwritten. **Do not edit directly the attribute markdown files!**.
+The attribute catalogue is loaded from the [3dbag-specs](https://github.com/3DBAG/3dbag-specs) package. The attribute documentation that is displayed on the website is auto-generated from that catalogue, thus the attribute markdown files are completely overwritten. **Do not edit directly the attribute markdown files!**
 
-The attribute pages are generated with the `generate_attribute_doc.py` script.
+The attribute pages are generated with the `generate_attribute_doc.py` script:
 
-`python scripts/generate_attribute_doc.py <project root dir> <language id>`
+`uv run scripts/generate_attribute_doc.py --lang <language id> --root .`
 
-The attribute catalogue follows a specified schema. Each attribute in the catalogue must have an English (`en`) and Dutch (`nl`) description.
-
-```json
-  "<attribute name>": {
-    "<language ID ('en' | 'nl')>": {
-      "description": "<Attribute description. Mind the period at the end of the sentence.>.",
-      "type": "<data type ( cardinal number | nominal number | real number | categorical | text | list ) >",
-      "unit": "<unit of measurement>",
-      "<optional, only for categorcial> values": {
-        "<categorical value>": "<Value description. Mind the period at the end of the sentence.>."
-      }
-    }
-  }
-```
+The generated files are written to `src/content/docs/<language id>/schema/attributes.md` and are not tracked in git.
 
 ### Documenting data layers
 
-Works the same way as the attributes, but with a different python script and json catalogue.
+Works the same way as the attributes, but with a different Python script and a JSON catalogue (`layers.json`). The script only replaces the text between the `<!-- start layers ... -->` and `<!-- end layers ... -->` markers in `src/content/docs/<language id>/delivery/gpkg.md`.
 
 ## 3DBAG organisation
 
