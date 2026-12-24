@@ -42,7 +42,7 @@ This release contains 11 284 925 BAG objects, of which 11 044 912 have a 3D mode
 
 ### Funding
 
-RVO, RIVM, Geonovum and Kadaster funded this release through the [3DBAG Innovation Platform](https://innovation.3dbag.nl). The Innovatiebudget Digitale Overheid 2025 funded our work on modelling overhangs and improving geometric validity. We carried out this work together with the partners in the 3DBAG Innovation Platform.
+Amsterdam, RVO, RIVM, Geonovum and Kadaster funded this release through the [3DBAG Innovation Platform](https://innovation.3dbag.nl). The Innovatiebudget Digitale Overheid 2025 funded our work on modelling overhangs and improving geometric validity. We carried out this work together with the partners in the 3DBAG Innovation Platform.
 
 The City of Amsterdam purchased street-level lidar data on the condition that it would retain ownership of the data. This allowed us to use the data for this project. Additional funding from the city enables us to make street-level lidar a standard input for modelling underpasses in the 3DBAG reconstruction pipeline. In future, other organisations will also be able to use their own street-level lidar data to reconstruct underpasses.
 
